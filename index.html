@@ -48,6 +48,39 @@
 })();
 
 </script>
+<script>
+/* Шлюз к боту: сайт не пишет в базу сам — он оставляет заявку, бот проверяет подпись Telegram и записывает. */
+window.SIGate = (() => {
+  const en = () => document.documentElement.lang === "en";
+  const T = (ru, eng) => en() ? eng : ru;
+  const rid = () => {
+    const a = new Uint8Array(16);
+    try{ crypto.getRandomValues(a); }catch{ for (let i = 0; i < a.length; i++) a[i] = Math.random()*256|0; }
+    return Array.from(a, b => b.toString(16).padStart(2, "0")).join("") + Date.now().toString(36);
+  };
+  const fail = (message, code) => Object.assign(new Error(message), {code});
+  function call(type, payload = {}, {timeout = 30000} = {}){
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.initData) return Promise.reject(fail(T("Откройте приложение в Telegram.","Open the app in Telegram."), "no-telegram"));
+    if (!window.firebase?.apps?.length) return Promise.reject(fail(T("Нет связи с базой.","No database connection."), "unavailable"));
+    const fs = firebase.firestore(), id = rid();
+    return new Promise((resolve, reject) => {
+      let done = false, unsub = null;
+      const finish = (fn, v) => { if (done) return; done = true; clearTimeout(timer); try{ unsub && unsub(); }catch{} fn(v); };
+      const timer = setTimeout(() => finish(reject, fail(T("Сервер не отвечает. Попробуйте чуть позже.","The server is not responding. Try again a bit later."), "timeout")), timeout);
+      unsub = fs.collection("si2_responses").doc(id).onSnapshot(s => {
+        if (!s.exists) return;
+        const d = s.data() || {};
+        if (d.ok) finish(resolve, d.result); else finish(reject, fail(d.error || T("Не получилось.","Something went wrong."), d.code || "rejected"));
+      }, () => {});
+      fs.collection("si2_requests").doc(id).set({type, payload, init: tg.initData, v: 1, at: firebase.firestore.FieldValue.serverTimestamp()})
+        .catch(e => finish(reject, fail(T("Нет связи. Попробуйте ещё раз.","No connection. Please retry."), e?.code || "unavailable")));
+    });
+  }
+  return {call};
+})();
+
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#f8efe3"><title>Students Italy · Жильё</title><script>
 const requested=new URLSearchParams(location.search).get("lang");let saved;try{saved=localStorage.getItem("italyHousingLanguage");}catch{}
 document.documentElement.lang=(["en","ru"].includes(requested)?requested:saved)==="en"?"en":"ru";
@@ -6808,6 +6841,34 @@ dialog.cb-dialog.cx-dialog[open],dialog.cb-dialog.rv-dialog[open]{overflow-x:hid
 #myListingsList[hidden],#screen-profile .section-title[hidden]{display:none!important}
 #club-root.pf-rewards{margin-top:16px}
 
+/* ===== v14: что разместить, форма жилья, ожидание ===== */
+.ch-list{display:grid;gap:8px}
+.ch-opt{display:grid;grid-template-columns:50px minmax(0,1fr) 20px;align-items:center;gap:13px;width:100%;padding:12px;border:1px solid var(--hb-line);border-radius:18px;background:#fffaf2;color:var(--hb-ink);text-align:left}
+.ch-opt:active{transform:scale(.98)}
+.ch-opt>span{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(150deg,var(--hb-ink2),var(--hb-ink));color:var(--hb-gold)}
+.ch-opt>span .hb-i{width:24px;height:24px}
+.ch-opt:first-child>span{background:linear-gradient(140deg,#f6d38a,#d99a46);color:var(--hb-ink)}
+.ch-opt b{display:grid;gap:4px;font:700 16px/1.2 var(--se-sans,system-ui)}
+.ch-opt small{color:var(--hb-muted);font:500 13px/1.2 var(--se-sans,system-ui)}
+.ch-opt>.hb-i{width:18px;height:18px;color:#b39a80}
+.lf-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.lf-ph{position:relative;aspect-ratio:1;border-radius:13px;overflow:hidden;background:#e9d6bb}
+.lf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lf-ph button{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#2a1f16cc;color:#fff}
+.lf-ph button .hb-i{width:13px;height:13px}
+.lf-add{display:grid;place-items:center;align-content:center;gap:4px;aspect-ratio:1;border:1.5px dashed #cfae83;border-radius:13px;background:#fffaf2;color:#a6543a}
+.lf-add .hb-i{width:24px;height:24px}
+.lf-add b{font:700 11.5px/1 var(--se-sans,system-ui)}
+.lf .hb-seg{margin:0}
+.lf [hidden]{display:none!important}
+.lf-note{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:13px;background:#f1e2cc;color:#5b4838;font:500 12.5px/1.4 var(--se-sans,system-ui)}
+.lf-note .hb-i{width:16px;height:16px;flex:none;color:#3f8f5a;margin-top:1px}
+.hb-btn.busy{position:relative;opacity:.85}
+.hb-btn.busy::after{content:"";width:16px;height:16px;margin-left:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hb-spin .8s linear infinite}
+@keyframes hb-spin{to{transform:rotate(360deg)}}
+.hb-wait{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));z-index:6000;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#2a1f16f2;color:#f8ead6;font:600 14px/1 var(--se-sans,system-ui);transform:translateX(-50%);box-shadow:0 10px 24px #0004}
+.hb-wait i{width:16px;height:16px;border:2px solid #e7b35e;border-right-color:transparent;border-radius:50%;animation:hb-spin .8s linear infinite}
+
 </style>
 </head><body>
 <template id="page-ru">
@@ -7424,9 +7485,7 @@ async function geocodeOne(l){
   if (!data || !data[0]) return null;
   const coords = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
   if (!FIREBASE_NOT_CONFIGURED && coords.every(Number.isFinite)){
-    db.collection("geocache").doc(cacheKey).set({lat:coords[0], lng:coords[1], city:String(l.city||"").slice(0,80) || null,
-      address:String(l.address).slice(0,300), created_at:firebase.firestore.FieldValue.serverTimestamp()})
-      .catch(e => { if (e?.code !== "permission-denied") console.warn("geocache write", e); });
+    if (tgUser) window.SIGate.call("geo.add", {key:String(cacheKey), lat:coords[0], lng:coords[1], city:String(l.city||"").slice(0,80) || null, address:String(l.address).slice(0,300)}).catch(() => {});
   }
   return coords;
 }
@@ -7893,20 +7952,13 @@ async function submitReview(){
   if (text.length < 10){ err.textContent = LT("Напишите хотя бы пару предложений (от 10 символов).","Please write at least 10 characters."); return; }
   reviewSaving = true; btn.disabled = true; btn.textContent = LT("Сохраняю…","Saving…");
   try{
-    const ref = db.collection("reviews").doc("mini_" + tgUser.id);
-    const ts = firebase.firestore.FieldValue.serverTimestamp();
-    const snap = await ref.get();
-    const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").slice(0,150) || LT("Пользователь","User");
-    const photo = /^https:\/\//.test(tgUser.photo_url || "") ? String(tgUser.photo_url).slice(0,500) : "";
-    const data = {user_id: tgUser.id, name, username: tgUser.username || "", avatar_url: photo,
-                  text: text.slice(0,1000), active: true, source: "mini_app", updated_at: ts};
-    if (!snap.exists) data.created_at = ts;
-    await ref.set(data, {merge:true});
+    const res = await window.SIGate.call("review.save", {text: text.slice(0,1000)});
+    const snap = {exists: !!res?.updated};
     t.blur(); haptic("medium");
     toast(snap.exists ? LT("Отзыв обновлён","Review updated") : LT("Спасибо! Отзыв опубликован","Thank you! Your review is live"));
   }catch(e){
     console.error("review save error", e);
-    err.textContent = e?.code === "permission-denied"
+    err.textContent = e?.message && e?.code !== "permission-denied" ? e.message : e?.code === "permission-denied"
       ? LT("База отклонила запись: проверьте, что опубликованы новые правила Firestore.","The database rejected the write: make sure the new Firestore rules are published.")
       : LT("Не удалось сохранить. Попробуйте ещё раз.","Could not save. Please try again.");
   }finally{
@@ -8042,8 +8094,7 @@ function renderFavorites(){
 let favSaveTimer = 0, favMigrated = false, prefsAdopted = false;
 function savePrefs(patch){
   if (!tgUser || !db) return Promise.resolve(false);
-  return db.collection("users").doc(String(tgUser.id))
-    .set({...patch, mini_app_updated_at: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true})
+  return window.SIGate.call("prefs.save", patch)
     .then(() => true)
     .catch(e => { console.error("prefs save error", e); return false; });
 }
@@ -8577,7 +8628,7 @@ async function saveProfileOnboarding(){
   const publicData={...common,active:true,name:[tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ")||LT("Пользователь","User"),username:tgUser.username||""};
   obState.saving=true;button.disabled=true;button.textContent=LT("Сохраняю…","Saving…");
   try{
-    await Promise.all([db.collection("users").doc(String(tgUser.id)).set(common,{merge:true}),db.collection("friend_profiles").doc(String(tgUser.id)).set(publicData,{merge:true})]);
+    {const {profile_updated_at, ...payload} = common; await window.SIGate.call("profile.save", payload);}
     obState.saving=false;obState.editing=false;obState.inited=false;
     document.body.classList.remove("profile-editing");
     profileData={...profileData,...common};renderProfileDetails();showProfileOnboardingIfRequired();
@@ -9794,9 +9845,7 @@ async function geocodeOne(l){
   if (!data || !data[0]) return null;
   const coords = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
   if (!FIREBASE_NOT_CONFIGURED && coords.every(Number.isFinite)){
-    db.collection("geocache").doc(cacheKey).set({lat:coords[0], lng:coords[1], city:String(l.city||"").slice(0,80) || null,
-      address:String(l.address).slice(0,300), created_at:firebase.firestore.FieldValue.serverTimestamp()})
-      .catch(e => { if (e?.code !== "permission-denied") console.warn("geocache write", e); });
+    if (tgUser) window.SIGate.call("geo.add", {key:String(cacheKey), lat:coords[0], lng:coords[1], city:String(l.city||"").slice(0,80) || null, address:String(l.address).slice(0,300)}).catch(() => {});
   }
   return coords;
 }
@@ -10263,20 +10312,13 @@ async function submitReview(){
   if (text.length < 10){ err.textContent = LT("Напишите хотя бы пару предложений (от 10 символов).","Please write at least 10 characters."); return; }
   reviewSaving = true; btn.disabled = true; btn.textContent = LT("Сохраняю…","Saving…");
   try{
-    const ref = db.collection("reviews").doc("mini_" + tgUser.id);
-    const ts = firebase.firestore.FieldValue.serverTimestamp();
-    const snap = await ref.get();
-    const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").slice(0,150) || LT("Пользователь","User");
-    const photo = /^https:\/\//.test(tgUser.photo_url || "") ? String(tgUser.photo_url).slice(0,500) : "";
-    const data = {user_id: tgUser.id, name, username: tgUser.username || "", avatar_url: photo,
-                  text: text.slice(0,1000), active: true, source: "mini_app", updated_at: ts};
-    if (!snap.exists) data.created_at = ts;
-    await ref.set(data, {merge:true});
+    const res = await window.SIGate.call("review.save", {text: text.slice(0,1000)});
+    const snap = {exists: !!res?.updated};
     t.blur(); haptic("medium");
     toast(snap.exists ? LT("Отзыв обновлён","Review updated") : LT("Спасибо! Отзыв опубликован","Thank you! Your review is live"));
   }catch(e){
     console.error("review save error", e);
-    err.textContent = e?.code === "permission-denied"
+    err.textContent = e?.message && e?.code !== "permission-denied" ? e.message : e?.code === "permission-denied"
       ? LT("База отклонила запись: проверьте, что опубликованы новые правила Firestore.","The database rejected the write: make sure the new Firestore rules are published.")
       : LT("Не удалось сохранить. Попробуйте ещё раз.","Could not save. Please try again.");
   }finally{
@@ -10412,8 +10454,7 @@ function renderFavorites(){
 let favSaveTimer = 0, favMigrated = false, prefsAdopted = false;
 function savePrefs(patch){
   if (!tgUser || !db) return Promise.resolve(false);
-  return db.collection("users").doc(String(tgUser.id))
-    .set({...patch, mini_app_updated_at: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true})
+  return window.SIGate.call("prefs.save", patch)
     .then(() => true)
     .catch(e => { console.error("prefs save error", e); return false; });
 }
@@ -10947,7 +10988,7 @@ async function saveProfileOnboarding(){
   const publicData={...common,active:true,name:[tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ")||LT("Пользователь","User"),username:tgUser.username||""};
   obState.saving=true;button.disabled=true;button.textContent=LT("Сохраняю…","Saving…");
   try{
-    await Promise.all([db.collection("users").doc(String(tgUser.id)).set(common,{merge:true}),db.collection("friend_profiles").doc(String(tgUser.id)).set(publicData,{merge:true})]);
+    {const {profile_updated_at, ...payload} = common; await window.SIGate.call("profile.save", payload);}
     obState.saving=false;obState.editing=false;obState.inited=false;
     document.body.classList.remove("profile-editing");
     profileData={...profileData,...common};renderProfileDetails();showProfileOnboardingIfRequired();
@@ -11953,320 +11994,51 @@ window.ClubDefaults = {
 
 </script>
 <script>
-/* Students Italy 2.0 · Firebase compat. All club state is stored in the existing Firestore project. */
+/* Students Italy · клуб. Все изменения делает бот (miniapp_gateway.py); сайт только просит и показывает. */
 (() => {
   "use strict";
   const copy = obj => JSON.parse(JSON.stringify(obj));
-  const ensure = (ok, text) => { if (!ok) throw Error(text); };
-  const uidOf = v => { const id=String(v ?? ""); ensure(/^[1-9]\d{0,15}$/.test(id),"Проверьте Telegram ID."); return id; };
-  const iso = d => d.toISOString(), day = d => iso(d).slice(0,10);
-  const plusDays = (d,n) => new Date(d.getTime()+n*86400000);
-  const week = d => day(plusDays(d,-((d.getUTCDay()+6)%7)));
-  const uuid = () => window.siUUID();
-  const safe = v => encodeURIComponent(String(v));
-  const ref = (group,id) => db().collection("si2_"+group).doc(safe(id));
-  function db(){ensure(window.firebase?.apps?.length,"Соединение с Firebase недоступно.");return firebase.firestore();}
-  const telegram=()=>window.Telegram?.WebApp;
-  const identity=()=>{const tg=telegram();ensure(tg?.initData && tg?.initDataUnsafe?.user,"Откройте приложение в Telegram.");return uidOf(tg.initDataUnsafe.user.id);};
-  const getData=async doc=>{const snap=await doc.get({source:"server"});return snap.exists?snap.data():null;};
-  const query=async c=>(await c.get({source:"server"})).docs.map(d=>({...d.data(),id:d.id}));
-  const list=(group,uid)=>query(db().collection("si2_"+group).where("uid","==",uid));
-  const sortRecent=a=>a.sort((x,y)=>String(y.created).localeCompare(x.created));
-  const configRef=()=>ref("config","catalog");
+  const db = () => firebase.firestore();
+  const query = async c => (await c.get({source:"server"})).docs.map(d => ({...d.data(), id:d.id}));
   function catalogWith(patch){
-    const c=copy(window.ClubDefaults);
-    // Сливаем по каждому элементу: бот пишет в каталог только invoice_url/price кейса,
-    // и это не должно стирать название и содержимое кейса.
-    for(const g of Object.keys(c)){const p=patch?.[g]||{};for(const k of Object.keys(p)){const v=p[k],b=c[g][k];c[g][k]=(v&&typeof v==="object"&&!Array.isArray(v)&&b&&typeof b==="object"&&!Array.isArray(b))?{...b,...v}:v;}}
+    const c = copy(window.ClubDefaults);
+    for (const g of Object.keys(c)){ const p = patch?.[g] || {}; for (const k of Object.keys(p)){ const v = p[k], b = c[g][k];
+      c[g][k] = (v && typeof v === "object" && !Array.isArray(v) && b && typeof b === "object" && !Array.isArray(b)) ? {...b, ...v} : v; } }
     return c;
   }
-  let clock={ms:0,at:0};
-  async function syncTime(key){
-    const doc=ref("clock",key);
-    await doc.set({at:firebase.firestore.FieldValue.serverTimestamp()});
-    const rec=await getData(doc);
-    ensure(rec?.at?.toMillis,"Не удалось определить время Firestore.");
-    clock={ms:rec.at.toMillis(),at:performance.now()};
-  }
-  function now(){ensure(clock.ms,"Синхронизируйте время Firebase.");return new Date(clock.ms+performance.now()-clock.at);}
-  // A transaction may read several members and receipt records before it issues writes.
-  function transaction(fn){
-    return db().runTransaction(async native=>{
-      const loaded=new Map(),writes=new Map();
-      const tx={
-        get:async doc=>{
-          if(!loaded.has(doc.path)){const snap=await native.get(doc); loaded.set(doc.path,snap.exists?snap.data():null);}
-          return loaded.get(doc.path);
-        },
-        set(doc,value){loaded.set(doc.path,value);writes.set(doc.path,doc);}
-      };
-      const result=await fn(tx);
-      for(const [path,doc] of writes){
-        const value=loaded.get(path);native.set(doc,value);
-        if(doc.parent.id==="si2_users"){
-          const publicDoc=ref("ranking",value.uid);
-          if(value.blocked)native.delete(publicDoc);
-          else native.set(publicDoc,{name:value.name,xp:value.xp});
-        }
-      }
-      return result;
-    });
-  }
-  const member=(tx,uid)=>tx.get(ref("users",uid));
-  function level(c,xp){return Math.max(...Object.keys(c.levels).map(Number).filter(i=>c.levels[i].threshold<=xp));}
-  const rewardsXP={registration:50,login:5,profile:30,referral:100,listing:25,parcel:100,service:150,streak7:50};
-  const rewardNames={registration:"Регистрация в клубе",login:"Ежедневный вход",profile:"Заполненный профиль",referral:"Активный друг",listing:"Одобренное объявление",parcel:"Отправленная посылка",service:"Выполненная услуга",streak7:"Семь дней подряд"};
-  function periods(m,t){
-    if(m.today.key!==day(t))m.today={key:day(t)};
-    if(m.week.key!==week(t))m.week={key:week(t)};
-  }
-  function fact(m,kind,t){
-    periods(m,t);
-    for(const slot of [m.total,m.week,m.today])slot[kind]=(slot[kind] || 0)+1;
-  }
-  function giveItem(tx,m,kind,source,key,data,t){
-    const id=uuid().replaceAll("-","").slice(0,20).toUpperCase();
-    tx.set(ref("items",id),{id,uid:m.uid,kind,source,ref:key,data,created:iso(t),expires:data.days?iso(plusDays(t,data.days)):null,used:null});
-    return id;
-  }
-  async function grant(tx,c,m,source,key,points,label,t){
-    const id=ref("ledger",[m.uid,source,key].join("|"));
-    if(await tx.get(id))return false;
-    ensure(Number.isSafeInteger(points)&&m.xp+points>=0,"Проверьте количество XP.");
-    tx.set(id,{uid:m.uid,source,ref:key,label,xp:points,created:iso(t)});
-    m.xp+=points;
-    const current=level(c,m.xp);
-    for(let n=2;n<=current;n++){
-      if(m.levelRewards[n])continue;
-      m.levelRewards[n]=true;
-      const reward=c.rewards[c.levels[n].reward];
-      if(reward)giveItem(tx,m,"voucher","level",String(n),reward,t);
-    }
-    tx.set(ref("users",m.uid),m);
-    return true;
-  }
-  async function record(tx,c,m,kind,key,t){
-    if(await grant(tx,c,m,kind,key,rewardsXP[kind],rewardNames[kind],t))fact(m,kind,t);
-  }
-  function profileReady(p){
-    if(p&&(p.profile_completed===true||((p.country_code||p.country)&&(p.hometown_city||p.hometown||p.from_city))))return true;
-    return p?.profile_schema_version===2 && /^[A-Z]{2}$/i.test(p.country_code||"") && !!p.hometown_city && !!p.hometown_city_id && (p.is_student===false || (p.is_student===true&&!!p.university_id));
-  }
-  function isNewLegacy(p,t){
-    if(!p)return true;
-    const v=p.first_seen ?? p.created_at ?? p.registered_at;
-    let ms=v?.toMillis?.() ?? (typeof v==="number"?(v<1e11?v*1000:v):Date.parse(v));
-    return Number.isFinite(ms) && ms<=+t+30000 && (+t-ms)<600000;
-  }
-  async function activate(tx,c,m,t){
-    if(!m.inviter || m.active_ref || !m.profile || m.blocked || m.total.login<2 || +t-Date.parse(m.created)<86400000)return;
-    const parent=await member(tx,m.inviter);
-    if(!parent || parent.blocked)return;
-    m.active_ref=true;parent.active++;
-    await record(tx,c,parent,"referral",m.uid,t);
-    for(const [key,r] of Object.entries(c.milestones)){
-      if(parent.active>=Number(key) && await grant(tx,c,parent,"milestone",key,r.xp,key+" активных друзей",t) && r.reward)
-        giveItem(tx,parent,"voucher","milestone",key,c.rewards[r.reward],t);
-    }
-    tx.set(ref("users",m.uid),m);tx.set(ref("users",parent.uid),parent);
-  }
-  async function enter(){
-    const uid=identity();
-    if(!clock.ms || performance.now()-clock.at>3600000)await syncTime(uid);
-    const t=now(),tg=telegram().initDataUnsafe,user=tg.user;
-    const keys=String(tg.start_param||"");
-    await transaction(async tx=>{
-      const c=catalogWith(await tx.get(configRef()));
-      const legacy=await tx.get(db().collection("users").doc(uid));
-      let m=await member(tx,uid);
-      if(!m){
-        const code=uuid().replaceAll("-","").slice(0,24);
-        m={uid,code,name:"",created:iso(t),xp:0,streak:0,last_day:"",profile:false,inviter:null,active_ref:false,invited:0,active:0,blocked:false,levelRewards:{},total:{},today:{},week:{}};
-        if(/^ref_[\w-]{8,64}$/.test(keys) && isNewLegacy(legacy,t)){
-          const lookup=await tx.get(ref("refcodes",keys.slice(4)));
-          const parent=lookup && lookup.uid!==uid && await member(tx,lookup.uid);
-          if(parent && !parent.blocked){m.inviter=parent.uid;parent.invited++;tx.set(ref("users",parent.uid),parent);}
-        }
-        tx.set(ref("refcodes",code),{uid});await record(tx,c,m,"registration","first",t);
-      }
-      ensure(!m.blocked,"Доступ к клубу приостановлен.");
-      m.name=[user.first_name,user.last_name].filter(Boolean).join(" ").slice(0,140) || uid;
-      periods(m,t);
-      if(m.last_day!==day(t)){
-        m.streak=m.last_day===day(plusDays(t,-1))?m.streak+1:1;
-        m.last_day=day(t);
-        await record(tx,c,m,"login",day(t),t);
-        m.week.streak=Math.max(m.week.streak||0,Math.min(m.streak,((t.getUTCDay()+6)%7)+1));
-        if(m.streak%7===0)await record(tx,c,m,"streak7",day(t),t);
-      }
-      if(!m.profile && profileReady(legacy)){m.profile=true;await record(tx,c,m,"profile","complete",t);}
-      await activate(tx,c,m,t);tx.set(ref("users",uid),m);
-    });
-    return uid;
-  }
-  const periodKey=(task,t)=>task.period==="daily"?day(t):task.period==="weekly"?week(t):"all";
-  function progress(task,c,m,t){
-    periods(m,t);
-    if(task.metric==="level")return level(c,m.xp);
-    if(["channel","community"].includes(task.metric))return m.memberships?.[task.metric]===true?1:0;
-    return (task.period==="once"?m.total:task.period==="daily"?m.today:m.week)[task.metric] || 0;
-  }
-  // Цена кейса в XP. Если в CRM-каталоге её нет — берём значение по умолчанию.
-  const XP_PRICE={basic:150,premium:400,legendary:900};
-  function xpPrice(id,v){const n=Number(v?.xp_price ?? XP_PRICE[id] ?? Math.max(100,Math.round((Number(v?.price)||25)*6)));return Number.isSafeInteger(n)&&n>0?n:0;}
+  const XP_PRICE = {basic:150, premium:400, legendary:900};
+  function xpPrice(id, v){ const n = Number(v?.xp_price ?? XP_PRICE[id] ?? Math.max(100, Math.round((Number(v?.price)||25)*6))); return Number.isSafeInteger(n) && n > 0 ? n : 0; }
   function caseList(c){
-    return Object.entries(c.cases).filter(([,v])=>v.enabled).map(([id,v])=>({...v,id,xp_price:xpPrice(id,v),pool:v.pool.map(p=>({...p,terms:c.rewards[p.reward]||null,title:p.reward.startsWith("xp:")?p.reward.slice(3)+" XP":c.rewards[p.reward]?.title||p.reward}))}));
+    return Object.entries(c.cases).filter(([,v]) => v.enabled).map(([id,v]) => ({...v, id, xp_price:xpPrice(id,v),
+      pool:v.pool.map(p => ({...p, terms:c.rewards[p.reward]||null, title:p.reward.startsWith("xp:") ? p.reward.slice(3)+" XP" : c.rewards[p.reward]?.title || p.reward}))}));
   }
   async function publicData(){
-    const c=catalogWith(await getData(configRef()));return {cases:caseList(c),levels:c.levels,budget:c.settings.budget};
+    const snap = await db().collection("si2_config").doc("catalog").get();
+    const c = catalogWith(snap.exists ? snap.data() : null);
+    return {cases:caseList(c), levels:c.levels, budget:c.settings.budget};
   }
+  let fresh = null, freshAt = 0;
+  const keep = s => { if (s){ fresh = s; freshAt = Date.now(); } };
+  async function run(type, payload){ const r = await window.SIGate.call(type, payload); keep(r?.state); return r?.result; }
   async function state(){
-    const uid=identity(),t=now();
-    const [m,raw,items,ledger,claims,openings]=await Promise.all([getData(ref("users",uid)),getData(configRef()),list("items",uid),list("ledger",uid),list("claims",uid),list("openings",uid)]);
-    ensure(m && !m.blocked,"Профиль клуба недоступен.");
-    const c=catalogWith(raw),lv=level(c,m.xp),done=new Set(claims.map(v=>v.task+"|"+v.period));
-    const groups=c.settings.communities || {};
-    return {user:{id:uid,name:m.name,level:lv,xp:m.xp,balance:Math.max(0,m.xp-(m.spent||0)),streak:m.streak,floor:c.levels[lv].threshold,next:c.levels[lv+1]?.threshold??null},
-      gift:!ledger.some(l=>l.source==="gift"&&l.ref===day(t)),ledger:sortRecent(ledger),
-      levels:Object.entries(c.levels).map(([k,v])=>({level:+k,...v,title:c.rewards[v.reward]?.title||""})),
-      tasks:Object.entries(c.tasks).filter(([,v])=>v.enabled).map(([id,v])=>{
-        const p=Math.min(v.target,progress(v,c,m,t)), claimed=done.has(id+"|"+periodKey(v,t));
-        const link=groups[v.metric+"_url"]||"",social=["channel","community"].includes(v.metric);
-        return {...v,id,progress:p,claimed,ready:!claimed&&p>=v.target,reward_title:c.rewards[v.reward]?.title||"",link,configured:!social||!!link,
-          awaiting:social && m.requests?.[v.metric]===true && !m.memberships?.[v.metric]};
-      }),cases:caseList(c),budget:c.settings.budget,inventory:sortRecent(items.map(i=>({...i,status:i.used?"used":i.expires&&i.expires<=iso(t)?"expired":"available"}))),openings:sortRecent(openings),
-      referrals:{url:"https://t.me/ItalyStudentsBot?startapp=ref_"+m.code,total:m.invited,active:m.active,milestones:Object.entries(c.milestones).map(([k,v])=>({...v,count:+k,title:c.rewards[v.reward]?.title||""}))}};
+    if (fresh && Date.now() - freshAt < 2500){ const s = fresh; fresh = null; return s; }
+    const r = await window.SIGate.call("club.state", {}); return r.state;
   }
-  function withMember(fn){
-    const uid=identity(),t=now();
-    return transaction(async tx=>{
-      const c=catalogWith(await tx.get(configRef())),m=await member(tx,uid);
-      ensure(m && !m.blocked,"Доступ к клубу недоступен.");periods(m,t);
-      const result=await fn(tx,c,m,t);tx.set(ref("users",uid),m);return result;
-    });
-  }
-  async function taskClaim(id){
-    return withMember(async(tx,c,m,t)=>{
-      const task=c.tasks[id];ensure(task?.enabled,"Задание недоступно.");
-      const p=periodKey(task,t),idref=ref("claims",[m.uid,id,p].join("|"));
-      ensure(!await tx.get(idref) && progress(task,c,m,t)>=task.target,"Награда уже получена или условия ещё не выполнены.");
-      tx.set(idref,{uid:m.uid,task:id,period:p,created:iso(t)});
-      await grant(tx,c,m,"task",id+"/"+p,task.xp,task.title,t);
-      if(task.reward)giveItem(tx,m,"voucher","task",id+"/"+p,c.rewards[task.reward],t);
-    });
-  }
-  async function gift(){
-    return withMember(async(tx,c,m,t)=>{ensure(await grant(tx,c,m,"gift",day(t),5,"Подарок дня",t),"Подарок уже получен.");fact(m,"gift",t);});
-  }
-  async function visit(section){
-    ensure(section==="docs","Неизвестный раздел.");
-    return withMember(async(tx,c,m,t)=>{if(!m.today.docs)fact(m,"docs",t);});
-  }
-  async function membership(metric){
-    ensure(["channel","community"].includes(metric),"Неизвестное сообщество.");
-    return withMember(async(tx,c,m,t)=>{
-      ensure(c.settings.communities?.[metric+"_url"],"Сообщество ещё не настроено в CRM.");
-      if(m.memberships?.[metric]||m.requests?.[metric])return;
-      m.requests={...m.requests,[metric]:true};
-      tx.set(ref("checks",m.uid+"|"+metric),{uid:m.uid,metric,status:"pending",created:iso(t)});
-    });
-  }
-  const invoiceLink=s=>/^https:\/\/t\.me\/(?:\$|invoice\/)[A-Za-z0-9_-]+$/.test(s || "");
-  async function purchase(kind,key){
-    ensure(/^[\w-]{8,80}$/.test(key),"Некорректный номер покупки.");
-    return withMember(async(tx,c,m,t)=>{
-      const doc=ref("orders",key),prior=await tx.get(doc);
-      if(prior){ensure(prior.uid===m.uid&&prior.kind===kind&&prior.status==="pending","Создайте новую покупку.");return {id:key,url:prior.invoice_url};}
-      const spec=c.cases[kind];ensure(spec?.enabled && invoiceLink(spec.invoice_url),"Для этого кейса администратор ещё не подключил счёт Telegram Stars.");
-      const snapshot={...spec,pool:spec.pool.map(p=>({...p,data:c.rewards[p.reward]||null}))};
-      tx.set(doc,{uid:m.uid,kind,amount:spec.price,currency:"XTR",status:"pending",created:iso(t),invoice_url:spec.invoice_url,snapshot,charge:"",opened:null});
-      return {id:key,url:spec.invoice_url};
-    });
-  }
-  async function settle(tx,order,oid,status,t,charge){
-    if(order.status==="paid"){return;}
-    ensure(["pending","review"].includes(order.status),"Статус покупки уже изменился.");
-    if(status==="paid"){
-      if(charge){
-        const rcpt=ref("receipts",charge);const prev=await tx.get(rcpt);
-        ensure(!prev || prev.order===oid,"Этот чек уже зарегистрирован.");tx.set(rcpt,{order:oid});
-      }
-      const m=await member(tx,order.uid);
-      ensure(m,"Участник не найден.");
-      order.item=giveItem(tx,m,"case","purchase",oid,{title:order.snapshot.title,case:order.kind},t);
-      order.charge=charge||"";order.confirmed_by=charge?"crm":"telegram_client";
-    }
-    order.status=status;tx.set(ref("orders",oid),order);
-  }
-  async function paymentResult(oid,status){
-    const uid=identity(),t=now();const statuses={paid:"paid",cancelled:"cancelled",failed:"cancelled",pending:"review"};
-    ensure(Object.hasOwn(statuses,status),"Неизвестный результат оплаты.");
-    return transaction(async tx=>{const o=await tx.get(ref("orders",oid));ensure(o?.uid===uid,"Покупка не найдена.");if(o.status===statuses[status])return;await settle(tx,o,oid,statuses[status],t);});
-  }
-  // Обмен накопленного XP на кейс. Уровень считается по заработанному XP (m.xp) и не падает;
-  // потраченное копится в m.spent, баланс для обмена = xp - spent.
-  async function exchange(kind){
-    return withMember(async(tx,c,m,t)=>{
-      const spec=c.cases[kind];ensure(spec?.enabled,"Кейс недоступен.");
-      const cost=xpPrice(kind,spec);ensure(cost>0,"Обмен на XP для этого кейса отключён.");
-      const balance=m.xp-(m.spent||0);
-      ensure(balance>=cost,"Недостаточно XP: нужно ещё "+(cost-balance)+" XP.");
-      const oid="xp-"+uuid().replaceAll("-","").slice(0,20);
-      m.spent=(m.spent||0)+cost;
-      tx.set(ref("ledger",[m.uid,"exchange",oid].join("|")),{uid:m.uid,source:"exchange",ref:oid,label:"Обмен на кейс «"+spec.title+"»",xp:-cost,created:iso(t)});
-      const snapshot={...spec,xp_price:cost,pool:spec.pool.map(p=>({...p,data:c.rewards[p.reward]||null}))};
-      const item=giveItem(tx,m,"case","exchange",oid,{title:spec.title,case:kind},t);
-      tx.set(ref("orders",oid),{uid:m.uid,kind,amount:cost,currency:"XP",status:"paid",created:iso(t),invoice_url:"",snapshot,charge:"",opened:null,item,confirmed_by:"xp_exchange"});
-      return {item,order:oid};
-    });
-  }
-  function pick(max){
-    const a=new Uint32Array(1),ceiling=Math.floor(4294967296/max)*max;
-    do{crypto.getRandomValues(a);}while(a[0]>=ceiling);
-    return a[0]%max;
-  }
-  async function openCase(id){
-    return withMember(async(tx,c,m,t)=>{
-      const doc=ref("items",id),it=await tx.get(doc);ensure(it?.uid===m.uid&&it.kind==="case","Кейс не найден.");
-      const oref=ref("openings",id),old=await tx.get(oref);if(old)return old.prize;
-      const order=await tx.get(ref("orders",it.ref));ensure(order?.status==="paid"&&!it.used,"Кейс недоступен.");
-      const pool=order.snapshot.pool;let n=pick(pool.reduce((v,p)=>v+p.weight,0));
-      let chosen=pool.find(p=>(n-=p.weight)<0);
-      // Бесплатные услуги и реальные подарки стоят денег: они идут из месячного бюджета клуба.
-      // Когда бюджет месяца исчерпан, вместо приза начисляются монеты (settings.budget.fallback_xp).
-      const cost=chosen.data?(chosen.data.percent===100?chosen.data.cap_eur:Number(chosen.data.value_eur)||0):0;
-      if(cost>0){
-        const budgetRef=ref("budgets",day(t).slice(0,7)),spent=(await tx.get(budgetRef))?.eur||0;
-        if(spent+cost>c.settings.budget.monthly_eur)chosen={reward:"xp:"+c.settings.budget.fallback_xp,data:null};
-        else tx.set(budgetRef,{eur:spent+cost});
-      }
-      let prize;
-      if(chosen.data){prize={title:chosen.data.title,code:giveItem(tx,m,"voucher","case",id,chosen.data,t)};}
-      else {const xp=Number(chosen.reward.slice(3));await grant(tx,c,m,"case",id,xp,it.data.title,t);prize={title:xp+" XP",xp};}
-      it.used=iso(t);order.opened=it.used;tx.set(doc,it);tx.set(ref("orders",it.ref),order);
-      tx.set(oref,{uid:m.uid,created:iso(t),title:it.data.title,prize});return prize;
-    });
-  }
-  async function event(tx,c,uid,kind,key,t){
-    ensure(["listing","parcel","service"].includes(kind),"Неизвестное событие.");
-    const doc=ref("events",kind+"|"+key),prev=await tx.get(doc);
-    ensure(!prev || prev.uid===uid,"Операция принадлежит другому пользователю.");
-    if(prev?.applied)return;
-    const m=await member(tx,uid);
-    if(m)await record(tx,c,m,kind,key,t);
-    tx.set(doc,{uid,kind,key,applied:!!m,created:prev?.created||iso(t)});
-  }
-  async function reconcile(){
-    const uid=identity(),t=now();
-    const approved=await query(db().collection("listings").where("owner_id","==",Number(uid)));
-    const buffered=await list("events",uid);
-    const applied=new Set(buffered.filter(e=>e.applied).map(e=>e.kind+"|"+e.key));
-    const events=[...approved.filter(l=>l.status==="approved"&&l.active===true&&!applied.has("listing|"+l.id)).map(l=>({kind:"listing",key:l.id})),...buffered.filter(e=>!e.applied)];
-    for(const e of events)await transaction(async tx=>event(tx,catalogWith(await tx.get(configRef())),uid,e.kind,e.key,t));
-  }
-  // Shared client ABI for the two static sites.
-  window.ClubDB={ranking:()=>query(db().collection("si2_ranking").orderBy("xp","desc").limit(50)),enter,state,publicData,taskClaim,gift,visit,membership,purchase,paymentResult,openCase,exchange,reconcile,
-    addAdmin(attach){Object.assign(this,attach({copy,ensure,uidOf,db,ref,query,list,catalogWith,configRef,transaction,member,grant,level,settle,event,syncTime,now,iso,safe,uuid,invoiceLink}));}};
+  window.ClubDB = {
+    ranking: () => query(db().collection("si2_ranking").orderBy("xp","desc").limit(50)),
+    publicData, state,
+    enter: () => run("club.enter"),
+    taskClaim: id => run("club.task_claim", {id}),
+    gift: () => run("club.gift"),
+    visit: section => run("club.visit", {section}),
+    membership: metric => run("club.membership", {metric}),
+    purchase: (kind, key) => run("club.purchase", {kind, key}),
+    paymentResult: (order, status) => run("club.payment_result", {order, status}),
+    openCase: id => run("club.open_case", {id}),
+    exchange: kind => run("club.exchange", {kind}),
+    reconcile: () => run("club.reconcile"),
+    addAdmin(){},
+  };
 })();
 
 </script>
@@ -13098,7 +12870,12 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   document.addEventListener("click", click);
   window.StudentsClub = {
     open,
-    async syncListings(){ if (connected){ try{ await club.reconcile(); await sync(); }catch(e){ toast(readable(e)); } } },
+    async syncListings(){
+      // не чаще раза в минуту: каждое одобренное объявление проверяет бот
+      if (!connected || Date.now() - (this._rec || 0) < 60000) return;
+      this._rec = Date.now();
+      try{ await club.reconcile(); await sync(); }catch(e){ toast(readable(e)); }
+    },
     tab(name){
       try{ document.scrollingElement.scrollTop = 0; document.body.scrollTop = 0; }catch{}
       document.body.dataset.tab = name;
@@ -13243,7 +13020,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
 </script>
 <script>
 /* Students Italy — «Услуги», «Лента», карточка жилья на весь экран, просмотр фото и «поделиться» с фото.
-   Услуги хранятся в Firestore: si2_services/{auto id}. Пишет фронт (коллекции si2_* открыты правилами). */
+   Читаем из Firestore напрямую, а записывает всё бот: SIGate.call(...) → miniapp_gateway.py. */
 (() => {
   "use strict";
   const en = document.documentElement.lang === "en";
@@ -13577,32 +13354,26 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       if (title.length < 3){ err.textContent = T("Напишите название","Add a title"); f.title.focus(); return; }
       if (f.contact && contact.length < 3){ err.textContent = T("Укажите, как с вами связаться","Add a contact"); f.contact.focus(); return; }
       const parcel = f.category.value === "parcel";
-      const FV = window.firebase.firestore.FieldValue;
       const doc = {
-        owner_id: Number(u.id), name: [u.first_name, u.last_name].filter(Boolean).join(" ").slice(0,60) || T("Студент","Student"),
-        username: u.username || null, contact: contact || null,
+        id: edit ? edit.id : null, contact: contact || null,
         kind: f.kind.value, category: f.category.value, title: title.slice(0,60), text: f.text.value.trim().slice(0,400) || null,
         city: f.city.value || null, from: parcel ? (f.from.value.trim().slice(0,40) || null) : null, to: parcel ? (f.to.value.trim().slice(0,40) || null) : null,
         date: f.date.value || null, price: price ? Math.min(99999, Number(price)) : null,
-        active: true, updated_at: FV.serverTimestamp(),
       };
-      if (!edit) doc.created_at = FV.serverTimestamp();
-      btn.disabled = true; err.textContent = "";
+      btn.disabled = true; err.textContent = ""; btn.classList.add("busy");
       try{
-        const col = G.db().collection("si2_services");
-        const ref = edit ? col.doc(edit.id) : col.doc();
-        await ref.set(doc, {merge:true});
+        await window.SIGate.call("service.save", doc);
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(edit ? T("Сохранено","Saved") : T("Опубликовано","Published"));
         if (!edit && document.querySelector(".screen.active")?.id !== "screen-profile"){ ui.cat = "all"; ui.kind = "all"; window.goTab("services"); }
-      }catch(ex){ console.error(ex); err.textContent = T("Не получилось сохранить. Попробуйте ещё раз.","Couldn’t save. Try again."); btn.disabled = false; }
+      }catch(ex){ console.error(ex); err.textContent = ex?.message || T("Не получилось сохранить. Попробуйте ещё раз.","Couldn’t save. Try again."); btn.disabled = false; btn.classList.remove("busy"); }
     });
   }
   async function remove(id){
     const ok = await new Promise(r => { try{ if (tgw?.showConfirm && tgAt("6.2")) return tgw.showConfirm(T("Удалить услугу?","Delete this service?"), r); }catch{} r(confirm(T("Удалить услугу?","Delete this service?"))); });
     if (!ok) return;
-    try{ await G.db().collection("si2_services").doc(id).delete(); $("hb-sheet")?.close(); say(T("Удалено","Deleted")); }
-    catch(e){ console.error(e); say(T("Не удалось удалить","Couldn’t delete")); }
+    try{ await window.SIGate.call("service.delete", {id}); $("hb-sheet")?.close(); say(T("Удалено","Deleted")); }
+    catch(e){ console.error(e); say(e?.message || T("Не удалось удалить","Couldn’t delete")); }
   }
 
   // ---------- поделиться ----------
@@ -13615,12 +13386,20 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       '<button type="button" class="hb-btn ghost wide" data-hb="sh-copy">'+ico("link")+T("Скопировать ссылку","Copy link")+'</button></div>', "sh");
     d._share = {title, text, link, photo, key};
   }
-  function shareChat({text, link, key}){
-    // Лучший вариант: бот в inline-режиме присылает карточку с фото и кнопкой (share_inline.py).
-    if (key && botCfg.inline_share && tgw?.switchInlineQuery && tgAt("6.7")){
-      try{ tgw.switchInlineQuery(key, ["users","groups","channels"]); return; }catch(e){ console.warn("inline share", e); }
+  async function shareChat(s){
+    const {text, link, key} = s;
+    // Бот готовит сообщение (фото + подпись + кнопка «Открыть»), Telegram сразу предлагает выбрать чат.
+    if (key && tgw?.shareMessage && tgAt("8.0")){
+      try{
+        $("hb-share-wait")?.remove();
+        document.body.insertAdjacentHTML("beforeend", '<div class="hb-wait" id="hb-share-wait"><i></i>'+T("Готовим сообщение…","Preparing the message…")+'</div>');
+        const r = await window.SIGate.call("share.prepare", {key}, {timeout:15000});
+        $("hb-share-wait")?.remove();
+        tgw.shareMessage(r.id, sent => { if (sent){ haptic("medium"); } });
+        return;
+      }catch(e){ $("hb-share-wait")?.remove(); console.warn("shareMessage", e); }
     }
-    // Иначе — короткий текст, ссылка одна и в конце.
+    // Запасной путь — короткий текст, одна ссылка в конце.
     const msg = text+"\n\n"+link;
     const share = "https://t.me/share/url?url="+encodeURIComponent(msg);
     if (tgw?.openTelegramLink){ try{ tgw.openTelegramLink(share); return; }catch{} }
@@ -13740,6 +13519,119 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     return true;
   }
 
+  // ---------- что разместить ----------
+  function chooser(){
+    const opt = (k, ic, t, sub) => '<button type="button" class="ch-opt" data-hb="'+k+'"><span>'+ico(ic)+'</span><b>'+t+'<small>'+sub+'</small></b>'+ico("chev")+'</button>';
+    sheet(T("Разместить","Post"), '<div class="ch-list">'+opt("post-home","home",T("Сдать жильё","List a home"),T("Комната, квартира, место","Room, flat or bed"))+
+      opt("post-svc","work",T("Услуга","Service"),T("Посылки, переезд, уроки","Parcels, moving, lessons"))+opt("post-event","cal",T("Событие","Event"),T("Встреча, экскурсия, вечеринка","Meetup, tour, party"))+'</div>', "ch");
+  }
+
+  // ---------- жильё через сайт: фото на сервер бота, объявление — на модерацию ----------
+  const ROOMS = [["Single",T("Отдельная комната","Single room")],["Double",T("Комната на двоих","Double room")],["Triple",T("Комната на троих","Triple room")],["Studio",T("Студия","Studio")],["Whole apartment",T("Квартира целиком","Whole apartment")],["Bed place",T("Спальное место","Bed place")]];
+  const HTYPES = [["Комната",T("Комната","Room")],["Квартира",T("Квартира","Apartment")],["Студия",T("Студия","Studio")],["Койко-место",T("Койко-место","Bed")]];
+  const BOT_CITIES = ["Rome","Milan","Naples","Turin","Bologna","Florence","Venice","Genoa","Verona","Bari","Palermo","Catania","Messina","Syracuse","Trapani","Agrigento","Taormina","Cagliari","Padua","Pisa","Siena","Perugia","Parma","Modena","Trieste","Lecce"];
+  function shrink(file){
+    // Сжимаем на телефоне: до 1600 px по длинной стороне, JPEG ~80% — заявка влезает в лимит Firestore.
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, 1600 / Math.max(w, h)); w = Math.round(w*k); h = Math.round(h*k);
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        let q = .82, data = c.toDataURL("image/jpeg", q);
+        while (data.length > 1_000_000 && q > .45){ q -= .1; data = c.toDataURL("image/jpeg", q); }
+        resolve({data:data.split(",")[1], thumb:c.toDataURL("image/jpeg", .5)});
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(T("Не удалось открыть фото","Couldn’t open the photo"))); };
+      img.src = url;
+    });
+  }
+  function composeListing(){
+    const u = G.user();
+    if (!u){ say(T("Откройте приложение в Telegram, чтобы разместить жильё","Open the app in Telegram to list a home")); return; }
+    const opt = (v,t) => '<option value="'+esc(v)+'">'+esc(t)+'</option>';
+    const radio = (name, v, t, on) => '<label><input type="radio" name="'+name+'" value="'+v+'"'+(on?' checked':'')+'><span>'+t+'</span></label>';
+    const today = new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const d = sheet(T("Сдать жильё","List a home"),
+      '<form class="cp lf" novalidate>'+
+      '<div class="cp-f"><span>'+T("Фото","Photos")+' <small>'+T("от 1 до 10","1 to 10")+'</small></span><div class="lf-photos"></div><input type="file" accept="image/*" multiple hidden name="files"></div>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Город","City")+'</span><select name="city">'+BOT_CITIES.map(c => opt(c, G.city(c))).join("")+'</select></label>'+
+      '<label class="cp-f"><span>'+T("Что сдаёте","Type")+'</span><select name="housing_type">'+HTYPES.map(([v,t]) => opt(v,t)).join("")+'</select></label></div>'+
+      '<label class="cp-f"><span>'+T("Размещение","Room")+'</span><select name="room">'+ROOMS.map(([v,t]) => opt(v,t)).join("")+'</select></label>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Цена в месяц, €","Rent a month, €")+'</span><input name="price" inputmode="numeric" maxlength="6" required placeholder="650"></label>'+
+      '<label class="cp-f"><span>'+T("Депозит, €","Deposit, €")+'</span><input name="deposit" inputmode="numeric" maxlength="6" placeholder="0"></label></div>'+
+      '<div class="cp-f lf-ptype"><span>'+T("Цена","Price is")+'</span><div class="hb-seg">'+radio("price_type","property",T("За жильё","For the home"),true)+radio("price_type","person",T("За человека","Per person"))+'</div></div>'+
+      '<div class="cp-two"><div class="cp-f"><span>'+T("Коммунальные","Utilities")+'</span><div class="hb-seg">'+radio("utilities","yes",T("Есть","Yes"),true)+radio("utilities","no",T("Нет","No"))+'</div></div>'+
+      '<div class="cp-f"><span>'+T("Всё включено","All included")+'</span><div class="hb-seg">'+radio("included","yes",T("Да","Yes"))+radio("included","no",T("Нет","No"),true)+'</div></div></div>'+
+      '<label class="cp-f lf-extra"><span>'+T("Что оплачивается отдельно","Paid separately")+' <small>'+T("необязательно","optional")+'</small></span><input name="extra_costs" maxlength="200" placeholder="WiFi €10"></label>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Свободно с","Available from")+'</span><input type="date" name="available" min="'+today+'" required></label>'+
+      '<label class="cp-f"><span>'+T("Договор","Contract")+'</span><select name="contract">'+opt("with",T("С контрактом","With contract"))+opt("without",T("Без контракта","No contract"))+opt("both",T("Оба варианта","Either"))+'</select></label></div>'+
+      '<div class="cp-f"><span>'+T("Для кого","Who for")+'</span><div class="hb-seg">'+radio("gender","all",T("Для всех","Anyone"),true)+radio("gender","female",T("Девушки","Women"))+radio("gender","male",T("Парни","Men"))+'</div></div>'+
+      '<label class="cp-f"><span>'+T("Адрес","Address")+'</span><input name="address" maxlength="200" required placeholder="Via Roma 10, Roma"></label>'+
+      '<label class="cp-f"><span>'+T("Описание","Description")+'</span><textarea name="description" maxlength="1500" rows="4" required placeholder="'+T("Транспорт, мебель, соседи, правила","Transport, furniture, flatmates, rules")+'"></textarea></label>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Телефон","Phone")+'</span><input name="phone" type="tel" maxlength="30" required placeholder="+39 …"></label>'+
+      '<label class="cp-f"><span>WhatsApp <small>'+T("необязательно","optional")+'</small></span><input name="whatsapp" type="tel" maxlength="30" placeholder="+39 …"></label></div>'+
+      '<p class="lf-note">'+ico("check")+T("После проверки модератором объявление появится у всех. Писать по нему будут нашему менеджеру.","After moderation it goes live. Inquiries go to our manager.")+'</p>'+
+      '<p class="cp-err" role="alert"></p><button type="submit" class="hb-btn gold wide">'+T("Отправить на модерацию","Send for review")+'</button></form>', "cp-sheet");
+    const f = d.querySelector("form"); f._photos = [];
+    const box = f.querySelector(".lf-photos"), files = f.querySelector('input[name="files"]');
+    f._renderPhotos = () => {
+      box.innerHTML = f._photos.map((p,i) => '<span class="lf-ph"><img src="'+p.thumb+'" alt=""><button type="button" data-hb="ph-del" data-key="'+i+'" aria-label="'+T("Убрать","Remove")+'">'+ico("x")+'</button></span>').join("")+
+        (f._photos.length < 10 ? '<button type="button" class="lf-add">'+ico("photo")+'<b>'+T("Добавить","Add")+'</b></button>' : '');
+      box.querySelector(".lf-add")?.addEventListener("click", () => files.click());
+    };
+    f._renderPhotos();
+    files.addEventListener("change", async () => {
+      const err = f.querySelector(".cp-err"); err.textContent = "";
+      for (const file of [...files.files].slice(0, 10 - f._photos.length)){
+        try{ f._photos.push(await shrink(file)); }catch(e){ err.textContent = e.message; }
+      }
+      files.value = ""; f._renderPhotos(); haptic();
+    });
+    const syncForm = () => {
+      f.querySelector(".lf-ptype").hidden = f.room.value === "Single";
+      f.querySelector(".lf-extra").hidden = f.included.value === "yes";
+    };
+    f.addEventListener("change", syncForm); syncForm();
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = f.querySelector(".cp-err"), btn = f.querySelector('[type="submit"]');
+      const need = (ok, msg, el) => { if (!ok){ err.textContent = msg; el?.focus?.(); throw 0; } };
+      try{
+        need(f._photos.length, T("Добавьте хотя бы одно фото","Add at least one photo"));
+        need(/^\d{1,6}$/.test(f.price.value.trim()), T("Цена — только цифрами","Price must be a number"), f.price);
+        need(f.available.value, T("Выберите дату","Pick a date"), f.available);
+        need(f.address.value.trim().length >= 3, T("Укажите адрес","Add the address"), f.address);
+        need(f.description.value.trim().length >= 10, T("Опишите жильё подробнее","Describe the home a bit more"), f.description);
+        need(/^[+\d][\d\s()-]{5,29}$/.test(f.phone.value.trim()), T("Проверьте телефон","Check the phone number"), f.phone);
+      }catch(x){ if (x === 0) return; throw x; }
+      btn.disabled = true; btn.classList.add("busy"); err.textContent = "";
+      const label = btn.textContent;
+      try{
+        const urls = [];
+        for (let i = 0; i < f._photos.length; i++){
+          btn.textContent = T("Загружаем фото ","Uploading photo ")+(i+1)+" / "+f._photos.length;
+          const ph = f._photos[i];
+          if (!ph.url) ph.url = (await window.SIGate.call("photo.upload", {data:ph.data}, {timeout:45000})).url;
+          urls.push(ph.url);
+        }
+        btn.textContent = T("Отправляем…","Sending…");
+        const [y,m,dd] = f.available.value.split("-");
+        await window.SIGate.call("listing.create", {
+          photos:urls, city:f.city.value, housing_type:f.housing_type.value, room:f.room.value,
+          price:f.price.value.trim(), price_type:f.room.value === "Single" ? "property" : f.price_type.value,
+          utilities:f.utilities.value === "yes", deposit:f.deposit.value.trim() || "0", available_from:dd+"."+m+"."+y,
+          included:f.included.value === "yes", extra_costs:f.extra_costs.value.trim() || null, contract:f.contract.value,
+          gender:f.gender.value, address:f.address.value.trim(), description:f.description.value.trim(),
+          phone:f.phone.value.trim(), whatsapp:f.whatsapp.value.trim() || "",
+        });
+        try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
+        d.close(); say(T("Отправлено на модерацию — сообщим, когда опубликуем","Sent for review — we’ll let you know once it’s live"));
+      }catch(ex){ console.error(ex); err.textContent = ex?.message || T("Не получилось отправить. Попробуйте ещё раз.","Couldn’t send. Try again."); }
+      finally{ btn.disabled = false; btn.classList.remove("busy"); btn.textContent = label; }
+    });
+  }
+
   // ---------- выбор города и типа жилья на главной ----------
   function openPicker(sel, title){
     const city = sel.id === "rent-city", all = G.listings();
@@ -13767,7 +13659,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   function loadUserEvents(){
     const fs = G.db(); if (!fs) return;
     try{
-      fs.collection("si2_events").where("active","==",true).limit(200).onSnapshot(snap => {
+      fs.collection("si2_meetups").where("active","==",true).limit(200).onSnapshot(snap => {
         userEvents = snap.docs.map(d => ({...d.data(), id:d.id, _user:true}));
         window.SI_USER_EVENTS = userEvents;
         mergeEvents(); updateBell();
@@ -13818,24 +13710,21 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       if (title.length < 3){ err.textContent = T("Напишите название","Add a title"); return; }
       if (!f.date.value){ err.textContent = T("Выберите дату","Pick a date"); return; }
       if (link && !/^https:\/\/\S+$/i.test(link)){ err.textContent = T("Ссылка должна начинаться с https://","The link must start with https://"); return; }
-      const FV = window.firebase.firestore.FieldValue;
-      btn.disabled = true; err.textContent = "";
+      btn.disabled = true; err.textContent = ""; btn.classList.add("busy");
       try{
-        await G.db().collection("si2_events").doc().set({
-          owner_id:Number(u.id), name:[u.first_name, u.last_name].filter(Boolean).join(" ").slice(0,60) || T("Студент","Student"), username:u.username || null,
+        await window.SIGate.call("meetup.save", {
           title:title.slice(0,70), date:f.date.value + (f.time.value ? "T"+f.time.value : ""), city:f.city.value || null,
           place:f.place.value.trim().slice(0,60) || null, text:f.text.value.trim().slice(0,300) || null, link:link || null,
-          active:true, created_at:FV.serverTimestamp(), updated_at:FV.serverTimestamp(),
         });
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(T("Событие опубликовано","Event published"));
-      }catch(ex){ console.error(ex); err.textContent = T("Не получилось сохранить. Попробуйте ещё раз.","Couldn’t save. Try again."); btn.disabled = false; }
+      }catch(ex){ console.error(ex); err.textContent = ex?.message || T("Не получилось сохранить. Попробуйте ещё раз.","Couldn’t save. Try again."); btn.disabled = false; btn.classList.remove("busy"); }
     });
   }
   async function removeEvent(id){
     const ok = await new Promise(r => { try{ if (tgw?.showConfirm && tgAt("6.2")) return tgw.showConfirm(T("Удалить событие?","Delete this event?"), r); }catch{} r(confirm(T("Удалить событие?","Delete this event?"))); });
     if (!ok) return;
-    try{ await G.db().collection("si2_events").doc(id).delete(); say(T("Удалено","Deleted")); }catch(e){ console.error(e); say(T("Не удалось удалить","Couldn’t delete")); }
+    try{ await window.SIGate.call("meetup.delete", {id}); say(T("Удалено","Deleted")); }catch(e){ console.error(e); say(e?.message || T("Не удалось удалить","Couldn’t delete")); }
   }
 
   // ---------- колокольчик: 10 последних публикаций ----------
@@ -13891,7 +13780,11 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     switch (a){
       case "close": el.closest("dialog")?.close(); return;
       case "tab": haptic(); window.goTab(key); return;
-      case "compose": haptic("medium"); compose(); return;
+      case "compose": haptic("medium"); if (el.closest("#screen-services, #my-services, .sd")) compose(); else chooser(); return;
+      case "post-home": el.closest("dialog")?.close(); setTimeout(composeListing, 60); return;
+      case "post-svc": el.closest("dialog")?.close(); setTimeout(() => compose(), 60); return;
+      case "post-event": el.closest("dialog")?.close(); setTimeout(composeEvent, 60); return;
+      case "ph-del": { const f = el.closest("form"); f?._photos?.splice(Number(key), 1); f?._renderPhotos?.(); return; }
       case "svc": openService(id); return;
       case "listing": el.closest("dialog")?.close(); window.openListing(id); return;
       case "calc": haptic(); try{ openCalc(); }catch{} return;
@@ -13966,7 +13859,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   tidyMyListings();
   const sp = tgw?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("startapp") || "";
   if (sp.startsWith("service_")) pendingService = sp.slice(8);
-  window.SIHub = {compose, renderAll, openService, lightbox, latest, composeEvent, get services(){ return services; }};
+  window.SIHub = {compose, composeListing, chooser, renderAll, openService, lightbox, latest, composeEvent, get services(){ return services; }};
   renderHome();
   loadServices(); loadUserEvents(); loadBotConfig();
   // лента и главная обновляются, когда приходят объявления
