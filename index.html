@@ -1,5 +1,46 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8efe3"><title>Students Italy · Жильё</title><script>
+<html lang="ru"><head>
+<script>
+/* Совместимость со старыми WebView Telegram и общие помощники для монет.
+   crypto.randomUUID есть только в iOS 15.4+ / Chrome 92+ — без него не начислялись награды. */
+(function(){
+  function bytes(){
+    var a = new Uint8Array(16);
+    try{ (window.crypto || window.msCrypto).getRandomValues(a); }
+    catch(e){ for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random()*256); }
+    return a;
+  }
+  window.siUUID = function(){
+    try{ if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID(); }catch(e){}
+    var b = bytes(); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function(x){ return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+    return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+  };
+  try{ if (window.crypto && typeof window.crypto.randomUUID !== "function") window.crypto.randomUUID = window.siUUID; }catch(e){}
+  try{
+    if (window.crypto && typeof window.crypto.getRandomValues !== "function")
+      window.crypto.getRandomValues = function(a){ for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random()*4294967296) >>> 0; return a; };
+  }catch(e){}
+
+  var isEn = function(){ return document.documentElement.lang === "en"; };
+  window.siCoinWord = function(n){
+    n = Math.abs(Math.round(Number(String(n).replace(/[^\d-]/g,"")) || 0));
+    if (isEn()) return n === 1 ? "coin" : "coins";
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "монета";
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "монеты";
+    return "монет";
+  };
+  // «25 XP» → «25 монет», «Недостаточно XP» → «Недостаточно монет»
+  window.siCoinText = function(s){
+    return String(s == null ? "" : s)
+      .replace(/(\d[\d\s .,]*)\s*XP\b/g, function(m, num){ return num.trim() + " " + window.siCoinWord(num); })
+      .replace(/\bXP\b/g, isEn() ? "coins" : "монет");
+  };
+})();
+
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8efe3"><title>Students Italy · Жильё</title><script>
 const requested=new URLSearchParams(location.search).get("lang");let saved;try{saved=localStorage.getItem("italyHousingLanguage");}catch{}
 document.documentElement.lang=(["en","ru"].includes(requested)?requested:saved)==="en"?"en":"ru";
 document.title=document.documentElement.lang==="en"?"Students Italy · Housing":"Students Italy · Жильё";
@@ -5889,6 +5930,159 @@ return maplibregl$1;
 @media(prefers-reduced-motion:reduce){.rw *,.rv-dialog *,.rw-float{animation:none!important;transition:none!important}}
 
 </style>
+<style id="si-v9">
+/* ===== v9: тёплая тема, монеты, профиль, рейтинг, анимации ===== */
+/* Тёплые переменные вместо почти белых: их используют карточки, поля, кнопки по всему приложению. */
+html body,html body.se-active{
+  --paper:#fbf1e2!important;--card:#fbf1e2!important;--slate-700:#f1e1ca!important;
+  --line:#e2cbab!important;--ink:#33261b!important;--text-1:#6d5745!important}
+html body,html body.se-active{background:radial-gradient(140% 60% at 50% -8%,#fbf0de 0%,#f1e0c7 46%,#e6cfb1 100%)!important;background-attachment:fixed!important}
+.listing-card,.mini-card,.rent-card,.profile-actions-card,.review-card{box-shadow:0 8px 22px #6b42200f,0 1px 0 #fff8 inset!important}
+.section-title h2{display:flex;align-items:center;gap:9px}
+.section-title h2::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(140deg,#c0623f,#8e432b);box-shadow:0 0 0 4px #a6543722}
+
+/* монета */
+.coin{position:relative;display:inline-block;flex:none;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.17em;
+  background:radial-gradient(circle at 34% 28%,#fff6cf 0 14%,#f6cd5a 36%,#d99a26 72%,#b0731a 100%);
+  box-shadow:inset 0 0 0 .08em #a86c15,inset 0 0 0 .15em #f8da7c,0 .07em .14em #6b3f0a55}
+.coin::after{content:"";position:absolute;inset:27%;border-radius:50%;box-shadow:inset 0 0 0 .07em #a86c15b0,0 .04em 0 #fff6}
+.coin.big{width:42px;height:42px;vertical-align:middle}
+.cn{display:inline-flex;align-items:center;gap:.3em;font-weight:700;white-space:nowrap}
+.cn.sm{font-size:12px}
+.rw-btn .coin{width:1.1em;height:1.1em}
+.rw-float{display:flex;align-items:center;gap:4px;color:#b7781f!important}
+.rw-float .coin{width:20px;height:20px;animation:coin-flip .9s ease-in-out}
+@keyframes coin-flip{0%{transform:rotateY(0)}100%{transform:rotateY(720deg)}}
+
+/* шапка «Наград» */
+.rw-hero{grid-template-columns:84px minmax(0,1fr)!important;grid-template-areas:"ring main" "lvl lvl" "chips chips";row-gap:12px!important;padding:18px!important;border-radius:24px!important;position:relative;overflow:hidden}
+.rw-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#f3c87933,transparent 70%);pointer-events:none}
+.rw-hero-guest{grid-template-areas:none!important;grid-template-columns:minmax(0,1fr) auto!important}
+.rw-hero .rw-ring{grid-area:ring;width:84px;height:84px}
+.rw-hero-main{grid-area:main}
+.rw-bal{display:flex!important;align-items:center;gap:9px;margin:3px 0 0!important;font:600 36px/1 Georgia,serif!important;letter-spacing:-.02em}
+.rw-bal .coin{width:30px;height:30px;animation:coin-spin 5s ease-in-out infinite}
+@keyframes coin-spin{0%,80%,100%{transform:rotateY(0)}90%{transform:rotateY(180deg)}}
+.rw-bal-w{display:block;margin-top:4px;font-size:13px;opacity:.85}
+.rw-hero-lvl{grid-area:lvl}
+.rw-hero-lvl span{display:block;margin-top:7px;font-size:12.5px;opacity:.9}
+.rw-hero-chips{grid-area:chips;display:flex;flex-wrap:wrap;gap:8px}
+.rw-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border:1px solid #fff2dc40;border-radius:20px;background:#ffffff1f;color:#fff3df;font:650 13px var(--font-body);cursor:pointer;backdrop-filter:blur(6px)}
+.rw-chip .rw-i{width:16px;height:16px;color:#f3c879}.rw-chip .rw-i.sm{width:13px;height:13px;opacity:.7}
+.rw-i.sm{width:14px;height:14px}
+
+/* карточки «Наград» теплее */
+.rw-task,.rw-invite,.rw-more,.rw-how,.rw-coupon,.rw-pcard{background:linear-gradient(160deg,#fcf3e6,#f5e6d0)!important;border-color:#e4cfb1!important}
+.rw-tabs{background:#e9d6bb!important}
+.rw-tab[aria-selected=true]{background:linear-gradient(160deg,#fffaf1,#f8ead6)!important}
+.rw-loot li[data-kind=xp] .coin{width:17px;height:17px}
+
+/* пример открытия и обмен */
+.rw-demo{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:0;border:0;background:none;color:#8a4a2c;font:650 13px var(--font-body);cursor:pointer}
+.rw-demo .rw-i{width:15px;height:15px;padding:3px;border-radius:50%;background:#a65437;color:#fff8ee;fill:#fff8ee}
+.rw-soon{position:relative;margin:4px 0 12px;padding:15px;border-radius:19px;border:1px dashed #cfae83;background:repeating-linear-gradient(135deg,#f7ead6 0 12px,#f3e3cb 12px 24px);overflow:hidden}
+.rw-soon-tag{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;background:#3b2410;color:#f3c879;font:700 11px var(--font-body);letter-spacing:.06em;text-transform:uppercase}
+.rw-soon-tag .rw-i{width:13px;height:13px;animation:rw-hg 2.4s ease-in-out infinite}
+@keyframes rw-hg{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.rw-soon-head{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;padding-right:70px}
+.rw-soon-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#d9a54e,#a8692c);color:#fff6e0}
+.rw-soon-head b{display:block;font:600 19px Georgia,serif;color:#30251b}
+.rw-soon-head small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#6d5745}
+.rw-soon-list{display:grid;gap:6px;margin:13px 0 12px}
+.rw-soon-list div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:#fffaf1b0;font-size:13.5px;color:#5b4632;filter:grayscale(.35);opacity:.85}
+
+/* профиль: тёмная шапка как у «Наград» */
+#screen-profile .profile-summary{position:relative;overflow:hidden;border-radius:26px!important;border:1px solid #fff0d640!important;color:#fff6e8!important;
+  background:linear-gradient(118deg,#36281cf2,#573c26e8 52%,#8a522ddc),var(--si-image-season-rome,none) 72% 30%/cover!important;box-shadow:0 16px 34px #4a2d1438!important}
+#screen-profile .profile-summary::after{content:"";position:absolute;left:-70px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#f3c87926,transparent 70%);pointer-events:none}
+#screen-profile .profile-summary #profileName{color:#fff6e8!important;font-family:Georgia,serif;font-size:21px;font-weight:600}
+#screen-profile .profile-summary #profileHandle{color:#f0d3a8!important}
+#screen-profile .profile-summary .profile-avatar-sm{background:linear-gradient(140deg,#f6d38a,#c98a3c)!important;color:#3b2410!important;border:0!important;box-shadow:0 0 0 3px #3b2a1c,0 0 0 5px #e7b768aa,0 8px 18px #0004!important}
+#screen-profile .profile-summary .profile-bio{color:#f6e6cf!important;font-size:13.5px!important}
+#screen-profile .profile-summary .profile-bio.is-empty{color:#f6e6cfa8!important}
+#screen-profile .profile-summary .profile-detail{background:#ffffff17!important;border:1px solid #ffffff2b!important;backdrop-filter:blur(6px)}
+#screen-profile .profile-summary .profile-detail span{color:#f0d3a8!important}
+#screen-profile .profile-summary .profile-detail b{color:#fff8ee!important}
+#screen-profile .profile-summary .profile-edit-btn{background:#fff4e2!important;color:#5b3a1f!important;border-color:transparent!important;box-shadow:0 6px 14px #0002}
+#screen-profile .profile-summary .profile-edit-btn svg{color:#a65437}
+#favoritesList .empty{border:1px dashed #d6b893;border-radius:22px;background:linear-gradient(160deg,#f6e6cf,#efdcc0)}
+#favoritesList .empty .glyph{background:linear-gradient(140deg,#c0623f,#8e432b)!important;color:#fff4e2!important;border:0!important;animation:rw-beat 2.2s ease-in-out infinite}
+@keyframes rw-beat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.12)}80%{transform:scale(.97)}}
+.profile-actions-card{background:linear-gradient(160deg,#f8ead6,#efdbbd)!important;border-color:#e2cbab!important}
+.profile-action-grid button{background:#fffaf1!important;border-color:#e8d5bb!important;box-shadow:0 3px 9px #6b42200d}
+.profile-action-grid button span{border:0!important;border-radius:13px!important;color:#fff4e2!important;background:linear-gradient(140deg,#b95d3c,#8e432b)!important}
+.profile-action-grid button:nth-child(2) span{background:linear-gradient(140deg,#7c9270,#4f6b45)!important}
+.profile-action-grid button:nth-child(3) span{background:linear-gradient(140deg,#7d97ab,#4d667a)!important}
+.profile-action-grid button:nth-child(4) span{background:linear-gradient(140deg,#e0ad55,#a8692c)!important}
+.profile-action-grid button span svg{color:#fff4e2!important;stroke:#fff4e2}
+
+/* карточка клуба и рейтинг в профиле */
+#club-profile{display:grid;gap:12px;margin-top:14px}
+#club-profile .rw-pcard{margin:0}
+.rw-pcard small{display:flex!important;align-items:center;gap:4px;flex-wrap:wrap}
+.rw-rcard{padding:14px 14px 12px;border-radius:22px;border:1px solid #e2cbab;background:linear-gradient(165deg,#fcf3e6,#f1dfc4);box-shadow:0 8px 22px #6b42200f}
+.rw-rc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.rw-rc-head b{display:flex;align-items:center;gap:7px;font:600 18px Georgia,serif;color:#30251b}
+.rw-rc-head b .rw-i{color:#c0842f}
+.rw-rc-head button{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:#8a4a2c;font:650 13px var(--font-body);cursor:pointer}
+.rw-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;margin:14px 0 12px}
+.rw-pod{position:relative;display:grid;justify-items:center;gap:4px;min-width:0;text-align:center}
+.rw-pod .av{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font:700 16px var(--font-body);color:#3b2410;background:linear-gradient(140deg,#efd9b4,#cfa46a);box-shadow:0 0 0 3px #fbf1e2,0 6px 14px #6b42201f}
+.rw-pod.p1 .av{width:62px;height:62px;font-size:19px;background:linear-gradient(140deg,#ffe28f,#e0a531);box-shadow:0 0 0 3px #fbf1e2,0 0 22px #f2c24f88}
+.rw-pod.p2 .av{background:linear-gradient(140deg,#eceae4,#b6b0a3)}
+.rw-pod.p3 .av{background:linear-gradient(140deg,#f0c9a6,#c4875a)}
+.rw-pod.me .av{box-shadow:0 0 0 3px #a65437,0 0 0 6px #a6543733}
+.rw-pod .crown{position:absolute;top:-17px;color:#d99a26;animation:rw-float 2.8s ease-in-out infinite}
+.rw-pod .crown .rw-i{width:22px;height:22px;fill:#f6cd5a}
+.rw-pod .nm{max-width:100%;overflow:hidden;font-size:12.5px;font-weight:650;color:#30251b;text-overflow:ellipsis;white-space:nowrap}
+.rw-pod .stand{display:grid;place-items:center;width:100%;margin-top:2px;border-radius:13px 13px 5px 5px;color:#fff8ee;font:700 21px Georgia,serif;transform-origin:bottom}
+.rw-pod.p1 .stand{height:66px;background:linear-gradient(180deg,#e6b14f,#b4741f)}
+.rw-pod.p2 .stand{height:48px;background:linear-gradient(180deg,#bdb6aa,#8a8377)}
+.rw-pod.p3 .stand{height:36px;background:linear-gradient(180deg,#cf9466,#985832)}
+.rw-podium.mini .av{width:42px;height:42px;font-size:14px}.rw-podium.mini .p1 .av{width:52px;height:52px;font-size:17px}
+.rw-podium.mini .p1 .stand{height:48px}.rw-podium.mini .p2 .stand{height:34px}.rw-podium.mini .p3 .stand{height:26px}
+.rw-podium.mini .stand{font-size:17px}
+.rw-pod.empty .av{opacity:.4}
+.screen.active .rw-pod .stand,.rw-rank-dialog .rw-pod .stand{animation:rw-grow .7s cubic-bezier(.2,1.2,.4,1) both}
+.rw-pod.p1 .stand{animation-delay:.15s!important}.rw-pod.p3 .stand{animation-delay:.08s!important}
+@keyframes rw-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.rw-pod .av.sk,.rw-rcard.is-loading .stand{background:linear-gradient(90deg,#ead8bd,#f6e9d6,#ead8bd)!important;background-size:200% 100%!important;animation:rw-sk 1.2s linear infinite!important;box-shadow:none!important}
+@keyframes rw-sk{to{background-position:-200% 0}}
+.rw-myplace{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 12px;border-radius:15px;background:linear-gradient(120deg,#a65437,#86402a);color:#fff6e8}
+.rw-mp-n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#ffffff26;font:700 18px Georgia,serif}
+.rw-myplace b{display:block;font-size:14px}.rw-myplace small{display:block;margin-top:1px;font-size:12px;opacity:.88}
+.rw-rank{grid-template-columns:28px 36px minmax(0,1fr) auto!important;padding:9px 8px!important}
+.rw-rank .av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#efdcc0;color:#5b3a1f;font:700 12.5px var(--font-body)}
+.rw-rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-rank .nm em{font-style:normal;font-size:11px;padding:2px 6px;border-radius:8px;background:#a65437;color:#fff8ee;margin-left:4px}
+.rw-rank b:first-child{font-size:15px;color:#8a7864!important}
+.rw-rank-dialog .rw-rank{animation:rw-in .35s ease both;animation-delay:calc(var(--i,0)*30ms)}
+.rw-rank-dialog .rw-myplace{position:sticky;bottom:0;margin-top:10px}
+
+/* открытие кейса: монеты и демо */
+.rv-card .coin.big{width:40px;height:40px}
+.rv-prize .coin.big{width:62px;height:62px;animation:coin-flip 1.2s ease-out}
+.rv-stage.is-demo .rv-chest img{filter:drop-shadow(0 12px 10px #3b241045) saturate(.9)}
+.rv-demo-tag{position:absolute;top:2px;left:16px;z-index:3;padding:4px 10px;border-radius:20px;background:#3b2410;color:#f3c879;font:700 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+.rv-note{max-width:290px;padding:8px 12px;border-radius:12px;background:#fff8eecc;line-height:1.4}
+
+/* появление блоков при переходе на экран */
+.screen.active .profile-summary,.screen.active #club-profile>*,.screen.active .profile-actions-card,.screen.active #home-extras>*,.screen.active .rent-search{animation:rw-in .5s cubic-bezier(.2,.7,.2,1) both}
+.screen.active #club-profile>*:nth-child(1){animation-delay:.06s}.screen.active #club-profile>*:nth-child(2){animation-delay:.12s}
+.screen.active #home-extras>*:nth-child(2){animation-delay:.05s}.screen.active #home-extras>*:nth-child(3){animation-delay:.1s}.screen.active #home-extras>*:nth-child(4){animation-delay:.15s}
+.se-shortcut,.rw-pcard,.rw-box,.rw-case,.profile-action-grid button,.si-crates button{transition:transform .15s ease}
+.se-shortcut:active,.rw-pcard:active,.rw-box:active,.si-crates button:active,.profile-action-grid button:active{transform:scale(.96)}
+.si-crates button img{transition:transform .3s}.si-crates button:active img{transform:scale(1.08) rotate(-4deg)}
+.home-shortcuts .se-shortcut svg{transition:transform .3s}
+@media(prefers-reduced-motion:reduce){.coin,.rw-pod *,.screen.active *{animation:none!important}}
+
+#favoritesList .empty .glyph svg{color:#fff4e2!important;stroke:#fff4e2!important}
+.profile-action-grid button span{display:grid!important;place-items:center;width:42px!important;height:42px!important}
+.profile-action-grid button span svg{width:21px;height:21px}
+.rw-dialog .rw-btn:not(.ink):not(.gold){background:#fffaf2!important;color:#5b3a1f!important;border:1px solid #d9c6ad!important;box-shadow:none!important}
+.rw-dialog .rw-btn.ink{background:linear-gradient(140deg,#a65437,#86402a)!important;color:#fff8ee!important}
+
+</style>
 </head><body>
 <template id="page-ru">
 <div id="splash" aria-hidden="true"><i class="sp-half sp-top"></i><i class="sp-half sp-bot"></i><div class="sp-core"><div class="sp-scene"><i class="sp-sun"></i><svg class="sp-sky" viewBox="0 0 220 120" fill="none" aria-hidden="true">
@@ -10919,7 +11113,7 @@ window.ClubDefaults = {
   const iso = d => d.toISOString(), day = d => iso(d).slice(0,10);
   const plusDays = (d,n) => new Date(d.getTime()+n*86400000);
   const week = d => day(plusDays(d,-((d.getUTCDay()+6)%7)));
-  const uuid = () => crypto.randomUUID();
+  const uuid = () => window.siUUID();
   const safe = v => encodeURIComponent(String(v));
   const ref = (group,id) => db().collection("si2_"+group).doc(safe(id));
   function db(){ensure(window.firebase?.apps?.length,"Соединение с Firebase недоступно.");return firebase.firestore();}
@@ -11384,8 +11578,8 @@ window.ClubDefaults = {
       dialog(t("Активность","Activity"),hist.length?'<ul class="se-activity-list">'+hist.slice(0,30).map(l=>{
         const when=new Date(l.created);
         const date=Number.isNaN(+when)?"":when.toLocaleDateString(en?"en-GB":"ru-RU",{day:"numeric",month:"short"});
-        return '<li><span><b>'+escape(l.label)+'</b><small>'+escape(date)+'</small></span><strong>'+(Number(l.xp)>=0?"+":"")+number(l.xp,en)+' XP</strong></li>';
-      }).join("")+'</ul>':'<p class="se-notice">'+(state.data?t("Здесь появятся ваши начисления XP.","Your XP activity will appear here."):t("Откройте Mini App в Telegram, чтобы посмотреть историю начислений.","Open the Mini App in Telegram to see your XP history."))+'</p>');return;
+        return '<li><span><b>'+escape(window.siCoinText(l.label))+'</b><small>'+escape(date)+'</small></span><strong>'+(Number(l.xp)>=0?"+":"")+number(l.xp,en)+' <i class="coin" aria-hidden="true"></i></strong></li>';
+      }).join("")+'</ul>':'<p class="se-notice">'+(state.data?t("Здесь появятся ваши начисления монет.","Your coin activity will appear here."):t("Откройте Mini App в Telegram, чтобы посмотреть историю начислений.","Open the Mini App in Telegram to see your coin history."))+'</p>');return;
     }
     if(action==="universities")universityDialog();
   }
@@ -11419,17 +11613,19 @@ window.ClubDefaults = {
 </script>
 <script>
 /* Анимация открытия кейса. Приз уже записан в базу до начала анимации — это только показ. */
-window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest}){
+window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, demo}){
   const t = (ru, eng) => en ? eng : ru;
-  const esc = escape || (s => String(s ?? ""));
+  const esc0 = escape || (s => String(s ?? ""));
+  const esc = s => esc0(window.siCoinText ? window.siCoinText(s) : s);
+  const COIN = '<i class="coin" aria-hidden="true"></i>';
   const P = window.RW_PRIZE || {};
   const kindOf = r => String(r||"").startsWith("xp") ? "xp" : (["free","club20"].includes(r) ? "gold" : "coupon");
-  const iconOf = r => { const k = String(r||"").startsWith("xp") ? "xp" : r; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.coupon||"")+'</svg>'; };
+  const iconOf = r => { if (String(r||"").startsWith("xp")) return '<i class="coin big" aria-hidden="true"></i>'; const k = r; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.coupon||"")+'</svg>'; };
   const options = pool?.length ? pool : [{title:prize.title, reward:prize.xp?"xp:"+prize.xp:"coupon", weight:1}];
   const winReward = prize.xp ? "xp:"+prize.xp : (options.find(o => o.title === prize.title)?.reward || "coupon");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dlg = modal(t("Открываем кейс…","Opening the case…"),
-    '<div class="rv-stage"><div class="rv-chest"><i class="rv-rays"></i>'+(chest?'<img alt="" src="'+chest+'">':'')+'</div>'+
+  const dlg = modal(demo ? t("Пример открытия","Preview opening") : t("Открываем кейс…","Opening the case…"),
+    '<div class="rv-stage'+(demo?' is-demo':'')+'">'+(demo?'<span class="rv-demo-tag">'+t("Демо","Demo")+'</span>':'')+'<div class="rv-chest"><i class="rv-rays"></i>'+(chest?'<img alt="" src="'+chest+'">':'')+'</div>'+
     '<div class="rv-reel" hidden><div class="rv-window"><div class="rv-track"></div></div><i class="rv-pin"></i></div>'+
     '<div class="rv-result" hidden></div><div class="rv-confetti" aria-hidden="true"></div></div>'+
     '<div class="rv-foot"><button type="button" class="rw-btn" data-rv-skip>'+t("Пропустить","Skip")+'</button></div>', "rv-dialog");
@@ -11465,11 +11661,21 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     if (done || !dlg.isConnected) return;
     done = true; timers.forEach(clearTimeout); cancelAnimationFrame(frame); anim?.cancel();
     chestEl.hidden = true; reel.hidden = true; result.hidden = false;
-    result.innerHTML = '<span class="rv-prize" data-kind="'+kindOf(winReward)+'">'+iconOf(winReward)+'</span><small>'+t("Ваша награда","Your reward")+'</small><strong>'+esc(prize.title)+'</strong>'+
-      (prize.code ? '<small>'+t("Купон уже лежит в «Мои награды»","The coupon is in “My rewards”")+'</small>' : '')+
+    result.innerHTML = '<span class="rv-prize" data-kind="'+kindOf(winReward)+'">'+iconOf(winReward)+'</span><small>'+(demo?t("Могло бы выпасть","You could get"):t("Ваша награда","Your reward"))+'</small><strong>'+esc(prize.title)+'</strong>'+
+      (prize.code && !demo ? '<small>'+t("Купон уже лежит в «Мои награды»","The coupon is in “My rewards”")+'</small>' : '')+
       (levelUp ? '<small class="rv-lvl">'+t("Новый уровень: ","New level: ")+levelUp+'</small>' : '');
-    $("h2").textContent = t("Поздравляем!","Congratulations!");
-    foot.innerHTML = '<button type="button" class="rw-btn ink" data-ca="tab" data-key="mine">'+t("Мои награды","My rewards")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
+    if (demo){
+      $("h2").textContent = t("Вот так это выглядит","This is how it looks");
+      result.insertAdjacentHTML("beforeend", '<small class="rv-note">'+t("Это пример — награда не начисляется. В настоящем кейсе приз сразу попадёт в «Мои награды».","This is a preview — nothing is credited. A real case puts the prize straight into “My rewards”.")+'</small>');
+      foot.innerHTML = (demo.canBuy
+          ? '<button type="button" class="rw-btn ink" data-ca="exchange" data-key="'+demo.key+'">'+t("Открыть за ","Open for ")+Number(demo.price).toLocaleString(en?"en-GB":"ru-RU")+' '+COIN+'</button>'
+          : demo.signed ? '<button type="button" class="rw-btn ink" data-ca="tab" data-key="tasks">'+t("Копить монеты","Earn coins")+'</button>'
+          : '<a class="rw-btn ink" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+t("Открыть в Telegram","Open in Telegram")+'</a>')+
+        '<button type="button" class="rw-btn" data-ca="demo" data-key="'+demo.key+'">'+t("Ещё раз","Again")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
+    } else {
+      $("h2").textContent = t("Поздравляем!","Congratulations!");
+      foot.innerHTML = '<button type="button" class="rw-btn ink" data-ca="tab" data-key="mine">'+t("Мои награды","My rewards")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
+    }
     if (!reduce) confetti();
     try{ hf()?.notificationOccurred?.("success"); }catch{}
   }
@@ -11525,10 +11731,19 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     home:'<path d="m4 11 8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/><path d="m9.6 17.2 4.8-4.8"/><circle cx="10" cy="12.8" r=".6"/><circle cx="14" cy="16.8" r=".6"/>',
     crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 16h14"/>',
   };
+  I.swap = '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/>';
+  I.hourglass = '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5-4 8.5s4 4.5 4 8.5"/>';
+  I.play = '<path d="M8 5.5v13l10.5-6.5z"/>';
   const icon = (k, cls="") => '<svg class="rw-i '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[k]||I.star)+'</svg>';
   window.RW_PRIZE = {xp:I.bolt, home5:I.home, docs10:I.paper, club20:I.crown, free:I.star, coupon:I.ticket};
 
   const fmt = x => Number(x||0).toLocaleString(en?"en-GB":"ru-RU");
+  // Валюта клуба — монеты. В базе поле по-прежнему xp; здесь меняется только то, что видит человек.
+  const ct = s => window.siCoinText ? window.siCoinText(s) : String(s ?? "");
+  const coinW = n => window.siCoinWord ? window.siCoinWord(n) : (en ? "coins" : "монет");
+  const COIN = '<i class="coin" aria-hidden="true"></i>';
+  const amt = (n, cls="") => '<span class="cn '+cls+'">'+COIN+fmt(n)+'</span>';
+  const initials = name => String(name||"?").trim().split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase() || "?";
   const dateLabel = v => { const d = new Date(v); return isNaN(d) ? "" : d.toLocaleDateString(en?"en-GB":"ru-RU",{day:"numeric",month:"short"}); };
   const haptic = (k="light") => { try{ tg?.HapticFeedback?.impactOccurred?.(k); }catch{} };
   const notifyH = k => { try{ tg?.HapticFeedback?.notificationOccurred?.(k); }catch{} };
@@ -11545,12 +11760,13 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
   let data=null, publicData=null, connected=false, failure="", tab="tasks", pending=false, syncing=null;
   let activePurchase=null, notified=0, sectionBeforeReady=false, revision=0, last="home", animate=true, animTimer=0;
   const requestKeys = new Map();
+  const rank = {list:null, my:null, at:0, loading:false};
   const originTab = () => document.querySelector(".screen.active")?.id?.replace("screen-","") || "home";
   async function fetchState(){ const v = ++revision; const next = await club.state(); return {...next, version:v}; }
   function readable(e){
     if (e?.code === "permission-denied") return tr("База данных не разрешила это действие.","The database denied this action.");
     if (["unavailable","failed-precondition"].includes(e?.code)) return tr("Нет связи. Попробуйте ещё раз.","No connection. Please retry.");
-    return e?.message || tr("Повторите попытку.","Please try again.");
+    return ct(e?.message || tr("Повторите попытку.","Please try again."));
   }
   function toast(text){
     let el = byId("club-toast");
@@ -11571,9 +11787,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     const fallback = () => { try{ const a=document.createElement("textarea"); a.value=text; a.style.cssText="position:fixed;opacity:0"; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); toast(done); }catch{ toast(text); } };
     try{ navigator.clipboard.writeText(text).then(() => toast(done), fallback); }catch{ fallback(); }
   }
-  function flyAt(rect, text){
+  function flyAt(rect, n){
     if (!rect) return;
-    const f = document.createElement("div"); f.className = "rw-float"; f.textContent = text;
+    const f = document.createElement("div"); f.className = "rw-float"; f.innerHTML = "+"+fmt(n)+" "+COIN;
     f.style.left = (rect.left + rect.width/2) + "px"; f.style.top = rect.top + "px";
     document.body.append(f); setTimeout(() => f.remove(), 1200);
   }
@@ -11593,18 +11809,22 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     if (!data){
       if (failure) return '<section class="rw-hero rw-hero-guest"><div><b>'+tr("Награды не загрузились","Rewards did not load")+'</b><small>'+esc(failure)+'</small></div>'+btn("retry",tr("Повторить","Retry"),"light")+'</section>';
       if (tg?.initData) return '<section class="rw-hero rw-hero-guest rw-loading"><div><b>'+tr("Загружаем ваши награды…","Loading your rewards…")+'</b><small>'+tr("Секунду","Just a second")+'</small></div></section>';
-      return '<section class="rw-hero rw-hero-guest"><div><b>'+tr("Награды за активность","Rewards for being active")+'</b><small>'+tr("Откройте приложение в Telegram, чтобы копить XP и открывать кейсы.","Open the app in Telegram to earn XP and open cases.")+'</small></div><a class="rw-btn light" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть","Open")+'</a></section>';
+      return '<section class="rw-hero rw-hero-guest"><div><b>'+tr("Монеты за активность","Coins for being active")+'</b><small>'+tr("Откройте приложение в Telegram, чтобы копить монеты и открывать кейсы.","Open the app in Telegram to earn coins and open cases.")+'</small></div><a class="rw-btn light" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть","Open")+'</a></section>';
     }
-    const u = data.user, p = pct(u);
-    return '<section class="rw-hero"><div class="rw-ring" style="--p:'+p+'"><b>'+u.level+'</b><small>'+tr("уровень","level")+'</small></div><div class="rw-hero-main"><small>'+esc(levelTitle(u.level))+'</small><b>'+fmt(u.xp)+' XP</b><div class="rw-bar"><i style="width:'+p+'%"></i></div><span>'+(u.next?tr("До уровня ","To level ")+(u.level+1)+" — "+fmt(u.next-u.xp)+" XP":tr("Максимальный уровень","Top level reached"))+'</span></div></section>'+
-      '<div class="rw-wallet">'+icon("bolt")+'<span><b>'+fmt(balance())+' XP</b> '+tr("можно потратить на кейсы","to spend on cases")+'</span>'+(u.streak>1?'<em title="'+tr("Дней подряд","Days in a row")+'">'+icon("flame")+u.streak+'</em>':'')+'</div>';
+    const u = data.user, p = pct(u), b = balance();
+    const place = rank.my ? rank.my+tr(" место"," place") : tr("Рейтинг","Ranking");
+    return '<section class="rw-hero"><div class="rw-ring" style="--p:'+p+'"><b>'+u.level+'</b><small>'+tr("уровень","level")+'</small></div>'+
+      '<div class="rw-hero-main"><small>'+esc(levelTitle(u.level))+'</small><b class="rw-bal">'+COIN+fmt(b)+'</b><span class="rw-bal-w">'+coinW(b)+tr(" на балансе"," in your wallet")+'</span></div>'+
+      '<div class="rw-hero-lvl"><div class="rw-bar"><i style="width:'+p+'%"></i></div><span>'+(u.next?tr("До уровня ","To level ")+(u.level+1)+tr(" — ещё "," — ")+fmt(u.next-u.xp)+" "+coinW(u.next-u.xp):tr("Максимальный уровень","Top level reached"))+'</span></div>'+
+      '<div class="rw-hero-chips"><button type="button" class="rw-chip" data-ca="rating">'+icon("trophy")+place+icon("chevron","sm")+'</button>'+(u.streak>1?'<span class="rw-chip">'+icon("flame")+u.streak+tr(" дн. подряд"," days in a row")+'</span>':'')+'</div></section>';
   }
+
   function how(){
     let hidden = false; try{ hidden = localStorage.getItem("rw-how") === "1"; }catch{}
     if (hidden) return "";
     const step = (ic,t,s) => '<li><span>'+icon(ic)+'</span><b>'+t+'</b><small>'+s+'</small></li>';
     return '<section class="rw-how"><button type="button" class="rw-x" data-ca="how-hide" aria-label="'+tr("Понятно, скрыть","Got it, hide")+'">×</button><h3>'+tr("Как это работает","How it works")+'</h3><ol>'+
-      step("spark",tr("Задания","Tasks"),tr("дают XP","give you XP"))+step("box",tr("Кейсы","Cases"),tr("за XP или ★","for XP or ★"))+step("ticket",tr("Купоны","Coupons"),tr("скидки на услуги","service discounts"))+'</ol></section>';
+      step("spark",tr("Задания","Tasks"),tr("дают монеты","give coins"))+step("box",tr("Кейсы","Cases"),tr("за монеты или ★","for coins or ★"))+step("ticket",tr("Купоны","Coupons"),tr("скидки на услуги","service discounts"))+'</ol></section>';
   }
   function tabsBar(){
     const ready = data ? data.tasks.filter(t=>t.ready).length + (data.gift?1:0) : 0;
@@ -11621,16 +11841,16 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     const social = ["channel","community"].includes(t.metric);
     let action;
     if (t.claimed) action = '<span class="rw-done" aria-label="'+tr("Получено","Claimed")+'">'+icon("check")+'</span>';
-    else if (t.ready) action = btn("claim","+"+t.xp+" XP","gold pulse",'data-key="'+esc(t.id)+'"');
+    else if (t.ready) action = btn("claim","+"+t.xp+" "+COIN,"gold pulse",'data-key="'+esc(t.id)+'"');
     else if (social) action = t.awaiting ? '<span class="rw-wait">'+tr("Проверяем","Checking")+'</span>' : '<a class="rw-btn sm" href="'+esc(t.link)+'" target="_blank" rel="noopener" data-ca="join" data-key="'+t.metric+'">'+tr("Вступить","Join")+'</a>';
     else if (["docs","profile","referral","gift"].includes(t.metric)) action = btn("jump",tr("Перейти","Go"),"sm",'data-key="'+t.metric+'"');
-    else action = '<span class="rw-xp">+'+t.xp+' XP</span>';
+    else action = '<span class="rw-xp">+'+t.xp+' '+COIN+'</span>';
     const bar = t.target>1 && !t.claimed ? '<div class="rw-prog"><span class="rw-mini"><i style="width:'+Math.round(100*t.progress/t.target)+'%"></i></span><em>'+t.progress+'/'+t.target+'</em></div>' : '';
-    return '<div class="rw-task'+(t.claimed?" is-done":t.ready?" is-ready":"")+'" style="--i:'+i+'"><span class="rw-task-ic">'+icon(TASK_IC[t.metric]||"spark")+'</span><div class="rw-task-tx"><b>'+esc(t.title)+'</b><small>'+esc(t.description)+'</small>'+bar+(t.reward_title&&!t.claimed?'<small class="rw-bonus">'+icon("ticket")+esc(t.reward_title)+'</small>':'')+'</div><div class="rw-task-act">'+action+'</div></div>';
+    return '<div class="rw-task'+(t.claimed?" is-done":t.ready?" is-ready":"")+'" style="--i:'+i+'"><span class="rw-task-ic">'+icon(TASK_IC[t.metric]||"spark")+'</span><div class="rw-task-tx"><b>'+esc(ct(t.title))+'</b><small>'+esc(ct(t.description))+'</small>'+bar+(t.reward_title&&!t.claimed?'<small class="rw-bonus">'+icon("ticket")+esc(ct(t.reward_title))+'</small>':'')+'</div><div class="rw-task-act">'+action+'</div></div>';
   }
   function tasksPanel(){
     if (!data) return guestNote();
-    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Заходите каждый день — растёт серия","Come back daily to grow your streak"):tr("Получен. Следующий — завтра","Claimed. Next one tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 XP","gold pulse"):'<span class="rw-done">'+icon("check")+'</span>')+'</div>';
+    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Заходите каждый день — растёт серия","Come back daily to grow your streak"):tr("Получен. Следующий — завтра","Claimed. Next one tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 "+COIN,"gold pulse"):'<span class="rw-done">'+icon("check")+'</span>')+'</div>';
     const groups = [["daily",tr("Сегодня","Today")],["weekly",tr("На этой неделе","This week")],["once",tr("Один раз","One-time")]];
     let n = 0;
     const lists = groups.map(([p,label]) => {
@@ -11640,32 +11860,41 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
       return '<h4 class="rw-h">'+label+'</h4><div class="rw-list">'+items.map(t => taskRow(t, n++)).join("")+'</div>';
     }).join("");
     const r = data.referrals;
-    const invite = '<section class="rw-invite"><div class="rw-invite-top"><span class="rw-task-ic">'+icon("users")+'</span><div><b>'+tr("Пригласите друга — +100 XP","Invite a friend — +100 XP")+'</b><small>'+tr("XP придёт, когда друг заполнит профиль и зайдёт на следующий день.","You get XP once your friend completes the profile and returns the next day.")+'</small></div></div><div class="rw-invite-stats"><span><b>'+fmt(r.total)+'</b>'+tr("приглашено","invited")+'</span><span><b>'+fmt(r.active)+'</b>'+tr("активных","active")+'</span></div><div class="rw-invite-act">'+btn("invite",icon("share")+tr("Пригласить","Invite"),"ink")+btn("copy",icon("copy")+tr("Ссылка","Link"))+'</div></section>';
-    return gift + lists + invite + '<button type="button" class="rw-link" data-ca="rating">'+icon("chart")+tr("Рейтинг участников","Members ranking")+icon("chevron")+'</button>';
+    const invite = '<section class="rw-invite"><div class="rw-invite-top"><span class="rw-task-ic">'+icon("users")+'</span><div><b>'+tr("Пригласите друга — +100 монет","Invite a friend — +100 coins")+'</b><small>'+tr("Монеты придут, когда друг заполнит профиль и зайдёт на следующий день.","You get coins once your friend completes the profile and returns the next day.")+'</small></div></div><div class="rw-invite-stats"><span><b>'+fmt(r.total)+'</b>'+tr("приглашено","invited")+'</span><span><b>'+fmt(r.active)+'</b>'+tr("активных","active")+'</span></div><div class="rw-invite-act">'+btn("invite",icon("share")+tr("Пригласить","Invite"),"ink")+btn("copy",icon("copy")+tr("Ссылка","Link"))+'</div></section>';
+    return gift + lists + invite;
   }
 
   // ---------- вкладка «Кейсы» ----------
   function caseCard(k, i){
     const total = k.pool.reduce((a,p)=>a+p.weight,0) || 1;
-    const loot = k.pool.map(p => '<li data-kind="'+prizeKind(p.reward)+'">'+icon(prizeIcon(p.reward))+'<span>'+esc(p.title)+'</span><em>'+Math.round(100*p.weight/total)+'%</em></li>').join("");
+    const loot = k.pool.map(p => '<li data-kind="'+prizeKind(p.reward)+'">'+(prizeKind(p.reward)==="xp"?COIN:icon(prizeIcon(p.reward)))+'<span>'+esc(ct(p.title))+'</span><em>'+Math.round(100*p.weight/total)+'%</em></li>').join("");
     let buy;
     if (!data) buy = '<a class="rw-btn" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a>';
     else {
       const need = (k.xp_price||0) - balance();
-      const xpBtn = k.xp_price ? (need>0 ? btn("need",icon("lock")+fmt(k.xp_price)+" XP","muted",'data-key="'+need+'"') : btn("exchange",icon("bolt")+fmt(k.xp_price)+" XP","ink",'data-key="'+esc(k.id)+'"')) : "";
+      const coinBtn = k.xp_price ? (need>0 ? btn("need",icon("lock")+fmt(k.xp_price)+" "+COIN,"muted",'data-key="'+need+'"') : btn("exchange",tr("Открыть за ","Open for ")+fmt(k.xp_price)+" "+COIN,"ink",'data-key="'+esc(k.id)+'"')) : "";
       const starBtn = k.invoice_url ? btn("buy","★ "+fmt(k.price),"gold",'data-key="'+esc(k.id)+'"') : "";
-      buy = xpBtn + starBtn;
+      buy = coinBtn + starBtn;
     }
-    const terms = k.pool.filter(p=>p.terms).map(p => '<li>'+esc(p.title)+': '+p.terms.percent+'%, '+tr("максимум €","max €")+p.terms.cap_eur+', '+tr("действует ","valid for ")+p.terms.days+' '+tr("дн.","days")+'</li>').join("");
-    return '<article class="rw-case" data-r="'+esc(k.id)+'" id="rw-case-'+esc(k.id)+'" style="--i:'+i+'"><div class="rw-case-art"><img alt="" src="'+caseArt(k.id)+'"><span class="rw-rar">'+esc(RAR[k.id]||tr("Кейс","Case"))+'</span></div><div class="rw-case-body"><h3>'+esc(k.title)+'</h3><ul class="rw-loot">'+loot+'</ul><div class="rw-buy">'+buy+'</div>'+(terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия купонов","Coupon terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
+    const terms = k.pool.filter(p=>p.terms).map(p => '<li>'+esc(ct(p.title))+': '+p.terms.percent+'%, '+tr("максимум €","max €")+p.terms.cap_eur+', '+tr("действует ","valid for ")+p.terms.days+' '+tr("дн.","days")+'</li>').join("");
+    return '<article class="rw-case" data-r="'+esc(k.id)+'" id="rw-case-'+esc(k.id)+'" style="--i:'+i+'"><div class="rw-case-art"><img alt="" src="'+caseArt(k.id)+'"><span class="rw-rar">'+esc(RAR[k.id]||tr("Кейс","Case"))+'</span></div><div class="rw-case-body"><h3>'+esc(k.title)+'</h3><ul class="rw-loot">'+loot+'</ul><div class="rw-buy">'+buy+'</div>'+
+      '<button type="button" class="rw-demo" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример открытия","Preview opening")+'</button>'+
+      (terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия купонов","Coupon terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
+  }
+
+  function soonCard(){
+    const offers = [[tr("Скидка €5 на поиск жилья","€5 off housing help"),300],[tr("Скидка 10% на документы","10% off documents"),450],[tr("Бесплатная консультация","Free consultation"),900]];
+    return '<section class="rw-soon"><span class="rw-soon-tag">'+icon("hourglass")+tr("Скоро","Soon")+'</span><div class="rw-soon-head"><span class="rw-soon-ic">'+icon("swap")+'</span><div><b>'+tr("Обмен монет","Coin exchange")+'</b><small>'+tr("Меняйте монеты на скидки и подарки напрямую — без случайности кейсов.","Swap coins for discounts and gifts directly — no case luck needed.")+'</small></div></div>'+
+      '<div class="rw-soon-list">'+offers.map(([t,n])=>'<div><span>'+esc(t)+'</span>'+amt(n)+'</div>').join("")+'</div>'+btn("soon",icon("lock")+tr("Будет доступно скоро","Coming soon"),"muted wide")+'</section>';
   }
   function casesPanel(){
     const c = catalog();
     const unopened = data ? data.inventory.filter(i=>i.kind==="case"&&i.status==="available") : [];
     const banner = unopened.length ? '<div class="rw-banner">'+icon("box")+'<b>'+tr("Неоткрытых кейсов: ","Unopened cases: ")+unopened.length+'</b>'+btn("open",tr("Открыть","Open"),"gold sm",'data-key="'+esc(unopened[0].id)+'"')+'</div>' : "";
-    const history = data && data.openings.length ? '<details class="rw-more" data-k="openings"><summary>'+tr("История открытий","Opening history")+' · '+data.openings.length+'</summary>'+data.openings.map(o=>'<div class="rw-row"><span>'+esc(o.prize.title)+'</span><small>'+esc(o.title)+' · '+dateLabel(o.created)+'</small></div>').join("")+'</details>' : "";
-    return '<p class="rw-intro">'+tr("В каждом кейсе одна случайная награда. Платите накопленным XP или Telegram Stars.","Each case holds one random reward. Pay with earned XP or Telegram Stars.")+'</p>'+banner+c.cases.map(caseCard).join("")+history;
+    const history = data && data.openings.length ? '<details class="rw-more" data-k="openings"><summary>'+tr("История открытий","Opening history")+' · '+data.openings.length+'</summary>'+data.openings.map(o=>'<div class="rw-row"><span>'+esc(ct(o.prize.title))+'</span><small>'+esc(o.title)+' · '+dateLabel(o.created)+'</small></div>').join("")+'</details>' : "";
+    return '<p class="rw-intro">'+tr("В каждом кейсе одна случайная награда. Платите монетами или Telegram Stars. Нажмите «Пример открытия», чтобы посмотреть, как это выглядит.","Each case holds one random reward. Pay with coins or Telegram Stars. Tap “Preview opening” to see how it looks.")+'</p>'+banner+c.cases.map(caseCard).join("")+soonCard()+history;
   }
+
 
   // ---------- вкладка «Мои награды» ----------
   function coupon(c, i){
@@ -11682,8 +11911,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     if (!boxes.length && !coupons.length) html = '<div class="rw-empty">'+icon("ticket")+'<b>'+tr("Пока пусто","Nothing here yet")+'</b><small>'+tr("Здесь будут ваши купоны и кейсы. Начните с заданий или откройте кейс.","Your coupons and cases appear here. Start with tasks or open a case.")+'</small>'+btn("tab",tr("К кейсам","Go to cases"),"ink",'data-key="cases"')+'</div>';
     if (boxes.length) html += '<h4 class="rw-h">'+tr("Кейсы","Cases")+'</h4><div class="rw-boxes">'+boxes.map((b,i)=>'<button type="button" class="rw-box" data-ca="open" data-key="'+esc(b.id)+'" style="--i:'+i+'"><img alt="" src="'+caseArt(b.data.case)+'"><b>'+esc(b.data.title)+'</b><span>'+tr("Открыть","Open")+'</span></button>').join("")+'</div>';
     if (coupons.length) html += '<h4 class="rw-h">'+tr("Купоны","Coupons")+'</h4>'+coupons.map(coupon).join("")+'<p class="rw-fine">'+tr("Назовите код менеджеру до оплаты услуги.","Tell the manager your code before paying for a service.")+'</p>';
-    if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(o.data.title)+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(data.openings.find(x=>x.id===o.id)?.prize?.title||""):"")+'</small></div>').join("")+'</details>';
-    if (data.ledger.length) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История XP","XP history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(l.label)+'</span><small>'+dateLabel(l.created)+'</small><b class="'+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"")+fmt(l.xp)+'</b></div>').join("")+'</details>';
+    if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(o.data.title)+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(ct(data.openings.find(x=>x.id===o.id)?.prize?.title||"")):"")+'</small></div>').join("")+'</details>';
+    if (data.ledger.length) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История монет","Coin history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(ct(l.label))+'</span><small>'+dateLabel(l.created)+'</small><b class="cn '+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"−")+fmt(Math.abs(l.xp))+COIN+'</b></div>').join("")+'</details>';
     return html;
   }
 
@@ -11693,16 +11922,49 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     const short = (key,ic,label) => '<button type="button" class="se-shortcut" data-se="'+key+'">'+sv(ic)+'<span>'+label+'</span></button>';
     const shortcuts = '<nav class="si-shortcuts home-shortcuts" aria-label="'+tr("Разделы","Sections")+'">'+short("docs","paper",tr("Документы","Documents"))+short("events","calendar",tr("События","Events"))+short("budget","calc",tr("Бюджет","Budget"))+short("reviews","chat",tr("Отзывы","Reviews"))+short("progress","trophy",tr("Награды","Rewards"))+'</nav>';
     let daily = "";
-    if (data) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("gift")+'</span><div><h2>'+tr("Подарок дня","Daily gift")+'</h2><p>'+tr("Уровень ","Level ")+data.user.level+' · '+fmt(balance())+' XP '+tr("на кейсы","for cases")+'</p><div class="si-daily-bottom"><span>+5 XP</span>'+(data.gift?'<button type="button" data-ca="gift">'+tr("Забрать","Claim")+'</button>':'<em class="si-done">'+tr("Получено ✓","Claimed ✓")+'</em>')+'</div></div></div>';
+    if (data) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("gift")+'</span><div><h2>'+tr("Подарок дня","Daily gift")+'</h2><p>'+tr("Уровень ","Level ")+data.user.level+' · '+tr("баланс ","balance ")+amt(balance())+'</p><div class="si-daily-bottom"><span>+5 '+COIN+'</span>'+(data.gift?'<button type="button" data-ca="gift">'+tr("Забрать","Claim")+'</button>':'<em class="si-done">'+tr("Получено ✓","Claimed ✓")+'</em>')+'</div></div></div>';
     else if (!tg?.initData) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("star")+'</span><div><h2>'+tr("Клуб студентов","Student club")+'</h2><p>'+tr("XP каждый день, кейсы со скидками на услуги — в Telegram.","Daily XP and cases with service discounts — in Telegram.")+'</p><div class="si-daily-bottom"><span>+50 XP</span><a class="si-daily-link" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть","Open")+'</a></div></div></div>';
-    const crates = '<div class="si-case-head"><h2>'+sv("gift")+tr("Кейсы","Cases")+'</h2><button type="button" data-ca="view" data-key="cases">'+tr("Все","All")+sv("chevron")+'</button></div><div class="si-crates">'+catalog().cases.slice(0,3).map(k=>'<button type="button" data-ca="offer" data-key="'+esc(k.id)+'"><img alt="" src="'+caseArt(k.id)+'"><b>'+esc(k.title)+'</b><small>'+(k.xp_price?fmt(k.xp_price)+' XP':'★ '+fmt(k.price))+'</small></button>').join("")+'</div>';
+    const crates = '<div class="si-case-head"><h2>'+sv("gift")+tr("Кейсы","Cases")+'</h2><button type="button" data-ca="view" data-key="cases">'+tr("Все","All")+sv("chevron")+'</button></div><div class="si-crates">'+catalog().cases.slice(0,3).map(k=>'<button type="button" data-ca="offer" data-key="'+esc(k.id)+'"><img alt="" src="'+caseArt(k.id)+'"><b>'+esc(k.title)+'</b><small>'+(k.xp_price?amt(k.xp_price):'★ '+fmt(k.price))+'</small></button>').join("")+'</div>';
     return shortcuts + daily + crates;
   }
   function profileCard(){
     if (!data) return "";
     const u = data.user, avail = data.inventory.filter(i=>i.status==="available").length;
-    return '<button type="button" class="rw-pcard" data-ca="open-rewards"><span class="rw-ring" style="--p:'+pct(u)+'"><b>'+u.level+'</b></span><span><b>'+esc(levelTitle(u.level))+' · '+fmt(u.xp)+' XP</b><small>'+(avail?tr("Доступно наград: ","Rewards available: ")+avail:tr("Задания, кейсы и купоны","Tasks, cases and coupons"))+'</small></span>'+icon("chevron")+'</button>';
+    const club = '<button type="button" class="rw-pcard" data-ca="open-rewards"><span class="rw-ring" style="--p:'+pct(u)+'"><b>'+u.level+'</b></span><span><b>'+esc(levelTitle(u.level))+'</b><small>'+tr("Баланс ","Balance ")+amt(balance())+(avail?' · '+tr("наград: ","rewards: ")+avail:'')+'</small></span>'+icon("chevron")+'</button>';
+    return club + rankCard();
   }
+  function rankCard(){
+    loadRanking();
+    const head = '<div class="rw-rc-head"><b>'+icon("trophy")+tr("Рейтинг студентов","Student ranking")+'</b><button type="button" data-ca="rating">'+tr("Весь","All")+icon("chevron","sm")+'</button></div>';
+    if (!rank.list) return '<section class="rw-rcard is-loading">'+head+'<div class="rw-podium mini">'+[2,1,3].map(n=>'<div class="rw-pod p'+n+'"><span class="av sk"></span><span class="stand"></span></div>').join("")+'</div></section>';
+    if (!rank.list.length) return '<section class="rw-rcard">'+head+'<p class="rw-fine">'+tr("Станьте первым в рейтинге — выполните задание.","Be the first in the ranking — complete a task.")+'</p></section>';
+    return '<section class="rw-rcard">'+head+podium(rank.list, true)+myPlace()+'</section>';
+  }
+  function podium(list, mini){
+    const me = data?.user?.id;
+    const pod = n => { const r = list[n-1]; if (!r) return '<div class="rw-pod p'+n+' empty"><span class="av">—</span><span class="stand">'+n+'</span></div>';
+      return '<div class="rw-pod p'+n+(r.id===me?" me":"")+'">'+(n===1?'<span class="crown">'+icon("crown")+'</span>':'')+'<span class="av">'+esc(initials(r.name))+'</span><span class="nm">'+esc(r.name)+'</span>'+amt(r.xp,"sm")+'<span class="stand">'+n+'</span></div>'; };
+    return '<div class="rw-podium'+(mini?" mini":"")+'">'+pod(2)+pod(1)+pod(3)+'</div>';
+  }
+  function myPlace(){
+    if (!data || !rank.my) return "";
+    const above = (rank.list||[])[rank.my-2];
+    const gap = above ? Math.max(1, above.xp - data.user.xp + 1) : 0;
+    return '<div class="rw-myplace"><span class="rw-mp-n">'+rank.my+'</span><div><b>'+tr("Ваше место","Your place")+'</b><small>'+(rank.my===1?tr("Вы лидер рейтинга!","You lead the ranking!"):gap?tr("До ","To place ")+(rank.my-1)+tr(" места — ещё "," — ")+fmt(gap)+" "+coinW(gap):tr("Продолжайте в том же духе","Keep going"))+'</small></div>'+amt(data.user.xp)+'</div>';
+  }
+  async function loadRanking(force){
+    if (rank.loading || (!force && rank.list && Date.now()-rank.at < 60000)) return;
+    rank.loading = true;
+    try{
+      const list = await club.ranking();
+      rank.list = list; rank.at = Date.now();
+      const me = data?.user?.id, idx = list.findIndex(r => r.id === me);
+      if (idx >= 0) rank.my = idx + 1;
+      else if (data){ try{ const above = await window.firebase.firestore().collection("si2_ranking").where("xp",">",data.user.xp).get(); rank.my = above.size + 1; }catch{ rank.my = null; } }
+    }catch{ rank.list = rank.list || []; }
+    finally{ rank.loading = false; render(); }
+  }
+
 
   // ---------- отрисовка ----------
   function render(){
@@ -11734,7 +11996,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
   }
   function accept(next, celebrate=true){
     if (!next || (data && data.user.id === next.user.id && data.version > next.version)) return;
-    const prev = data?.user.level; data = next; failure = "";
+    const prev = data?.user.level, prevCoins = data?.user.xp; data = next; failure = "";
+    if (prevCoins !== undefined && prevCoins !== data.user.xp){ rank.at = 0; setTimeout(() => loadRanking(), 400); }
     let old = prev || 0;
     try{ old = old || Number(localStorage.getItem("club-level-"+data.user.id)) || 0; localStorage.setItem("club-level-"+data.user.id, data.user.level); }catch{}
     render();
@@ -11760,13 +12023,16 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     modal(d.title, '<div class="rw-code-box"><small>'+tr("Код купона","Coupon code")+'</small><output>'+esc(i.id)+'</output>'+btn("copycode",icon("copy")+tr("Скопировать","Copy"),"sm",'data-key="'+esc(i.id)+'"')+'</div><p>'+esc(d.instructions||"")+'</p><p class="rw-fine">'+d.percent+'% · '+tr("максимум €","max €")+d.cap_eur+' · '+tr("действует до ","valid until ")+dateLabel(i.expires)+'</p>');
   }
   async function showRating(){
-    const dlg = modal(tr("Рейтинг участников","Members ranking"), '<div class="rw-rank-list"><p class="rw-fine">'+tr("Загружаем…","Loading…")+'</p></div>');
-    let list;
-    try{ list = await club.ranking(); }catch(e){ dlg.querySelector(".rw-rank-list").innerHTML = '<p class="rw-fine">'+esc(readable(e))+'</p>'; return; }
+    const dlg = modal(tr("Рейтинг студентов","Student ranking"), '<div class="rw-rank-list"><p class="rw-fine">'+tr("Загружаем…","Loading…")+'</p></div>', "rw-rank-dialog");
+    await loadRanking(true);
     if (!dlg.isConnected) return;
-    const me = data?.user?.id;
-    dlg.querySelector(".rw-rank-list").innerHTML = list.length ? list.map((r,i) => '<div class="rw-rank'+(r.id===me?" me":"")+'"><b>'+(i<3?["🥇","🥈","🥉"][i]:i+1)+'</b><span>'+esc(r.name)+(r.id===me?' · '+tr("вы","you"):"")+'</span><b>'+fmt(r.xp)+' XP</b></div>').join("") : '<p class="rw-fine">'+tr("Пока пусто","Empty for now")+'</p>';
+    const list = rank.list || [], me = data?.user?.id;
+    const rows = list.slice(3).map((r,i) => '<div class="rw-rank'+(r.id===me?" me":"")+'" style="--i:'+i+'"><b>'+(i+4)+'</b><span class="av">'+esc(initials(r.name))+'</span><span class="nm">'+esc(r.name)+(r.id===me?' <em>'+tr("вы","you")+'</em>':'')+'</span>'+amt(r.xp)+'</div>').join("");
+    dlg.querySelector(".rw-rank-list").innerHTML = list.length
+      ? '<p class="rw-fine">'+tr("Места считаются по всем заработанным монетам — траты на кейсы не влияют.","Places count all coins ever earned — spending on cases does not matter.")+'</p>'+podium(list,false)+rows+myPlace()
+      : '<p class="rw-fine">'+tr("Пока пусто — станьте первым!","Empty for now — be the first!")+'</p>';
   }
+
   async function openBox(id, kind){
     const pool = data.cases.find(c => c.id === kind)?.pool;
     const before = data.user.level;
@@ -11783,7 +12049,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
   async function buy(key){
     if (!tg?.openInvoice) throw Error(tr("Оплата Stars работает только внутри Telegram.","Stars payments work only inside Telegram."));
     if (activePurchase) return;
-    if (!requestKeys.has(key)) requestKeys.set(key, crypto.randomUUID());
+    if (!requestKeys.has(key)) requestKeys.set(key, window.siUUID());
     const o = await club.purchase(key, requestKeys.get(key));
     activePurchase = o.id; byId("club-dialog")?.close();
     try{
@@ -11816,8 +12082,16 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     if (action === "rating"){ showRating(); return; }
     if (action === "retry"){ await boot(); return; }
     if (action === "offer"){ open("cases"); setTimeout(() => { const c = byId("rw-case-"+key); if (c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("rw-flash"); setTimeout(() => c.classList.remove("rw-flash"), 1500); } }, 160); return; }
-    if (action === "need"){ toast(tr("Не хватает ","You need ")+fmt(key)+tr(" XP — выполните задания и возвращайтесь."," more XP — complete tasks and come back.")); setTab("tasks"); render(); return; }
+    if (action === "need"){ toast(tr("Не хватает ","You need ")+fmt(key)+" "+coinW(key)+tr(" — выполните задания и возвращайтесь."," more — complete tasks and come back.")); setTab("tasks"); render(); return; }
     if (action === "copycode"){ copy(key, tr("Код скопирован","Code copied")); return; }
+    if (action === "soon"){ toast(tr("Обмен монет появится в одном из ближайших обновлений.","Coin exchange is coming in an upcoming update.")); haptic(); return; }
+    if (action === "demo"){
+      const k = catalog().cases.find(c => c.id === key); if (!k) return;
+      let x = Math.random()*k.pool.reduce((n,p)=>n+p.weight,0); const p = k.pool.find(q => (x -= q.weight) < 0) || k.pool[0];
+      const prize = {title:p.title, xp:String(p.reward).startsWith("xp:") ? Number(p.reward.slice(3)) : 0};
+      window.playClubReel({prize, pool:k.pool, en, modal, escape:esc, chest:caseArt(key), demo:{key, price:k.xp_price, canBuy:!!data && balance() >= (k.xp_price||Infinity), signed:!!data}});
+      return;
+    }
     if (action === "jump"){
       if (key === "docs" || key === "profile"){ window.goTab?.(key); return; }
       const target = key === "referral" ? ".rw-invite" : ".rw-gift";
@@ -11833,9 +12107,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     if (el.tagName !== "A") el.disabled = true;
     pending = true;
     try{
-      if (action === "claim"){ const t = data.tasks.find(x => x.id === key); await mutate("taskClaim", key); flyAt(rect, "+"+(t?.xp||"")+" XP"); notifyH("success"); }
-      if (action === "gift"){ await mutate("gift"); flyAt(rect, "+5 XP"); notifyH("success"); }
-      if (action === "join"){ await mutate("membership", key); toast(tr("Проверим участие и начислим XP.","We will check your membership and add XP.")); }
+      if (action === "claim"){ const t = data.tasks.find(x => x.id === key); await mutate("taskClaim", key); flyAt(rect, t?.xp||0); notifyH("success"); }
+      if (action === "gift"){ await mutate("gift"); flyAt(rect, 5); notifyH("success"); }
+      if (action === "join"){ await mutate("membership", key); toast(tr("Проверим участие и начислим монеты.","We will check your membership and add coins.")); }
       if (action === "buy") await buy(key);
       if (action === "invite"){
         const url = "https://t.me/share/url?url="+encodeURIComponent(data.referrals.url)+"&text="+encodeURIComponent(tr("Присоединяйся к Students Italy: жильё, документы и клуб для студентов в Италии","Join Students Italy: housing, documents and a student club in Italy"));
@@ -11866,10 +12140,11 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest})
     open,
     async syncListings(){ if (connected){ try{ await club.reconcile(); await sync(); }catch(e){ toast(readable(e)); } } },
     tab(name){
+      try{ document.scrollingElement.scrollTop = 0; document.body.scrollTop = 0; }catch{}
       if (name === "docs"){ if (connected) mutate("visit","docs").catch(e => toast(readable(e))); else sectionBeforeReady = true; }
       if (name === "club"){ animate = true; }
       render();
-      if (name === "club" || name === "profile") sync();
+      if (name === "club" || name === "profile"){ sync(); loadRanking(); }
     },
     back(){ if (byId("club-dialog")){ byId("club-dialog").close(); return; } window.goTab(last === "club" ? "home" : last); },
     syncProfile(){ if (connected) mutate("enter").catch(e => toast(readable(e))); }
