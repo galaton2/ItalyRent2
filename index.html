@@ -6083,6 +6083,117 @@ html body,html body.se-active{background:radial-gradient(140% 60% at 50% -8%,#fb
 .rw-dialog .rw-btn.ink{background:linear-gradient(140deg,#a65437,#86402a)!important;color:#fff8ee!important}
 
 </style>
+<style id="si-v10">
+/* ===== v10: тёмные акценты, карточки жилья, реферал, реальные призы ===== */
+/* нижняя панель — тёмная */
+html body .tabbar .tabbar-inner.se-tabbar,.tabbar-inner{background-color:#2a1f16!important;background-image:linear-gradient(160deg,#2a1f16f5,#3d2b1df5)!important;border:1px solid #ffffff14!important;box-shadow:0 12px 30px #1a110a55!important;backdrop-filter:blur(12px)}
+.tabbar .se-nav-btn{color:#d9c4a6!important;background:transparent!important}
+.tabbar .se-nav-btn svg{color:#d9c4a6!important;stroke:currentColor}
+.tabbar .se-nav-btn[aria-current="page"]{color:#2a1f16!important;background:linear-gradient(140deg,#f6d38a,#d99a46)!important;box-shadow:0 4px 12px #d99a4655}
+.tabbar .se-nav-btn[aria-current="page"] svg{color:#2a1f16!important}
+
+/* главная: вместо большого заголовка — узкая полоса с картинкой */
+.rent-hero-slim{min-height:0!important;height:calc(var(--tg-safe-area-inset-top,0px) + 112px)!important;padding:0!important;margin:0!important}
+.rent-section-head h2{font-family:Georgia,serif}
+#rent-count{background:#2a1f16!important;color:#f6d38a!important;border:0!important}
+
+/* карточка жилья */
+.rent-card{position:relative!important;border-radius:22px!important;border:1px solid #e2cbab!important;background:linear-gradient(160deg,#fcf4e8,#f3e2c9)!important;overflow:hidden!important;box-shadow:0 10px 24px #4a2d1414!important}
+.rent-open{display:grid!important;grid-template-columns:116px minmax(0,1fr)!important;gap:13px!important;align-items:stretch!important;width:100%;padding:10px!important;border:0!important;background:none!important;text-align:left!important;color:inherit}
+.rent-photo{position:relative!important;width:116px!important;height:116px!important;min-height:0!important;border-radius:16px!important;overflow:hidden!important;background:#e9d6bb!important}
+.rent-photo img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .5s ease}
+.rent-card:active .rent-photo img{transform:scale(1.06)}
+.rent-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,#0000005c);pointer-events:none}
+.rent-count-badge{position:absolute;left:7px;bottom:7px;z-index:1;padding:3px 7px;border-radius:9px;background:#0000006b;color:#fff;font:700 10.5px/1.2 var(--font-body);font-style:normal;backdrop-filter:blur(4px)}
+.rent-info{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0;padding:3px 38px 1px 0!important}
+.rent-info>strong{display:block;overflow:hidden;font:600 18px/1.15 Georgia,serif!important;color:#2a1f16!important;text-overflow:ellipsis;white-space:nowrap}
+.rent-location{display:flex!important;align-items:center;gap:4px;overflow:hidden;font-size:12.5px!important;color:#7a6550!important;white-space:nowrap;text-overflow:ellipsis}
+.rent-location svg{flex:none;width:13px;height:13px;fill:none;stroke:#a65437;stroke-width:2}
+.rent-price{align-self:flex-start;display:inline-flex!important;align-items:baseline;gap:2px;margin-top:auto!important;padding:5px 11px!important;border-radius:11px!important;background:linear-gradient(140deg,#2a1f16,#4e3624)!important;color:#fff3df!important;font:700 16px var(--font-body)!important}
+.rent-price small{font-size:11.5px!important;font-weight:500!important;color:#f0d3a8!important}
+.rent-tags{gap:4px!important}
+.rent-tags i{padding:3px 8px!important;border-radius:20px!important;background:#ecd8bb!important;color:#5b3f27!important;font-size:10.5px!important}
+.rent-tags i.new{background:#a65437!important;color:#fff8ee!important}
+.rent-fav{position:absolute!important;top:10px!important;right:10px!important;display:grid!important;place-items:center;width:34px!important;height:34px!important;padding:0!important;border-radius:50%!important;border:1px solid #e2cbab!important;background:#fff8ee!important;box-shadow:0 3px 8px #4a2d1418!important}
+.rent-fav svg{width:17px;height:17px;fill:none;stroke:#a65437;stroke-width:2;transition:fill .2s,stroke .2s}
+.rent-fav[aria-pressed="true"]{background:#fff0ea!important;border-color:#f0b9a8!important}
+.rent-fav[aria-pressed="true"] svg{fill:#c8402f;stroke:#c8402f}
+.rent-fav.pop,.fav-btn.pop{animation:fav-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fav-pop{0%{transform:scale(1)}40%{transform:scale(1.38)}100%{transform:scale(1)}}
+
+/* «подарок дня» на главной — тёмный */
+.home-daily{background:radial-gradient(120% 130% at 100% 0%,#a6543766,transparent 60%),linear-gradient(135deg,#2a1f16,#4a3424)!important;border-color:#2a1f16!important;color:#fff3df!important}
+.home-daily h2{color:#fff3df!important}.home-daily p{color:#e9d3b2!important}
+.home-daily .si-cal{background:linear-gradient(140deg,#f0c46f,#cc8a3c)!important;color:#2a1f16!important}
+.home-daily .si-daily-bottom>span{color:#f6d38a!important}
+
+/* реферал */
+.rw-ref{position:relative;margin:0 0 12px;padding:15px;border-radius:21px;overflow:hidden;color:#fff3df;
+  background:radial-gradient(120% 120% at 100% 0%,#a6543799 0%,transparent 55%),linear-gradient(135deg,#2a1f16,#4a3424);box-shadow:0 12px 26px #2a1f1640;transition:box-shadow .3s}
+.rw-ref::after{content:"";position:absolute;right:-34px;bottom:-44px;width:150px;height:150px;border-radius:50%;border:20px solid #f3c87912;pointer-events:none}
+.rw-ref.rw-flash{box-shadow:0 0 0 3px #e6b45c,0 12px 26px #2a1f1640}
+.rw-ref-top{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center}
+.rw-ref-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,#f0c46f,#cc8a3c);color:#2a1f16;box-shadow:0 6px 14px #0003}
+.rw-ref-ic .rw-i{width:24px;height:24px}
+.rw-ref-top b{display:block;font:600 20px/1.1 Georgia,serif}
+.rw-ref-sum{display:inline-flex;align-items:center;gap:4px;margin-top:4px;color:#f6d38a;font-size:14px;font-weight:700}
+.rw-ref-stat{text-align:center}.rw-ref-stat b{display:block;font:600 27px/1 Georgia,serif;color:#fff}.rw-ref-stat small{font-size:11px;opacity:.75}
+.rw-ref-goal{margin-top:12px}
+.rw-ref-bar{height:7px;border-radius:7px;background:#ffffff22;overflow:hidden}
+.rw-ref-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#f0c46f,#f8dc9e)}
+.rw-ref-goal small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;opacity:.92}
+.rw-ref-act{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:13px}
+.rw-ref-act .rw-btn.light{background:#ffffff1c!important;border-color:#ffffff30!important;color:#fff3df!important}
+.home-ref{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;margin:0 0 12px;padding:11px 13px;border:0;border-radius:18px;text-align:left;color:#fff3df;cursor:pointer;
+  background:radial-gradient(120% 140% at 100% 0%,#a6543780,transparent 60%),linear-gradient(135deg,#2a1f16,#4a3424);box-shadow:0 8px 20px #2a1f162e}
+.home-ref .rw-ref-ic{width:42px;height:42px;border-radius:13px}
+.home-ref b{display:block;font:600 17px Georgia,serif}
+.home-ref small{display:flex;align-items:center;gap:4px;margin-top:2px;color:#f6d38a;font-size:13px;font-weight:700}
+.home-ref>.rw-i{color:#f3c879}
+
+/* кейсы: новый вид */
+.rw-case{display:block!important;padding:13px!important}
+.rw-case-top{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:center}
+.rw-case-head h3{margin:0 0 5px!important}
+.rw-real{display:inline-flex;align-items:center;gap:4px;margin-bottom:9px;padding:3px 9px;border-radius:20px;background:#2a1f16;color:#f6d38a;font:700 11.5px var(--font-body)}
+.rw-real .rw-i{width:13px;height:13px}
+.rw-buy{flex-wrap:nowrap!important}
+.rw-buy .rw-btn{flex:1 1 0!important;min-width:0;padding:8px 9px!important}
+.rw-btn.stars{background:linear-gradient(140deg,#2a1f16,#4a3424);border-color:#2a1f16;color:#fff3df;box-shadow:0 3px 10px #2a1f1633}
+.rw-btn.stars .star{color:#f6c445;font-size:16px;line-height:1}
+.rw-btn.stars.off{opacity:.5;box-shadow:none}
+.rw-loot{grid-template-columns:1fr 1fr!important;gap:6px!important;margin:12px 0 9px!important}
+.rw-loot li{grid-template-columns:20px minmax(0,1fr) auto!important;gap:5px!important;padding:7px 8px;border-radius:11px;border:1px solid #ecdcc4;background:#fffaf1b8}
+.rw-loot li span{overflow:hidden;font-size:12px;line-height:1.2;text-overflow:ellipsis}
+.rw-loot li em{font-size:11px}
+.rw-loot li[data-kind=gift]{border-color:#e3bf78;background:linear-gradient(140deg,#fff3d6,#f6dda6)}
+.rw-loot li[data-kind=gift] .rw-i{color:#b46a1c}
+.rw-loot li[data-kind=jackpot]{grid-column:1/-1;border-color:#2a1f16;background:linear-gradient(135deg,#2a1f16,#5b3f27);color:#ffe2a0}
+.rw-loot li[data-kind=jackpot] .rw-i{color:#f6c445}
+.rw-loot li[data-kind=jackpot] em{color:#f6d38a}
+.rw-case-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rw-case-foot .rw-demo{margin:0}
+.rw-case-foot .rw-terms{margin:0!important}
+.rw-case-foot .rw-terms[open]{flex-basis:100%}
+.rw-case-foot:has(.rw-terms[open]){flex-wrap:wrap}
+
+/* призы в «Мои» и в анимации */
+.rw-coupon[data-kind=gift] .rw-coupon-stub{background:linear-gradient(160deg,#e0ad55,#a8692c)}
+.rw-coupon[data-kind=jackpot] .rw-coupon-stub{background:linear-gradient(160deg,#2a1f16,#5b3f27);color:#f6c445}
+.rw-coupon-stub b .rw-i{width:30px;height:30px}
+.rv-card[data-kind=gift]{--c:#b46a1c;background:linear-gradient(160deg,#fff3cf,#ecc77f)}
+.rv-card[data-kind=jackpot]{--c:#f6c445;background:linear-gradient(160deg,#3b2a1c,#5b3f27);color:#ffe2a0}
+.rv-prize[data-kind=gift]{--c:#b46a1c}.rv-prize[data-kind=jackpot]{--c:#d99a26;background:#2a1f16}
+.rv-real{padding:5px 13px;border-radius:20px;background:#2a1f16;color:#f6c445;font:800 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;animation:rw-pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.rw-tabs{background:#2a1f16!important}
+.rw-tab{color:#d9c4a6!important}
+.rw-tab[aria-selected=true]{background:linear-gradient(140deg,#f6d38a,#d99a46)!important;color:#2a1f16!important}
+.rw-tab i{background:#c8402f!important}
+
+.home-daily .si-daily-bottom>span{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:#f6d38a!important;color:#2a1f16!important;font-weight:800}
+.tabbar .se-nav-btn:not([aria-current="page"]) span{color:#d9c4a6!important}
+
+</style>
 </head><body>
 <template id="page-ru">
 <div id="splash" aria-hidden="true"><i class="sp-half sp-top"></i><i class="sp-half sp-bot"></i><div class="sp-core"><div class="sp-scene"><i class="sp-sun"></i><svg class="sp-sky" viewBox="0 0 220 120" fill="none" aria-hidden="true">
@@ -6117,7 +6228,7 @@ html body,html body.se-active{background:radial-gradient(140% 60% at 50% -8%,#fb
   <main>
 
     <!-- ================= HOME ================= -->
-    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero"><h1>Найти жильё<br><em>в Италии</em></h1><p class="rent-lede">Комнаты и студии для студентов в городах Италии</p></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Поиск жилья"><label class="rent-field"><span>Город</span><select id="rent-city" onchange="setHousingSearch()"><option value="">Вся Италия</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Тип жилья</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Любой тип</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Открыть карту</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Доступное жильё</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Показать ещё</button></section></section>
+    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Поиск жилья"><label class="rent-field"><span>Город</span><select id="rent-city" onchange="setHousingSearch()"><option value="">Вся Италия</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Тип жилья</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Любой тип</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Найти на карте</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Доступное жильё</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Показать ещё</button></section></section>
 <!-- ================= SEARCH (карта на весь экран + шторка с результатами; фильтры скрыты за кнопкой) ================= -->
     <section class="screen" id="screen-search">
 
@@ -6180,7 +6291,7 @@ html body,html body.se-active{background:radial-gradient(140% 60% at 50% -8%,#fb
           <div class="profile-detail"><span>Учится в</span><b id="profileUniversity">Не указано</b></div>
           <div class="profile-detail"><span>Откуда</span><b id="profileHometown">Не указано</b></div>
         </div>
-        <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Изменить анкету и «О себе»</span></button>
+        <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Изменить профиль</span></button>
       </div>
       <div id="club-profile"></div>
       <div class="section-title" style="margin-top:20px;"><h2>Избранное</h2><span class="link" id="favCountLink"></span></div>
@@ -7307,7 +7418,7 @@ function renderFavorites(){
   const list = allListings.filter(l => favorites.has(l.id));
   el.innerHTML = list.length
     ? list.map(l => miniCardHTML(l)).join("")
-    : `<div class="empty" style="padding:32px 20px;"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h3>Пока ничего нет</h3><p>Нажмите на сердечко у объявления, чтобы сохранить его здесь.</p></div>`;
+    : `<div class="empty" style="padding:32px 20px;"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h3>Пока пусто</h3><p>Жмите ♡ на объявлениях</p></div>`;
 }
 
 
@@ -7330,6 +7441,13 @@ function saveFavorites(){
     if (!ok) toast(LT("Не удалось синхронизировать избранное — сохранено на этом устройстве", "Favourites saved on this device only"));
   }, 350);
 }
+// Лайк меняет только сердечки и список избранного — лента и карта не перерисовываются (раньше мигало).
+function syncFavoriteUI(changedId){
+  document.querySelectorAll(".rent-fav[data-fav]").forEach(b=>{const on=favorites.has(b.dataset.fav);b.setAttribute("aria-pressed",String(on));if(b.dataset.fav===changedId){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}});
+  document.querySelectorAll(".fav-btn[data-fav]").forEach(b=>b.classList.toggle("active",favorites.has(b.dataset.fav)));
+  renderFavorites();
+}
+let userDocSeen=false;
 function toggleFavorite(id){
   if (!tgUser){
     tg?.showAlert?.("Откройте мини-приложение из Telegram, чтобы сохранять избранное.");
@@ -7337,7 +7455,7 @@ function toggleFavorite(id){
   }
   haptic("light");
   if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-  refreshFavoriteUI();
+  syncFavoriteUI(id);
   saveFavorites();
 }
 function refreshFavoriteUI(){
@@ -7367,7 +7485,7 @@ function _cardHTMLBase(l, ownCard){
         ${listingCarouselHTML(l)}
         ${statusLabel ? `<span class="status">${statusLabel}</span>` : (showNew ? `<span class="new-badge">NEW</span>` : "")}
         ${!ownCard ? `
-        <button class="fav-btn ${isFav?"active":""}" onclick="event.stopPropagation(); toggleFavorite('${l.id}')" aria-label="В избранное">
+        <button class="fav-btn ${isFav?"active":""}" data-fav="${l.id}" onclick="event.stopPropagation(); toggleFavorite('${l.id}')" aria-label="В избранное">
           <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         </button><button class="share-btn" onclick="event.stopPropagation(); shareListing('${l.id}')" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>` : ""}
         ${photoCount > 1 ? `<span class="photo-count-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>${photoCount}</span>` : ""}
@@ -7897,6 +8015,7 @@ function loadUserDoc(){
       try{ localCurrency = localStorage.getItem("italyHousingCurrency"); }catch(e){}
       if (!localCurrency && CURRENCY_RATES[data.currency]) currentCurrency = data.currency;
     }
+    const prevFavKey=[...favorites].sort().join("|");
     let lf=null;try{lf=JSON.parse(localStorage.getItem("ih_fav"))}catch(e){}
     if (Array.isArray(data.favorites)){
       favorites = new Set(data.favorites);
@@ -7906,7 +8025,8 @@ function loadUserDoc(){
       // Первый запуск после обновления: переносим избранное из localStorage в базу.
       if (favorites.size && !favMigrated){ favMigrated = true; saveFavorites(); }
     }
-    refreshFavoriteUI();
+    if(!userDocSeen){userDocSeen=true;refreshFavoriteUI();}
+    else if([...favorites].sort().join("|")!==prevFavKey) syncFavoriteUI();
   }, err => {
     console.error("user doc error", err);
     renderFavorites();
@@ -8359,7 +8479,7 @@ function housingCard(l){
   const body=document.createElement("span");body.className="rent-info";
   const title=document.createElement("strong"),location=document.createElement("span"),price=document.createElement("b");
   title.textContent=l.title || ROOM_LABEL_RU[l.room] || l.room || l.housing_type || LT("Жильё","Housing");
-  location.className="rent-location";location.textContent=[displayCity(l.city||""),l.address].filter(Boolean).join(" · ");
+  location.className="rent-location";location.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';location.append([displayCity(l.city||""),l.address].filter(Boolean).join(" · "));
   price.className="rent-price";price.textContent=Number(l.price)>0?fmtPrice(l.price):LT("Цена по запросу","Price on request");
   if(Number(l.price)>0){
     const unit=document.createElement("small");unit.textContent=l.price_type==="person"?LT(" / чел."," / person"):LT(" / мес."," / mo.");price.append(unit);
@@ -8369,14 +8489,14 @@ function housingCard(l){
   if(isNewListing(l))tagList.push(["new",LT("Новое","New")]);
   if(l.gender==="female")tagList.push(["",LT("Для девушек","Women only")]);else if(l.gender==="male")tagList.push(["",LT("Для парней","Men only")]);
   if(l.included)tagList.push(["",LT("Всё включено","Bills included")]);
-  if(urls.length>1)tagList.push(["",urls.length+" "+LT("фото","photos")]);
+  if(urls.length>1){const n=document.createElement("em");n.className="rent-count-badge";n.textContent="▣ "+urls.length;media.append(n);}
   tagList.slice(0,3).forEach(([c,t])=>{const s=document.createElement("i");if(c)s.className=c;s.textContent=t;tags.append(s);});
   body.append(title,location,price);if(tags.childElementCount)body.append(tags);action.append(media,body);action.onclick=()=>openListing(l.id);row.append(action);
   if(tgUser){
     const fav=document.createElement("button");fav.type="button";fav.className="rent-fav";fav.setAttribute("aria-pressed",String(favorites.has(l.id)));
     fav.setAttribute("aria-label",favorites.has(l.id)?LT("Убрать из избранного","Remove from favourites"):LT("Сохранить жильё","Save listing"));
     fav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.9a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
-    fav.onclick=()=>toggleFavorite(l.id);row.append(fav);
+    fav.dataset.fav=l.id;fav.onclick=()=>toggleFavorite(l.id);row.append(fav);
   }
   return row;
 }
@@ -8478,7 +8598,7 @@ function loadHousingListings(){
   <main>
 
     <!-- ================= HOME ================= -->
-    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero"><h1>Find a home<br><em>in Italy</em></h1><p class="rent-lede">Rooms and studios for students in Italian cities</p></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Housing search"><label class="rent-field"><span>City</span><select id="rent-city" onchange="setHousingSearch()"><option value="">All of Italy</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Housing type</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Any type</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Open map</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Available homes</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Show more</button></section></section>
+    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Housing search"><label class="rent-field"><span>City</span><select id="rent-city" onchange="setHousingSearch()"><option value="">All of Italy</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Housing type</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Any type</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Find on the map</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Available homes</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Show more</button></section></section>
 <!-- ================= SEARCH (карта на весь экран + шторка с результатами; фильтры скрыты за кнопкой) ================= -->
     <section class="screen" id="screen-search">
 
@@ -8541,7 +8661,7 @@ function loadHousingListings(){
           <div class="profile-detail"><span>Studies at</span><b id="profileUniversity">Not specified</b></div>
           <div class="profile-detail"><span>From</span><b id="profileHometown">Not specified</b></div>
         </div>
-        <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Edit profile and “About me”</span></button>
+        <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Edit profile</span></button>
       </div>
       <div id="club-profile"></div>
       <div class="section-title" style="margin-top:20px;"><h2>Favourites</h2><span class="link" id="favCountLink"></span></div>
@@ -9691,6 +9811,13 @@ function saveFavorites(){
     if (!ok) toast(LT("Не удалось синхронизировать избранное — сохранено на этом устройстве", "Favourites saved on this device only"));
   }, 350);
 }
+// Лайк меняет только сердечки и список избранного — лента и карта не перерисовываются (раньше мигало).
+function syncFavoriteUI(changedId){
+  document.querySelectorAll(".rent-fav[data-fav]").forEach(b=>{const on=favorites.has(b.dataset.fav);b.setAttribute("aria-pressed",String(on));if(b.dataset.fav===changedId){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}});
+  document.querySelectorAll(".fav-btn[data-fav]").forEach(b=>b.classList.toggle("active",favorites.has(b.dataset.fav)));
+  renderFavorites();
+}
+let userDocSeen=false;
 function toggleFavorite(id){
   if (!tgUser){
     tg?.showAlert?.("Open the Mini App from Telegram to save favourites.");
@@ -9698,7 +9825,7 @@ function toggleFavorite(id){
   }
   haptic("light");
   if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-  refreshFavoriteUI();
+  syncFavoriteUI(id);
   saveFavorites();
 }
 function refreshFavoriteUI(){
@@ -9728,7 +9855,7 @@ function _cardHTMLBase(l, ownCard){
         ${listingCarouselHTML(l)}
         ${statusLabel ? `<span class="status">${statusLabel}</span>` : (showNew ? `<span class="new-badge">NEW</span>` : "")}
         ${!ownCard ? `
-        <button class="fav-btn ${isFav?"active":""}" onclick="event.stopPropagation(); toggleFavorite('${l.id}')" aria-label="Add to favourites">
+        <button class="fav-btn ${isFav?"active":""}" data-fav="${l.id}" onclick="event.stopPropagation(); toggleFavorite('${l.id}')" aria-label="Add to favourites">
           <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         </button><button class="share-btn" onclick="event.stopPropagation(); shareListing('${l.id}')" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>` : ""}
         ${photoCount > 1 ? `<span class="photo-count-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>${photoCount}</span>` : ""}
@@ -10258,6 +10385,7 @@ function loadUserDoc(){
       try{ localCurrency = localStorage.getItem("italyHousingCurrency"); }catch(e){}
       if (!localCurrency && CURRENCY_RATES[data.currency]) currentCurrency = data.currency;
     }
+    const prevFavKey=[...favorites].sort().join("|");
     let lf=null;try{lf=JSON.parse(localStorage.getItem("ih_fav"))}catch(e){}
     if (Array.isArray(data.favorites)){
       favorites = new Set(data.favorites);
@@ -10267,7 +10395,8 @@ function loadUserDoc(){
       // Первый запуск после обновления: переносим избранное из localStorage в базу.
       if (favorites.size && !favMigrated){ favMigrated = true; saveFavorites(); }
     }
-    refreshFavoriteUI();
+    if(!userDocSeen){userDocSeen=true;refreshFavoriteUI();}
+    else if([...favorites].sort().join("|")!==prevFavKey) syncFavoriteUI();
   }, err => {
     console.error("user doc error", err);
     renderFavorites();
@@ -10720,7 +10849,7 @@ function housingCard(l){
   const body=document.createElement("span");body.className="rent-info";
   const title=document.createElement("strong"),location=document.createElement("span"),price=document.createElement("b");
   title.textContent=l.title || ROOM_LABEL_RU[l.room] || l.room || l.housing_type || LT("Жильё","Housing");
-  location.className="rent-location";location.textContent=[displayCity(l.city||""),l.address].filter(Boolean).join(" · ");
+  location.className="rent-location";location.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';location.append([displayCity(l.city||""),l.address].filter(Boolean).join(" · "));
   price.className="rent-price";price.textContent=Number(l.price)>0?fmtPrice(l.price):LT("Цена по запросу","Price on request");
   if(Number(l.price)>0){
     const unit=document.createElement("small");unit.textContent=l.price_type==="person"?LT(" / чел."," / person"):LT(" / мес."," / mo.");price.append(unit);
@@ -10730,14 +10859,14 @@ function housingCard(l){
   if(isNewListing(l))tagList.push(["new",LT("Новое","New")]);
   if(l.gender==="female")tagList.push(["",LT("Для девушек","Women only")]);else if(l.gender==="male")tagList.push(["",LT("Для парней","Men only")]);
   if(l.included)tagList.push(["",LT("Всё включено","Bills included")]);
-  if(urls.length>1)tagList.push(["",urls.length+" "+LT("фото","photos")]);
+  if(urls.length>1){const n=document.createElement("em");n.className="rent-count-badge";n.textContent="▣ "+urls.length;media.append(n);}
   tagList.slice(0,3).forEach(([c,t])=>{const s=document.createElement("i");if(c)s.className=c;s.textContent=t;tags.append(s);});
   body.append(title,location,price);if(tags.childElementCount)body.append(tags);action.append(media,body);action.onclick=()=>openListing(l.id);row.append(action);
   if(tgUser){
     const fav=document.createElement("button");fav.type="button";fav.className="rent-fav";fav.setAttribute("aria-pressed",String(favorites.has(l.id)));
     fav.setAttribute("aria-label",favorites.has(l.id)?LT("Убрать из избранного","Remove from favourites"):LT("Сохранить жильё","Save listing"));
     fav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.9a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-8.3a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
-    fav.onclick=()=>toggleFavorite(l.id);row.append(fav);
+    fav.dataset.fav=l.id;fav.onclick=()=>toggleFavorite(l.id);row.append(fav);
   }
   return row;
 }
@@ -10947,16 +11076,28 @@ window.ClubDefaults = {
       "enabled": true,
       "pool": [
         {
-          "reward": "xp:25",
-          "weight": 50
+          "reward": "xp:20",
+          "weight": 420
         },
         {
-          "reward": "home5",
-          "weight": 30
+          "reward": "xp:50",
+          "weight": 250
         },
         {
           "reward": "docs10",
-          "weight": 20
+          "weight": 200
+        },
+        {
+          "reward": "home5",
+          "weight": 95
+        },
+        {
+          "reward": "coffee",
+          "weight": 25
+        },
+        {
+          "reward": "tgprem",
+          "weight": 10
         }
       ],
       "invoice_url": ""
@@ -10969,15 +11110,31 @@ window.ClubDefaults = {
       "pool": [
         {
           "reward": "xp:100",
-          "weight": 30
-        },
-        {
-          "reward": "docs10",
-          "weight": 45
+          "weight": 420
         },
         {
           "reward": "club20",
-          "weight": 25
+          "weight": 250
+        },
+        {
+          "reward": "free",
+          "weight": 200
+        },
+        {
+          "reward": "coffee",
+          "weight": 60
+        },
+        {
+          "reward": "tgprem",
+          "weight": 40
+        },
+        {
+          "reward": "glovo",
+          "weight": 20
+        },
+        {
+          "reward": "amazon",
+          "weight": 10
         }
       ],
       "invoice_url": ""
@@ -10989,16 +11146,36 @@ window.ClubDefaults = {
       "enabled": true,
       "pool": [
         {
-          "reward": "xp:200",
-          "weight": 25
+          "reward": "xp:300",
+          "weight": 518
         },
         {
-          "reward": "club20",
-          "weight": 50
+          "reward": "house50",
+          "weight": 200
         },
         {
           "reward": "free",
-          "weight": 25
+          "weight": 150
+        },
+        {
+          "reward": "tgprem3",
+          "weight": 40
+        },
+        {
+          "reward": "amazon",
+          "weight": 40
+        },
+        {
+          "reward": "glovo",
+          "weight": 40
+        },
+        {
+          "reward": "transit",
+          "weight": 10
+        },
+        {
+          "reward": "airpods",
+          "weight": 2
         }
       ],
       "invoice_url": ""
@@ -11006,7 +11183,7 @@ window.ClubDefaults = {
   },
   "rewards": {
     "home5": {
-      "title": "Скидка 5% на помощь с жильём",
+      "title": "−5% на жильё",
       "category": "housing",
       "percent": 5,
       "cap_eur": 15,
@@ -11014,7 +11191,7 @@ window.ClubDefaults = {
       "instructions": "Перед оплатой сопровождения по жилью покажите код менеджеру."
     },
     "docs10": {
-      "title": "Скидка 10% на документы",
+      "title": "−10% на документы",
       "category": "documents",
       "percent": 10,
       "cap_eur": 20,
@@ -11022,7 +11199,7 @@ window.ClubDefaults = {
       "instructions": "Покажите код при записи на помощь с документами."
     },
     "club20": {
-      "title": "Клубный купон 20%",
+      "title": "Купон −20%",
       "category": "service",
       "percent": 20,
       "cap_eur": 25,
@@ -11030,12 +11207,69 @@ window.ClubDefaults = {
       "instructions": "Назовите код менеджеру до подтверждения стоимости услуги."
     },
     "free": {
-      "title": "Бесплатная мини-консультация",
+      "title": "Консультация бесплатно",
       "category": "service",
       "percent": 100,
       "cap_eur": 15,
       "days": 45,
       "instructions": "Назовите код менеджеру до подтверждения стоимости услуги."
+    },
+    "house50": {
+      "title": "−50% на поиск жилья",
+      "category": "housing",
+      "percent": 50,
+      "cap_eur": 100,
+      "days": 60,
+      "instructions": "Назовите код менеджеру до оплаты сопровождения по жилью."
+    },
+    "tgprem": {
+      "title": "Telegram Premium · 1 мес.",
+      "category": "gift",
+      "value_eur": 5,
+      "days": 30,
+      "instructions": "Подарим Telegram Premium на ваш аккаунт. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "tgprem3": {
+      "title": "Telegram Premium · 3 мес.",
+      "category": "gift",
+      "value_eur": 14,
+      "days": 30,
+      "instructions": "Подарим Telegram Premium на 3 месяца на ваш аккаунт. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "coffee": {
+      "title": "€5 на кофе",
+      "category": "gift",
+      "value_eur": 5,
+      "days": 30,
+      "instructions": "Переведём €5 на Satispay или PayPal. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "glovo": {
+      "title": "Glovo €15",
+      "category": "gift",
+      "value_eur": 15,
+      "days": 30,
+      "instructions": "Пришлём подарочный код Glovo на €15. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "amazon": {
+      "title": "Amazon.it €10",
+      "category": "gift",
+      "value_eur": 10,
+      "days": 30,
+      "instructions": "Пришлём подарочную карту Amazon.it на €10. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "transit": {
+      "title": "Проездной на месяц",
+      "category": "gift",
+      "value_eur": 35,
+      "days": 30,
+      "instructions": "Оплатим месячный проездной в вашем городе (до €35). Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
+    },
+    "airpods": {
+      "title": "AirPods 4",
+      "category": "gift",
+      "value_eur": 150,
+      "days": 30,
+      "instructions": "Свяжемся и отправим AirPods 4 по адресу в Италии. Напишите менеджеру и назовите код — приз отправим в течение 3 рабочих дней."
     }
   },
   "milestones": {
@@ -11383,10 +11617,13 @@ window.ClubDefaults = {
       const order=await tx.get(ref("orders",it.ref));ensure(order?.status==="paid"&&!it.used,"Кейс недоступен.");
       const pool=order.snapshot.pool;let n=pick(pool.reduce((v,p)=>v+p.weight,0));
       let chosen=pool.find(p=>(n-=p.weight)<0);
-      if(chosen.data?.percent===100){
+      // Бесплатные услуги и реальные подарки стоят денег: они идут из месячного бюджета клуба.
+      // Когда бюджет месяца исчерпан, вместо приза начисляются монеты (settings.budget.fallback_xp).
+      const cost=chosen.data?(chosen.data.percent===100?chosen.data.cap_eur:Number(chosen.data.value_eur)||0):0;
+      if(cost>0){
         const budgetRef=ref("budgets",day(t).slice(0,7)),spent=(await tx.get(budgetRef))?.eur||0;
-        if(spent+chosen.data.cap_eur>c.settings.budget.monthly_eur)chosen={reward:"xp:"+c.settings.budget.fallback_xp,data:null};
-        else tx.set(budgetRef,{eur:spent+chosen.data.cap_eur});
+        if(spent+cost>c.settings.budget.monthly_eur)chosen={reward:"xp:"+c.settings.budget.fallback_xp,data:null};
+        else tx.set(budgetRef,{eur:spent+cost});
       }
       let prize;
       if(chosen.data){prize={title:chosen.data.title,code:giveItem(tx,m,"voucher","case",id,chosen.data,t)};}
@@ -11558,7 +11795,7 @@ window.ClubDefaults = {
     const en=state.en, t=(ru,eng)=>text(en,ru,eng);
     const row=(key,ic,title,caption)=>'<button class="se-link-row" type="button" data-se="'+key+'"><span class="se-link-icon">'+svg(ic)+'</span><span><b>'+title+'</b><small>'+caption+'</small></span>'+svg("chevron")+'</button>';
     if(action==="more"){
-      dialog(t("Меню","Menu"),row("docs","paper",t("Документы","Documents"),t("Справочник студента","Student guide"))+row("events","calendar",t("События","Events"),t("Встречи для студентов","Student meetups"))+row("budget","calc",t("Бюджет","Budget"),t("Расходы на месяц","Monthly costs"))+row("reviews","chat",t("Отзывы","Reviews"),t("Опыт студентов","Student experiences"))+row("admissions","uni",t("Учёба","Study"),t("Вузы и поступление","Universities and admissions"))+row("jobs","work",t("Работа","Work"),t("Вакансии и стажировки","Jobs and internships"))+row("language","grid",t("Язык","Language"),"Русский · English"));return;
+      dialog(t("Меню","Menu"),row("admissions","uni",t("Учёба","Study"),t("Вузы и поступление","Universities"))+row("jobs","work",t("Работа","Work"),t("Вакансии","Jobs"))+row("language","grid",t("Язык","Language"),"Русский · English"));return;
     }
     if(action==="jobs"){
       dialog(t("Работа и стажировки","Jobs and internships"),'<div class="se-dialog-photo"></div><a class="si-job-link" href="https://europa.eu/eures/portal/jv-se/home?lang=it" target="_blank" rel="noopener"><b>EURES</b><small>'+t("Открыть каталог вакансий и выбрать Италию в фильтре страны","Browse vacancies and select Italy in the country filter")+'</small>'+svg("arrow")+'</a><a class="si-job-link" href="https://erasmusintern.org/" target="_blank" rel="noopener"><b>ErasmusIntern</b><small>'+t("Найти студенческую стажировку","Find a student internship")+'</small>'+svg("arrow")+'</a>');return;
@@ -11619,8 +11856,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   const esc = s => esc0(window.siCoinText ? window.siCoinText(s) : s);
   const COIN = '<i class="coin" aria-hidden="true"></i>';
   const P = window.RW_PRIZE || {};
-  const kindOf = r => String(r||"").startsWith("xp") ? "xp" : (["free","club20"].includes(r) ? "gold" : "coupon");
-  const iconOf = r => { if (String(r||"").startsWith("xp")) return '<i class="coin big" aria-hidden="true"></i>'; const k = r; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.coupon||"")+'</svg>'; };
+  const kindOf = r => window.RW_KIND ? window.RW_KIND(r) : (String(r||"").startsWith("xp") ? "xp" : "coupon");
+  const iconOf = r => { if (String(r||"").startsWith("xp")) return '<i class="coin big" aria-hidden="true"></i>'; const k = (window.RW_PRIZE||{})[r] ? r : "coupon"; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.coupon||"")+'</svg>'; };
   const options = pool?.length ? pool : [{title:prize.title, reward:prize.xp?"xp:"+prize.xp:"coupon", weight:1}];
   const winReward = prize.xp ? "xp:"+prize.xp : (options.find(o => o.title === prize.title)?.reward || "coupon");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11676,6 +11913,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       $("h2").textContent = t("Поздравляем!","Congratulations!");
       foot.innerHTML = '<button type="button" class="rw-btn ink" data-ca="tab" data-key="mine">'+t("Мои награды","My rewards")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
     }
+    if (!demo && ["gift","jackpot"].includes(kindOf(winReward))) result.insertAdjacentHTML("afterbegin", '<span class="rv-real">'+t("Реальный приз!","Real prize!")+'</span>');
     if (!reduce) confetti();
     try{ hf()?.notificationOccurred?.("success"); }catch{}
   }
@@ -11734,8 +11972,20 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   I.swap = '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/>';
   I.hourglass = '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5-4 8.5s4 4.5 4 8.5"/>';
   I.play = '<path d="M8 5.5v13l10.5-6.5z"/>';
+  I.plane = '<path d="M21 4 3 11l6 2.2L18 7l-7 7.5V20l3.4-3.6L18 19z"/>';
+  I.cup = '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.6 1 .6 1.7 0 2.8M12 3.5c-.6 1 .6 1.7 0 2.8"/>';
+  I.pizza = '<path d="M12 21 3.5 6.5a14 14 0 0 1 17 0z"/><path d="M5.3 9.4a11 11 0 0 1 13.4 0"/><circle cx="10" cy="12" r="1"/><circle cx="13.6" cy="14.6" r="1"/><circle cx="12.6" cy="10.6" r=".8"/>';
+  I.bus = '<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8 17.5V20M16 17.5V20"/><circle cx="8.5" cy="14.3" r=".8"/><circle cx="15.5" cy="14.3" r=".8"/>';
+  I.headphones = '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="2"/><rect x="16" y="14" width="4.5" height="6.5" rx="2"/>';
   const icon = (k, cls="") => '<svg class="rw-i '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[k]||I.star)+'</svg>';
-  window.RW_PRIZE = {xp:I.bolt, home5:I.home, docs10:I.paper, club20:I.crown, free:I.star, coupon:I.ticket};
+  // Иконки и «редкость» призов. Реальные подарки (category:"gift") — золото, AirPods — джекпот.
+  const PRIZE_IC = {home5:"home",house50:"home",docs10:"paper",club20:"crown",free:"star",tgprem:"plane",tgprem3:"plane",coffee:"cup",glovo:"pizza",amazon:"gift",transit:"bus",airpods:"headphones"};
+  const GIFTS = new Set(["tgprem","tgprem3","coffee","glovo","amazon","transit","airpods"]);
+  const prizeKind = r => String(r||"").startsWith("xp") ? "xp" : r === "airpods" ? "jackpot" : GIFTS.has(r) ? "gift" : (["free","club20","house50"].includes(r) ? "gold" : "coupon");
+  const prizeIcon = r => PRIZE_IC[r] || "ticket";
+  window.RW_KIND = prizeKind;
+  window.RW_PRIZE = Object.fromEntries(Object.entries(PRIZE_IC).map(([k,v]) => [k, I[v]]));
+  window.RW_PRIZE.coupon = I.ticket;
 
   const fmt = x => Number(x||0).toLocaleString(en?"en-GB":"ru-RU");
   // Валюта клуба — монеты. В базе поле по-прежнему xp; здесь меняется только то, что видит человек.
@@ -11752,9 +12002,6 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   const LEVELS = [["Новичок","Newcomer"],["Студент в пути","Student traveller"],["Исследователь","Explorer"],["Знаток Италии","Italy insider"],["Наставник","Mentor"],["Амбассадор","Ambassador"],["Легенда клуба","Club legend"]];
   const levelTitle = l => LEVELS[Math.max(0,Math.min(6,(l||1)-1))][en?1:0];
   const TASK_IC = {login:"spark",docs:"paper",gift:"gift",referral:"users",streak:"flame",service:"case",channel:"mega",community:"chat",profile:"person",level:"trophy"};
-  const PRIZE_IC = {home5:"home",docs10:"paper",club20:"crown",free:"star"};
-  const prizeKind = r => String(r||"").startsWith("xp") ? "xp" : (["free","club20"].includes(r) ? "gold" : "coupon");
-  const prizeIcon = r => prizeKind(r)==="xp" ? "bolt" : (PRIZE_IC[r] || "ticket");
   const btn = (action, label, cls="", attrs="") => '<button type="button" class="rw-btn '+cls+'" data-ca="'+action+'" '+attrs+'>'+label+'</button>';
 
   let data=null, publicData=null, connected=false, failure="", tab="tasks", pending=false, syncing=null;
@@ -11830,7 +12077,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const ready = data ? data.tasks.filter(t=>t.ready).length + (data.gift?1:0) : 0;
     const mine = data ? data.inventory.filter(i=>i.status==="available").length : 0;
     const b = (k,label,n) => '<button type="button" role="tab" class="rw-tab" data-ca="tab" data-key="'+k+'" aria-selected="'+(tab===k)+'">'+label+(n?'<i>'+n+'</i>':'')+'</button>';
-    return '<nav class="rw-tabs" role="tablist">'+b("tasks",tr("Задания","Tasks"),ready)+b("cases",tr("Кейсы","Cases"),0)+b("mine",tr("Мои награды","My rewards"),mine)+'</nav>';
+    return '<nav class="rw-tabs" role="tablist">'+b("tasks",tr("Задания","Tasks"),ready)+b("cases",tr("Кейсы","Cases"),0)+b("mine",tr("Мои","Mine"),mine)+'</nav>';
   }
   function guestNote(){
     return '<div class="rw-empty">'+icon("lock")+'<b>'+tr("Доступно в Telegram","Available in Telegram")+'</b><small>'+tr("Прогресс и награды сохраняются в вашем Telegram-аккаунте.","Progress and rewards are saved to your Telegram account.")+'</small><a class="rw-btn ink" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a></div>';
@@ -11846,11 +12093,11 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     else if (["docs","profile","referral","gift"].includes(t.metric)) action = btn("jump",tr("Перейти","Go"),"sm",'data-key="'+t.metric+'"');
     else action = '<span class="rw-xp">+'+t.xp+' '+COIN+'</span>';
     const bar = t.target>1 && !t.claimed ? '<div class="rw-prog"><span class="rw-mini"><i style="width:'+Math.round(100*t.progress/t.target)+'%"></i></span><em>'+t.progress+'/'+t.target+'</em></div>' : '';
-    return '<div class="rw-task'+(t.claimed?" is-done":t.ready?" is-ready":"")+'" style="--i:'+i+'"><span class="rw-task-ic">'+icon(TASK_IC[t.metric]||"spark")+'</span><div class="rw-task-tx"><b>'+esc(ct(t.title))+'</b><small>'+esc(ct(t.description))+'</small>'+bar+(t.reward_title&&!t.claimed?'<small class="rw-bonus">'+icon("ticket")+esc(ct(t.reward_title))+'</small>':'')+'</div><div class="rw-task-act">'+action+'</div></div>';
+    return '<div class="rw-task'+(t.claimed?" is-done":t.ready?" is-ready":"")+'" style="--i:'+i+'"><span class="rw-task-ic">'+icon(TASK_IC[t.metric]||"spark")+'</span><div class="rw-task-tx"><b>'+esc(ct(t.title))+'</b>'+bar+(t.reward_title&&!t.claimed?'<small class="rw-bonus">'+icon("ticket")+esc(ct(t.reward_title))+'</small>':'')+'</div><div class="rw-task-act">'+action+'</div></div>';
   }
   function tasksPanel(){
     if (!data) return guestNote();
-    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Заходите каждый день — растёт серия","Come back daily to grow your streak"):tr("Получен. Следующий — завтра","Claimed. Next one tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 "+COIN,"gold pulse"):'<span class="rw-done">'+icon("check")+'</span>')+'</div>';
+    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Серия: ","Streak: ")+data.user.streak+tr(" дн."," d"):tr("Завтра снова","Back tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 "+COIN,"gold pulse"):'<span class="rw-done">'+icon("check")+'</span>')+'</div>';
     const groups = [["daily",tr("Сегодня","Today")],["weekly",tr("На этой неделе","This week")],["once",tr("Один раз","One-time")]];
     let n = 0;
     const lists = groups.map(([p,label]) => {
@@ -11859,48 +12106,65 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       items.sort((a,b) => (b.ready-a.ready) || (a.claimed-b.claimed));
       return '<h4 class="rw-h">'+label+'</h4><div class="rw-list">'+items.map(t => taskRow(t, n++)).join("")+'</div>';
     }).join("");
-    const r = data.referrals;
-    const invite = '<section class="rw-invite"><div class="rw-invite-top"><span class="rw-task-ic">'+icon("users")+'</span><div><b>'+tr("Пригласите друга — +100 монет","Invite a friend — +100 coins")+'</b><small>'+tr("Монеты придут, когда друг заполнит профиль и зайдёт на следующий день.","You get coins once your friend completes the profile and returns the next day.")+'</small></div></div><div class="rw-invite-stats"><span><b>'+fmt(r.total)+'</b>'+tr("приглашено","invited")+'</span><span><b>'+fmt(r.active)+'</b>'+tr("активных","active")+'</span></div><div class="rw-invite-act">'+btn("invite",icon("share")+tr("Пригласить","Invite"),"ink")+btn("copy",icon("copy")+tr("Ссылка","Link"))+'</div></section>';
-    return gift + lists + invite;
+    return inviteCard() + gift + lists;
   }
 
+
+  function inviteCard(){
+    const r = data.referrals, ms = (r.milestones||[]).sort((a,b)=>a.count-b.count), next = ms.find(m => m.count > r.active);
+    const goal = next ? '<div class="rw-ref-goal"><div class="rw-ref-bar"><i style="width:'+Math.min(100,Math.round(100*r.active/next.count))+'%"></i></div><small>'+tr("Ещё ","")+(next.count-r.active)+tr(" — и бонус "," more for a bonus: ")+'+'+fmt(next.xp)+' '+COIN+(next.title?' + '+esc(ct(next.title)):'')+'</small></div>' : '';
+    return '<section class="rw-ref"><div class="rw-ref-top"><span class="rw-ref-ic">'+icon("users")+'</span><div><b>'+tr("Позови друга","Invite a friend")+'</b><span class="rw-ref-sum">+100 '+COIN+' '+tr("за каждого","each")+'</span></div><div class="rw-ref-stat"><b>'+fmt(r.active)+'</b><small>'+tr("друзей","friends")+'</small></div></div>'+goal+
+      '<div class="rw-ref-act">'+btn("invite",icon("share")+tr("Пригласить","Invite"),"gold")+btn("copy",icon("copy"),"light",'aria-label="'+tr("Скопировать ссылку","Copy link")+'"')+'</div></section>';
+  }
   // ---------- вкладка «Кейсы» ----------
   function caseCard(k, i){
     const total = k.pool.reduce((a,p)=>a+p.weight,0) || 1;
-    const loot = k.pool.map(p => '<li data-kind="'+prizeKind(p.reward)+'">'+(prizeKind(p.reward)==="xp"?COIN:icon(prizeIcon(p.reward)))+'<span>'+esc(ct(p.title))+'</span><em>'+Math.round(100*p.weight/total)+'%</em></li>').join("");
+    const pctOf = p => { const v = 100*p.weight/total; return v >= 1 ? Math.round(v)+"%" : (Math.round(v*10)/10)+"%"; };
+    const order = {jackpot:0, gift:1, gold:2, coupon:3, xp:4};
+    const pool = [...k.pool].sort((a,b) => order[prizeKind(a.reward)]-order[prizeKind(b.reward)] || a.weight-b.weight);
+    const realChance = k.pool.filter(p => ["gift","jackpot"].includes(prizeKind(p.reward))).reduce((a,p)=>a+p.weight,0)*100/total;
+    const loot = pool.map(p => { const kind = prizeKind(p.reward); return '<li data-kind="'+kind+'">'+(kind==="xp"?COIN:icon(prizeIcon(p.reward)))+'<span>'+esc(ct(p.title))+'</span><em>'+pctOf(p)+'</em></li>'; }).join("");
     let buy;
-    if (!data) buy = '<a class="rw-btn" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a>';
+    if (!data) buy = '<a class="rw-btn ink" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a>';
     else {
       const need = (k.xp_price||0) - balance();
-      const coinBtn = k.xp_price ? (need>0 ? btn("need",icon("lock")+fmt(k.xp_price)+" "+COIN,"muted",'data-key="'+need+'"') : btn("exchange",tr("Открыть за ","Open for ")+fmt(k.xp_price)+" "+COIN,"ink",'data-key="'+esc(k.id)+'"')) : "";
-      const starBtn = k.invoice_url ? btn("buy","★ "+fmt(k.price),"gold",'data-key="'+esc(k.id)+'"') : "";
+      const coinBtn = k.xp_price ? (need>0 ? btn("need",fmt(k.xp_price)+" "+COIN,"muted",'data-key="'+need+'"') : btn("exchange",fmt(k.xp_price)+" "+COIN,"ink",'data-key="'+esc(k.id)+'"')) : "";
+      const starBtn = btn(k.invoice_url ? "buy" : "nostars", '<span class="star">★</span>'+fmt(k.price||0), "stars"+(k.invoice_url?"":" off"), 'data-key="'+esc(k.id)+'"');
       buy = coinBtn + starBtn;
     }
-    const terms = k.pool.filter(p=>p.terms).map(p => '<li>'+esc(ct(p.title))+': '+p.terms.percent+'%, '+tr("максимум €","max €")+p.terms.cap_eur+', '+tr("действует ","valid for ")+p.terms.days+' '+tr("дн.","days")+'</li>').join("");
-    return '<article class="rw-case" data-r="'+esc(k.id)+'" id="rw-case-'+esc(k.id)+'" style="--i:'+i+'"><div class="rw-case-art"><img alt="" src="'+caseArt(k.id)+'"><span class="rw-rar">'+esc(RAR[k.id]||tr("Кейс","Case"))+'</span></div><div class="rw-case-body"><h3>'+esc(k.title)+'</h3><ul class="rw-loot">'+loot+'</ul><div class="rw-buy">'+buy+'</div>'+
-      '<button type="button" class="rw-demo" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример открытия","Preview opening")+'</button>'+
-      (terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия купонов","Coupon terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
+    const terms = k.pool.filter(p=>p.terms).map(p => '<li>'+esc(ct(p.title))+': '+(p.terms.percent?p.terms.percent+'%, '+tr("до €","up to €")+p.terms.cap_eur:tr("приз до €","prize up to €")+p.terms.value_eur)+', '+p.terms.days+' '+tr("дн.","days")+'</li>').join("");
+    return '<article class="rw-case" data-r="'+esc(k.id)+'" id="rw-case-'+esc(k.id)+'" style="--i:'+i+'">'+
+      '<div class="rw-case-top"><div class="rw-case-art"><img alt="" src="'+caseArt(k.id)+'"><span class="rw-rar">'+esc(RAR[k.id]||tr("Кейс","Case"))+'</span></div>'+
+      '<div class="rw-case-head"><h3>'+esc(k.title)+'</h3>'+(realChance?'<small class="rw-real">'+icon("gift")+tr("Реальный приз: ","Real prize: ")+(realChance>=1?Math.round(realChance):realChance.toFixed(1))+'%</small>':'')+'<div class="rw-buy">'+buy+'</div></div></div>'+
+      '<ul class="rw-loot">'+loot+'</ul>'+
+      '<div class="rw-case-foot"><button type="button" class="rw-demo" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример","Preview")+'</button>'+(terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия","Terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
   }
+
 
   function soonCard(){
     const offers = [[tr("Скидка €5 на поиск жилья","€5 off housing help"),300],[tr("Скидка 10% на документы","10% off documents"),450],[tr("Бесплатная консультация","Free consultation"),900]];
-    return '<section class="rw-soon"><span class="rw-soon-tag">'+icon("hourglass")+tr("Скоро","Soon")+'</span><div class="rw-soon-head"><span class="rw-soon-ic">'+icon("swap")+'</span><div><b>'+tr("Обмен монет","Coin exchange")+'</b><small>'+tr("Меняйте монеты на скидки и подарки напрямую — без случайности кейсов.","Swap coins for discounts and gifts directly — no case luck needed.")+'</small></div></div>'+
-      '<div class="rw-soon-list">'+offers.map(([t,n])=>'<div><span>'+esc(t)+'</span>'+amt(n)+'</div>').join("")+'</div>'+btn("soon",icon("lock")+tr("Будет доступно скоро","Coming soon"),"muted wide")+'</section>';
+    return '<section class="rw-soon"><span class="rw-soon-tag">'+icon("hourglass")+tr("Скоро","Soon")+'</span><div class="rw-soon-head"><span class="rw-soon-ic">'+icon("swap")+'</span><div><b>'+tr("Обмен монет","Coin exchange")+'</b><small>'+tr("Призы за монеты — без случайностей","Prizes for coins — no luck needed")+'</small></div></div>'+
+      '<div class="rw-soon-list">'+offers.map(([t,n])=>'<div><span>'+esc(t)+'</span>'+amt(n)+'</div>').join("")+'</div>'+btn("soon",icon("lock")+tr("Скоро","Soon"),"muted wide")+'</section>';
   }
   function casesPanel(){
     const c = catalog();
     const unopened = data ? data.inventory.filter(i=>i.kind==="case"&&i.status==="available") : [];
     const banner = unopened.length ? '<div class="rw-banner">'+icon("box")+'<b>'+tr("Неоткрытых кейсов: ","Unopened cases: ")+unopened.length+'</b>'+btn("open",tr("Открыть","Open"),"gold sm",'data-key="'+esc(unopened[0].id)+'"')+'</div>' : "";
     const history = data && data.openings.length ? '<details class="rw-more" data-k="openings"><summary>'+tr("История открытий","Opening history")+' · '+data.openings.length+'</summary>'+data.openings.map(o=>'<div class="rw-row"><span>'+esc(ct(o.prize.title))+'</span><small>'+esc(o.title)+' · '+dateLabel(o.created)+'</small></div>').join("")+'</details>' : "";
-    return '<p class="rw-intro">'+tr("В каждом кейсе одна случайная награда. Платите монетами или Telegram Stars. Нажмите «Пример открытия», чтобы посмотреть, как это выглядит.","Each case holds one random reward. Pay with coins or Telegram Stars. Tap “Preview opening” to see how it looks.")+'</p>'+banner+c.cases.map(caseCard).join("")+soonCard()+history;
+    return banner+c.cases.map(caseCard).join("")+soonCard()+history;
   }
 
 
   // ---------- вкладка «Мои награды» ----------
   function coupon(c, i){
-    const d = c.data, free = d.percent === 100;
-    return '<article class="rw-coupon" style="--i:'+i+'" data-kind="'+(free?"gold":"coupon")+'"><div class="rw-coupon-stub"><b>'+(free?icon("star"):d.percent+'%')+'</b><small>'+(free?tr("бесплатно","free"):tr("скидка","off"))+'</small></div><div class="rw-coupon-main"><b>'+esc(d.title)+'</b><small>'+tr("максимум €","max €")+d.cap_eur+' · '+tr("до ","until ")+dateLabel(c.expires)+'</small>'+btn("code",tr("Показать код","Show code"),"ink sm",'data-key="'+esc(c.id)+'"')+'</div></article>';
+    const d = c.data, kind = prizeKind(Object.keys(window.ClubDefaults.rewards).find(k => window.ClubDefaults.rewards[k].title === d.title) || "");
+    const gift = d.category === "gift" || kind === "gift" || kind === "jackpot", free = d.percent === 100;
+    const stub = gift ? '<b>'+icon(prizeIcon(Object.keys(window.ClubDefaults.rewards).find(k => window.ClubDefaults.rewards[k].title === d.title)))+'</b><small>'+tr("приз","prize")+'</small>'
+               : '<b>'+(free?icon("star"):d.percent+'%')+'</b><small>'+(free?tr("бесплатно","free"):tr("скидка","off"))+'</small>';
+    const sub = gift ? (d.value_eur?tr("до €","up to €")+d.value_eur+' · ':'')+tr("до ","until ")+dateLabel(c.expires) : tr("до €","up to €")+d.cap_eur+' · '+tr("до ","until ")+dateLabel(c.expires);
+    return '<article class="rw-coupon" style="--i:'+i+'" data-kind="'+(gift?(kind==="jackpot"?"jackpot":"gift"):free?"gold":"coupon")+'"><div class="rw-coupon-stub">'+stub+'</div><div class="rw-coupon-main"><b>'+esc(ct(d.title))+'</b><small>'+sub+'</small>'+btn("code",gift?tr("Получить","Claim"):tr("Код","Code"),"ink sm",'data-key="'+esc(c.id)+'"')+'</div></article>';
   }
+
   function minePanel(){
     if (!data) return guestNote();
     const inv = data.inventory;
@@ -11908,9 +12172,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const coupons = inv.filter(i=>i.kind!=="case"&&i.status==="available");
     const old = inv.filter(i=>i.status!=="available");
     let html = "";
-    if (!boxes.length && !coupons.length) html = '<div class="rw-empty">'+icon("ticket")+'<b>'+tr("Пока пусто","Nothing here yet")+'</b><small>'+tr("Здесь будут ваши купоны и кейсы. Начните с заданий или откройте кейс.","Your coupons and cases appear here. Start with tasks or open a case.")+'</small>'+btn("tab",tr("К кейсам","Go to cases"),"ink",'data-key="cases"')+'</div>';
+    if (!boxes.length && !coupons.length) html = '<div class="rw-empty">'+icon("ticket")+'<b>'+tr("Пока пусто","Nothing here yet")+'</b><small>'+tr("Тут появятся призы и купоны","Prizes and coupons appear here")+'</small>'+btn("tab",tr("К кейсам","Go to cases"),"ink",'data-key="cases"')+'</div>';
     if (boxes.length) html += '<h4 class="rw-h">'+tr("Кейсы","Cases")+'</h4><div class="rw-boxes">'+boxes.map((b,i)=>'<button type="button" class="rw-box" data-ca="open" data-key="'+esc(b.id)+'" style="--i:'+i+'"><img alt="" src="'+caseArt(b.data.case)+'"><b>'+esc(b.data.title)+'</b><span>'+tr("Открыть","Open")+'</span></button>').join("")+'</div>';
-    if (coupons.length) html += '<h4 class="rw-h">'+tr("Купоны","Coupons")+'</h4>'+coupons.map(coupon).join("")+'<p class="rw-fine">'+tr("Назовите код менеджеру до оплаты услуги.","Tell the manager your code before paying for a service.")+'</p>';
+    if (coupons.length) html += '<h4 class="rw-h">'+tr("Призы и купоны","Prizes & coupons")+'</h4>'+coupons.map(coupon).join("")+'<p class="rw-fine">'+tr("Назовите код менеджеру — и всё.","Just tell the manager your code.")+'</p>';
     if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(o.data.title)+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(ct(data.openings.find(x=>x.id===o.id)?.prize?.title||"")):"")+'</small></div>').join("")+'</details>';
     if (data.ledger.length) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История монет","Coin history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(ct(l.label))+'</span><small>'+dateLabel(l.created)+'</small><b class="cn '+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"−")+fmt(Math.abs(l.xp))+COIN+'</b></div>').join("")+'</details>';
     return html;
@@ -11925,7 +12189,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     if (data) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("gift")+'</span><div><h2>'+tr("Подарок дня","Daily gift")+'</h2><p>'+tr("Уровень ","Level ")+data.user.level+' · '+tr("баланс ","balance ")+amt(balance())+'</p><div class="si-daily-bottom"><span>+5 '+COIN+'</span>'+(data.gift?'<button type="button" data-ca="gift">'+tr("Забрать","Claim")+'</button>':'<em class="si-done">'+tr("Получено ✓","Claimed ✓")+'</em>')+'</div></div></div>';
     else if (!tg?.initData) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("star")+'</span><div><h2>'+tr("Клуб студентов","Student club")+'</h2><p>'+tr("XP каждый день, кейсы со скидками на услуги — в Telegram.","Daily XP and cases with service discounts — in Telegram.")+'</p><div class="si-daily-bottom"><span>+50 XP</span><a class="si-daily-link" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть","Open")+'</a></div></div></div>';
     const crates = '<div class="si-case-head"><h2>'+sv("gift")+tr("Кейсы","Cases")+'</h2><button type="button" data-ca="view" data-key="cases">'+tr("Все","All")+sv("chevron")+'</button></div><div class="si-crates">'+catalog().cases.slice(0,3).map(k=>'<button type="button" data-ca="offer" data-key="'+esc(k.id)+'"><img alt="" src="'+caseArt(k.id)+'"><b>'+esc(k.title)+'</b><small>'+(k.xp_price?amt(k.xp_price):'★ '+fmt(k.price))+'</small></button>').join("")+'</div>';
-    return shortcuts + daily + crates;
+    const ref = data ? '<button type="button" class="home-ref" data-ca="view" data-key="friends"><span class="rw-ref-ic">'+icon("users")+'</span><span><b>'+tr("Позови друга","Invite a friend")+'</b><small>+100 '+COIN+' '+tr("за каждого","each")+'</small></span>'+icon("chevron")+'</button>' : "";
+    return shortcuts + ref + daily + crates;
   }
   function profileCard(){
     if (!data) return "";
@@ -11992,7 +12257,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     animate = true; render();
     try{ document.scrollingElement.scrollTop = 0; document.body.scrollTop = 0; }catch{}
     if (key === "rating") setTimeout(showRating, 60);
-    if (key === "friends") setTimeout(() => document.querySelector(".rw-invite")?.scrollIntoView({behavior:"smooth",block:"center"}), 200);
+    if (key === "friends") setTimeout(() => { const r = document.querySelector(".rw-ref"); r?.classList.add("rw-flash"); setTimeout(() => r?.classList.remove("rw-flash"), 1500); }, 250);
   }
   function accept(next, celebrate=true){
     if (!next || (data && data.user.id === next.user.id && data.version > next.version)) return;
@@ -12019,9 +12284,13 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   // ---------- действия ----------
   function showCode(id){
     const i = data.inventory.find(x => x.id === id); if (!i) return;
-    const d = i.data;
-    modal(d.title, '<div class="rw-code-box"><small>'+tr("Код купона","Coupon code")+'</small><output>'+esc(i.id)+'</output>'+btn("copycode",icon("copy")+tr("Скопировать","Copy"),"sm",'data-key="'+esc(i.id)+'"')+'</div><p>'+esc(d.instructions||"")+'</p><p class="rw-fine">'+d.percent+'% · '+tr("максимум €","max €")+d.cap_eur+' · '+tr("действует до ","valid until ")+dateLabel(i.expires)+'</p>');
+    const d = i.data, gift = d.category === "gift";
+    const manager = "https://t.me/io_student_vrime_1?text="+encodeURIComponent(tr("Здравствуйте! Мой код приза: ","Hi! My prize code: ")+i.id);
+    modal(ct(d.title), '<div class="rw-code-box"><small>'+tr("Ваш код","Your code")+'</small><output>'+esc(i.id)+'</output>'+btn("copycode",icon("copy")+tr("Копировать","Copy"),"sm",'data-key="'+esc(i.id)+'"')+'</div><p>'+esc(d.instructions||"")+'</p>'+
+      (gift?'<a class="rw-btn ink wide" href="'+manager+'" target="_blank" rel="noopener">'+icon("chat")+tr("Написать менеджеру","Message the manager")+'</a>':'')+
+      '<p class="rw-fine">'+(d.percent?d.percent+'% · '+tr("до €","up to €")+d.cap_eur+' · ':'')+tr("действует до ","valid until ")+dateLabel(i.expires)+'</p>');
   }
+
   async function showRating(){
     const dlg = modal(tr("Рейтинг студентов","Student ranking"), '<div class="rw-rank-list"><p class="rw-fine">'+tr("Загружаем…","Loading…")+'</p></div>', "rw-rank-dialog");
     await loadRanking(true);
@@ -12084,6 +12353,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     if (action === "offer"){ open("cases"); setTimeout(() => { const c = byId("rw-case-"+key); if (c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("rw-flash"); setTimeout(() => c.classList.remove("rw-flash"), 1500); } }, 160); return; }
     if (action === "need"){ toast(tr("Не хватает ","You need ")+fmt(key)+" "+coinW(key)+tr(" — выполните задания и возвращайтесь."," more — complete tasks and come back.")); setTab("tasks"); render(); return; }
     if (action === "copycode"){ copy(key, tr("Код скопирован","Code copied")); return; }
+    if (action === "nostars"){ toast(tr("Оплата звёздами подключается — загляните чуть позже.","Stars payment is being set up — check back soon.")); haptic(); return; }
     if (action === "soon"){ toast(tr("Обмен монет появится в одном из ближайших обновлений.","Coin exchange is coming in an upcoming update.")); haptic(); return; }
     if (action === "demo"){
       const k = catalog().cases.find(c => c.id === key); if (!k) return;
@@ -12094,7 +12364,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     }
     if (action === "jump"){
       if (key === "docs" || key === "profile"){ window.goTab?.(key); return; }
-      const target = key === "referral" ? ".rw-invite" : ".rw-gift";
+      const target = key === "referral" ? ".rw-ref" : ".rw-gift";
       document.querySelector(target)?.scrollIntoView({behavior:"smooth", block:"center"}); return;
     }
     if (action === "join"){
