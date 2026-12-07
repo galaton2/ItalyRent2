@@ -32,8 +32,16 @@
     return "монет";
   };
   // «25 XP» → «25 монет», «Недостаточно XP» → «Недостаточно монет»
+  // английские названия призов и кейсов (в базе они на русском)
+  var EN = {"−5% на жильё":"−5% on housing","−10% на документы":"−10% on documents","Купон −20%":"−20% coupon",
+    "Консультация бесплатно":"Free consultation","−50% на поиск жилья":"−50% on housing search",
+    "Telegram Premium · 1 мес.":"Telegram Premium · 1 mo","Telegram Premium · 3 мес.":"Telegram Premium · 3 mo",
+    "€5 на кофе":"€5 for coffee","Проездной на месяц":"Monthly transit pass",
+    "Базовый":"Basic","Студенческий":"Student","Премиум":"Premium","Легендарный":"Legendary"};
   window.siCoinText = function(s){
-    return String(s == null ? "" : s)
+    s = String(s == null ? "" : s);
+    if (isEn() && EN[s.trim()]) return EN[s.trim()];
+    return s
       .replace(/(\d[\d\s .,]*)\s*XP\b/g, function(m, num){ return num.trim() + " " + window.siCoinWord(num); })
       .replace(/\bXP\b/g, isEn() ? "coins" : "монет");
   };
@@ -6194,6 +6202,222 @@ html body .tabbar .tabbar-inner.se-tabbar,.tabbar-inner{background-color:#2a1f16
 .tabbar .se-nav-btn:not([aria-current="page"]) span{color:#d9c4a6!important}
 
 </style>
+<style id="si-v11">
+/* ===== v11: шапка, главная, огонёк, витрина и открытие кейса, календарь ===== */
+/* шапка: строки логотипа больше не налезают друг на друга */
+.si-logotype{font:600 21px/1.04 Georgia,serif!important;letter-spacing:-.035em!important;gap:0!important}
+.si-logotype>b{line-height:1.04!important}
+/* карта: шапка ниже и компактнее, логотип в одну строку */
+html body.map-mode{--top-gap:calc(var(--top-inset) + 52px)!important}
+body.map-mode .si-logotype{flex-direction:row!important;align-items:center!important;gap:7px!important;font-size:19px!important}
+body.map-mode .si-header-btn{width:36px!important;height:36px!important}
+
+/* главная: без картинки под логотипом; тёмная карточка поиска с Колизеем */
+.rent-hero-slim{height:calc(var(--top-gap) + 4px)!important}
+.rent-hero-slim:before,.rent-hero-slim:after{display:none!important}
+.si-on-home .si-header-btn{background:#fbf1e2!important;box-shadow:0 3px 10px #4a2d1418!important}
+.rent-search{border:1px solid #2a1f16!important;box-shadow:0 14px 30px #2a1f1640!important;
+  background:linear-gradient(115deg,#2a1f16f2,#3d2b1ddb 52%,#6a4128a8),var(--si-image-forum-hero) 62% 45%/cover!important}
+.rent-field{background:#ffffff14!important;border:1px solid #ffffff2b!important;box-shadow:none!important}
+.rent-field span{color:#e9d3b2!important}
+.rent-field select{color:#fff3df!important;background:transparent!important}
+.rent-field select option{color:#2a1f16;background:#fbf1e2}
+.rent-field svg{color:#f6d38a!important;stroke:#f6d38a!important}
+.rent-submit{border:0!important;color:#2a1f16!important;background:linear-gradient(140deg,#f6d38a,#d99a46)!important;box-shadow:0 8px 18px #d99a4655!important}
+.rent-submit svg{color:#2a1f16!important;stroke:#2a1f16!important}
+
+/* ярлыки разделов: больше воздуха между кнопками */
+.home-shortcuts{gap:8px!important;margin:14px 0!important}
+.home-shortcuts .se-shortcut{height:78px!important;gap:7px!important;padding:6px 2px!important;border-radius:17px!important;border:1px solid #e4cfb1!important;background:linear-gradient(160deg,#fcf3e6,#f1e0c7)!important;box-shadow:0 5px 12px #6b42200f!important}
+.home-shortcuts .se-shortcut .se-icon,.home-shortcuts .se-shortcut>svg{width:34px!important;height:34px!important;padding:7px;border-radius:11px;background:linear-gradient(140deg,#2a1f16,#4a3424);color:#f6d38a!important;box-sizing:border-box}
+.home-shortcuts .se-shortcut>span{font:650 10.5px/1.1 var(--font-body)!important;color:#3b2a1c!important}
+
+/* подарок дня: ровная иконка и огонёк серии */
+.home-daily{align-items:center!important}
+.home-daily .si-cal{display:grid!important;place-items:center!important;align-self:center!important;width:48px!important;height:48px!important;min-height:0!important;border-radius:15px!important}
+.si-fire{display:inline-flex!important;align-items:center;gap:3px;padding:4px 10px;border-radius:20px;background:linear-gradient(140deg,#ffb347,#e8562a);color:#fff!important;font-style:normal!important;font-weight:800;box-shadow:0 4px 12px #e8562a55}
+.si-fire .rw-i{width:15px;height:15px;fill:#ffd36b;animation:fire 1.1s ease-in-out infinite;transform-origin:50% 90%}
+.rw-fire{display:inline-flex;align-items:center;gap:3px;padding:6px 11px;border-radius:20px;background:linear-gradient(140deg,#ffb347,#e8562a);color:#fff;box-shadow:0 4px 12px #e8562a55}
+.rw-fire .rw-i{width:18px;height:18px;fill:#ffd36b;animation:fire 1.1s ease-in-out infinite;transform-origin:50% 90%}
+.rw-fire b{font:800 15px var(--font-body)}
+@keyframes fire{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.15) rotate(3deg)}}
+
+/* карточка кейса: цвет редкости у каждого приза, кнопка «Смотреть призы» */
+.rw-loot li{border-left:3px solid var(--c,#b9a588)!important}
+.rw-loot li .rw-i{color:var(--c,#b46a1c)!important}
+.rw-peek{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:20px;background:linear-gradient(140deg,#2a1f16,#4a3424);color:#f6d38a;font:700 12.5px var(--font-body);cursor:pointer;box-shadow:0 4px 10px #2a1f1630}
+.rw-peek .rw-i{width:15px;height:15px}
+.rw-case-foot{gap:8px!important}.rw-case-foot .rw-demo{margin-left:auto!important}
+
+/* полноэкранные окна: витрина призов и открытие */
+dialog.cb-dialog.rv-dialog[open],dialog.cb-dialog.cx-dialog[open]{position:fixed!important;inset:0!important;display:flex!important;flex-direction:column;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;
+  padding:calc(var(--top-inset,0px) + 16px) 0 calc(env(safe-area-inset-bottom) + 16px)!important;border:0!important;border-radius:0!important;color:#fff3df!important;overflow:hidden auto!important;
+  background:radial-gradient(120% 70% at 50% 32%,#4f3825 0%,#24180f 55%,#120b06 100%)!important;animation:fs-in .3s ease both}
+@keyframes fs-in{from{opacity:0}to{opacity:1}}
+dialog.rv-dialog::backdrop,dialog.cx-dialog::backdrop{background:#000d}
+#club-dialog.rv-dialog>h2,#club-dialog.cx-dialog>h2{margin:8px 60px 0!important;color:#fff3df!important;text-align:center!important;font:600 23px/1.15 Georgia,serif!important}
+#club-dialog.rv-dialog .cb-close,#club-dialog.cx-dialog .cb-close{background:#ffffff1a!important;border-color:#ffffff33!important;color:#fff3df!important}
+#club-dialog .rw-btn.ghost{background:#ffffff14!important;border:1px solid #ffffff30!important;color:#fff3df!important;box-shadow:none!important}
+#club-dialog.rv-dialog .rw-btn.gold,#club-dialog.cx-dialog .rw-btn.gold{background:linear-gradient(140deg,#f6d38a,#d99a46)!important;border:0!important;color:#2a1f16!important}
+#club-dialog .rw-btn.stars{background:#ffffff14!important;border:1px solid #f6c44566!important;color:#fff3df!important}
+#club-dialog .rw-btn.muted{background:#ffffff10!important;border-color:#ffffff22!important;color:#bfa98c!important}
+
+/* витрина содержимого кейса */
+.cx-stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 16px 18px}
+.cx-chest{position:relative;display:grid;place-items:center;width:180px;height:150px}
+.cx-chest img{position:relative;z-index:1;width:156px;filter:drop-shadow(0 0 22px #f6c96b55) drop-shadow(0 14px 12px #0009)}
+.cx-rays{position:absolute;inset:-46px;border-radius:50%;opacity:0;transform:scale(.3);transition:opacity .6s,transform .9s cubic-bezier(.2,1.2,.4,1);
+  background:repeating-conic-gradient(#f6c96b55 0 8deg,transparent 8deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 68%);mask-image:radial-gradient(circle,#000 20%,transparent 68%)}
+.cx-stage.open .cx-chest img{animation:cx-pop .95s cubic-bezier(.2,1.4,.4,1)}
+.cx-stage.open .cx-rays{opacity:1;transform:scale(1);animation:rv-spin 12s linear infinite .9s}
+@keyframes cx-pop{0%{transform:scale(.55) translateY(40px)}35%{transform:scale(1.18) rotate(-5deg)}55%{transform:scale(.94) rotate(4deg)}75%{transform:scale(1.04) rotate(-1deg)}100%{transform:none}}
+.cx-hint{margin:8px 0 6px;font:700 12px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:#e9d3b2}
+.cx-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:2px 0 16px}
+.cx-legend span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#e9d3b2}
+.cx-legend span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
+.cx-tile{position:relative;display:grid;justify-items:center;gap:6px;padding:16px 8px 14px;border-radius:17px;overflow:hidden;text-align:center;opacity:0;transform:translateY(-90px) scale(.3);
+  border:1px solid #ffffff17;background:linear-gradient(180deg,#3a2a1d,#1e140c);box-shadow:inset 0 -60px 50px -40px var(--c)}
+.cx-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.cx-stage.open .cx-tile{animation:cx-fly .65s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(.45s + var(--i)*80ms)}
+@keyframes cx-fly{to{opacity:1;transform:none}}
+.cx-tile[data-kind=jackpot]{grid-column:1/-1;border-color:var(--c)}
+.cx-tile[data-kind=jackpot]::before,.cx-tile[data-kind=gift]::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(-120%);animation:rw-shine 3.2s ease-in-out infinite 1.4s}
+.cx-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:var(--c);background:radial-gradient(circle at 35% 30%,#ffffff26,#0004);box-shadow:0 0 0 2px var(--c),0 0 20px var(--c)}
+.cx-ic svg{width:28px;height:28px}.cx-ic .coin.big{width:40px;height:40px}
+.cx-tile b{font:650 13px/1.2 var(--font-body);color:#fff3df}
+.cx-tile small{font:800 9.5px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.cx-tile em{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:9px;background:#0006;color:#fff3df;font:800 11.5px var(--font-body);font-style:normal}
+.cx-foot{position:sticky;bottom:0;display:grid;gap:8px;padding:14px 16px 0;background:linear-gradient(transparent,#120b06 26%)}
+.cx-buy{display:flex;gap:8px}.cx-buy .rw-btn{flex:1;min-height:46px;font-size:15px}
+
+/* открытие кейса: тёмная сцена, яркие карточки редкости */
+#club-dialog.rv-dialog .rv-stage{position:relative;flex:1;display:grid;place-items:center;min-height:0;margin:0}
+#club-dialog.rv-dialog .rv-stage [hidden]{display:none!important}
+.rv-dialog .rv-chest{position:relative;display:grid;place-items:center;width:250px;height:240px}
+.rv-dialog .rv-chest img{position:relative;z-index:2;width:215px;animation:rv-shake2 .5s ease-in-out infinite;filter:drop-shadow(0 0 26px #f6c96b70) drop-shadow(0 18px 14px #000a)}
+@keyframes rv-shake2{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-4deg) scale(1.02)}50%{transform:rotate(3deg) scale(1.05) translateY(-5px)}75%{transform:rotate(-2deg) scale(1.02)}}
+.rv-dialog .rv-rays{inset:-70px!important;background:repeating-conic-gradient(from 0deg,#f6c96b45 0 8deg,transparent 8deg 20deg)!important}
+.rv-glow{position:absolute;inset:12%;z-index:1;border-radius:50%;background:radial-gradient(circle,#ffe2a0 0%,#f0a52c66 38%,transparent 70%);filter:blur(8px);animation:rv-breath 1s ease-in-out infinite}
+@keyframes rv-breath{50%{transform:scale(1.3);opacity:.75}}
+.rv-sparks{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rv-sparks i{position:absolute;bottom:28%;width:5px;height:5px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px #ffd98a;opacity:0;animation:rv-spark 1.3s ease-out infinite}
+.rv-sparks i:nth-child(1){left:20%;animation-delay:0s}.rv-sparks i:nth-child(2){left:30%;animation-delay:.2s}.rv-sparks i:nth-child(3){left:42%;animation-delay:.45s}.rv-sparks i:nth-child(4){left:55%;animation-delay:.1s}
+.rv-sparks i:nth-child(5){left:66%;animation-delay:.6s}.rv-sparks i:nth-child(6){left:78%;animation-delay:.3s}.rv-sparks i:nth-child(7){left:25%;animation-delay:.8s}.rv-sparks i:nth-child(8){left:48%;animation-delay:.95s}
+.rv-sparks i:nth-child(9){left:60%;animation-delay:.7s}.rv-sparks i:nth-child(10){left:72%;animation-delay:1.1s}.rv-sparks i:nth-child(11){left:36%;animation-delay:1.2s}.rv-sparks i:nth-child(12){left:84%;animation-delay:.5s}
+@keyframes rv-spark{0%{opacity:0;transform:translateY(0) scale(1)}20%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(.4)}}
+.rv-flashlight{position:absolute;inset:-20%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#fff6dd 25%,transparent 62%)}
+.rv-stage.flash .rv-flashlight{animation:rv-flash2 .8s ease-out}
+@keyframes rv-flash2{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.rv-dialog .rv-reel{width:100%;padding:20px 0!important;border:0!important;background:linear-gradient(180deg,transparent,#ffffff0c 22%,#ffffff0c 78%,transparent)!important}
+.rv-dialog .rv-window{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important}
+.rv-dialog .rv-track{gap:10px!important;padding:12px 0!important}
+.rv-dialog .rv-card{position:relative;display:grid!important;justify-items:center;align-content:center;gap:8px!important;width:110px!important;height:136px!important;padding:8px 6px 12px!important;overflow:hidden;border-radius:15px!important;
+  border:1px solid #ffffff1c!important;border-bottom:0!important;background:linear-gradient(180deg,#3d2c1e,#1f150d)!important;color:#fff3df!important;box-shadow:inset 0 -64px 52px -40px var(--c)!important;transition:transform .15s,opacity .4s}
+.rv-dialog .rv-card .rv-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.rv-dialog .rv-card .rv-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--c);background:radial-gradient(circle at 35% 30%,#ffffff26,#0004);box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
+.rv-dialog .rv-card .rv-ic svg{width:27px;height:27px}.rv-dialog .rv-card .coin.big{width:38px;height:38px}
+.rv-dialog .rv-card b{max-height:2.4em;overflow:hidden;font:650 11.5px/1.2 var(--font-body);text-align:center}
+.rv-dialog .rv-card.passing{transform:scale(1.05)}
+.rv-dialog .rv-card.winner{z-index:2;transform:scale(1.14)!important;box-shadow:inset 0 -74px 60px -40px var(--c),0 0 0 3px var(--c),0 0 44px var(--c)!important}
+.rv-stage.lock .rv-card:not(.winner){opacity:.3}
+.rv-dialog .rv-pin{width:3px!important;margin-left:-1.5px!important;background:linear-gradient(#ffe2a0,#f0a52c)!important;box-shadow:0 0 16px #f6c445}
+.rv-dialog .rv-pin::before{border-top-color:#f6c445!important}.rv-dialog .rv-pin::after{border-bottom-color:#f6c445!important}
+.rv-dialog .rv-result{display:grid;justify-items:center;gap:9px;padding:0 22px;color:#fff3df;text-align:center}
+.rv-rarity{padding:5px 15px;border-radius:20px;background:var(--win);color:#140d08;font:800 12px var(--font-body);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 24px var(--win);animation:rw-pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.rv-dialog .rv-prize{position:relative;display:grid;place-items:center;width:156px!important;height:156px!important;margin:10px 0;border-radius:50%;color:var(--win)!important;
+  background:radial-gradient(circle at 40% 30%,#4f3825,#1a110a)!important;box-shadow:0 0 0 3px var(--win),0 0 60px var(--win)!important;animation:rw-pop .65s cubic-bezier(.2,1.5,.4,1) both}
+.rv-halo{position:absolute;inset:-50px;z-index:0;border-radius:50%;opacity:.45;background:repeating-conic-gradient(var(--win) 0 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);animation:rv-spin 10s linear infinite}
+.rv-dialog .rv-prize .rv-ic{display:grid;place-items:center}
+.rv-dialog .rv-prize svg{width:74px;height:74px}.rv-dialog .rv-prize .coin.big{width:88px;height:88px}
+.rv-dialog .rv-result strong{max-width:320px;color:#fff3df!important;font:600 29px/1.15 Georgia,serif!important}
+.rv-dialog .rv-result small{color:#e9d3b2!important;font-size:13.5px}
+.rv-dialog .rv-note{padding:8px 13px;border-radius:12px;background:#ffffff14!important;color:#e9d3b2!important}
+.rv-dialog .rv-lvl{padding:4px 11px;border-radius:20px;background:#a65437!important;color:#fff8ee!important}
+.rv-dialog .rv-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 18px 0!important}
+.rv-dialog .rv-foot .rw-btn{min-height:46px;min-width:130px;font-size:15px}
+.rv-dialog .rv-demo-tag{top:6px!important;left:50%!important;transform:translateX(-50%);background:#ffffff1f!important;color:#f6d38a!important}
+.rv-dialog .rv-confetti i{width:9px;height:13px}
+
+/* календарь событий */
+#siCalendar{display:grid;gap:12px;margin:12px 0 16px}
+.cal-soon{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 13px;border-radius:18px;border:1px dashed #cfae83;background:#f6e6cf}
+.cal-soon>span{font-size:26px;text-align:center}
+.cal-soon b{display:block;font-size:14.5px;color:#30251b}.cal-soon small{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#6d5745}
+.cal-soon a{padding:8px 11px;border-radius:11px;background:#2a1f16;color:#f6d38a;font:700 12.5px var(--font-body);text-decoration:none;white-space:nowrap}
+.cal-next{display:grid;grid-template-columns:62px minmax(0,1fr);gap:13px;align-items:center;padding:14px;border-radius:20px;color:#fff3df;background:radial-gradient(120% 140% at 100% 0%,#a6543799,transparent 60%),linear-gradient(135deg,#2a1f16,#4a3424);box-shadow:0 12px 26px #2a1f1640}
+.cal-next-n{display:grid;place-items:center;align-content:center;width:62px;height:62px;border-radius:17px;background:linear-gradient(140deg,#f6d38a,#d99a46);color:#2a1f16}
+.cal-next-n b{font:700 26px/1 Georgia,serif}.cal-next-n small{font-size:10px;font-weight:800;text-transform:uppercase}
+.cal-next small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#f0d3a8}
+.cal-next b{display:block;margin:2px 0;font:600 19px/1.15 Georgia,serif}
+.cal-next span{font-size:12.5px;color:#e9d3b2}
+.cal-card{padding:14px 12px 12px;border-radius:22px;border:1px solid #e2cbab;background:linear-gradient(165deg,#fcf3e6,#f1dfc4);box-shadow:0 8px 22px #6b42200f}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}
+.cal-head b{font:600 20px Georgia,serif;color:#2a1f16;text-transform:capitalize}
+.cal-head button{width:38px;height:38px;border:1px solid #e2cbab;border-radius:12px;background:#fffaf1;color:#5b3a1f;font-size:22px;line-height:1;cursor:pointer}
+.cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd span{padding-bottom:4px;text-align:center;font:700 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#8a7864}
+.cal-d{position:relative;display:grid;place-items:center;align-content:center;gap:2px;aspect-ratio:1;padding:0;border:0;border-radius:12px;background:#fffaf1b8;color:#30251b;font:600 14px var(--font-body);cursor:pointer;animation:rw-in .3s ease both;animation-delay:calc(var(--i)*7ms)}
+.cal-d b{font-weight:650}
+.cal-d.empty{background:none;pointer-events:none;animation:none}
+.cal-d.sun b{color:#a65437}
+.cal-d.off{background:linear-gradient(140deg,#c0623f,#8e432b);color:#fff8ee;box-shadow:0 4px 10px #8e432b40}
+.cal-d.off b{color:#fff8ee}
+.cal-d.today{box-shadow:0 0 0 2px #2a1f16}
+.cal-d.picked{outline:3px solid #f0a52c;outline-offset:1px}
+.cal-dots{display:flex;gap:2px;height:5px}
+.cal-dots i{width:5px;height:5px;border-radius:50%}
+.cal-dots .t-fest{background:#e0a43a}.cal-dots .t-city{background:#5f9b6a}.cal-dots .t-event{background:#4f86c6}
+.cal-d.off .cal-dots i{box-shadow:0 0 0 1px #fff9}
+.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:11px;font-size:11px;color:#6d5745}
+.cal-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%}
+.l-off::before{background:#a65437}.l-fest::before{background:#e0a43a}.l-city::before{background:#5f9b6a}.l-event::before{background:#4f86c6}
+.cal-list h3{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 9px;font:600 18px Georgia,serif;color:#2a1f16}
+.cal-list h3::first-letter{text-transform:uppercase}
+.cal-list h3 button{border:0;background:none;color:#8a4a2c;font:650 13px var(--font-body);cursor:pointer}
+.cal-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;margin-bottom:8px;padding:11px;border-radius:16px;border:1px solid #e4cfb1;background:linear-gradient(160deg,#fcf3e6,#f5e6d0);animation:rw-in .35s ease both;animation-delay:calc(var(--i)*35ms)}
+.cal-badge{display:grid;place-items:center;align-content:center;width:48px;height:52px;border-radius:13px;background:#2a1f16;color:#f6d38a}
+.cal-badge b{font:700 20px/1 Georgia,serif}.cal-badge small{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.cal-item.t-off .cal-badge{background:linear-gradient(140deg,#c0623f,#8e432b);color:#fff8ee}
+.cal-item.t-city .cal-badge{background:#5f7d55;color:#f3efdf}
+.cal-item.t-event .cal-badge{background:#4f6f9a;color:#fff}
+.cal-item b{display:block;font-size:14.5px;line-height:1.25;color:#2a1f16}
+.cal-item i{display:block;font-size:12px;font-style:italic;color:#8a6a4c}
+.cal-item p{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:#6d5745}
+.cal-item em{align-self:start;padding:3px 7px;border-radius:9px;background:#efdcc0;color:#6a4a2a;font:800 9.5px var(--font-body);font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.cal-item.t-off em{background:#a65437;color:#fff8ee}
+.cal-empty{margin:4px;font-size:13px;color:#7a6550}
+.cal-local{padding:0 10px;border:1px solid #e2cbab;border-radius:15px;background:#fbf1e2}
+.cal-local summary{padding:12px 4px;font:650 14px var(--font-body);color:#30251b;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cx-tile{opacity:1!important;transform:none!important}}
+
+/* правки v11.1 */
+.rv-prize-wrap{position:relative;display:grid;place-items:center;margin:8px 0}
+.rv-prize-wrap .rv-prize{position:relative;z-index:1;margin:0!important}
+.rv-dialog .rv-prize .coin.big{animation:none!important}
+.rv-dialog .rv-reel{position:relative;background:none!important}
+.rv-dialog .rv-card{background:linear-gradient(180deg,#2e2117 0%,#2e2117 42%,var(--c) 180%)!important;box-shadow:inset 0 0 0 1px #ffffff1a,0 12px 22px #0007!important}
+.rv-dialog .rv-card b{color:#fff6e6!important;font-weight:700!important}
+.rv-dialog .rv-card .rv-ic{background:#1b120b!important}
+.rv-dialog .rv-card.winner{background:linear-gradient(180deg,#3a2a1c 0%,#3a2a1c 30%,var(--c) 150%)!important}
+.rv-dialog .rv-pin{position:absolute!important;top:6px!important;bottom:6px!important;left:50%!important;z-index:6!important;display:block!important}
+.cx-hint{color:#f0d3a8!important}
+.cx-legend span{color:#f0d3a8!important}
+/* главная: карточка поиска под шапкой, не под логотипом */
+.rent-hero-slim{height:calc(var(--top-gap) + 44px)!important}
+.home-daily{grid-template-columns:48px minmax(0,1fr)!important;column-gap:12px!important}
+/* календарь: цифры дат видны */
+.cal-next .cal-next-n b{display:block;margin:0;color:#2a1f16;font:700 26px/1 Georgia,serif}
+.cal-item .cal-badge b{display:block;color:inherit;font:700 20px/1 Georgia,serif}
+/* карта: кнопки управления под компактной шапкой */
+body.map-mode .map-controls{top:calc(var(--top-gap) + 12px)!important}
+body.map-mode .search-map-screen .filter-fab{top:calc(var(--top-gap) + 12px)!important}
+html body.map-mode.se-active .se-header.topbar{height:var(--top-gap)!important;padding-top:var(--top-inset)!important;padding-bottom:0!important}
+#club-dialog.rv-dialog .rv-stage{grid-template-columns:minmax(0,100%)!important;width:100%!important}
+#club-dialog.rv-dialog .rv-reel{width:100%!important;max-width:100vw!important;min-width:0!important;overflow:hidden!important}
+#club-dialog.rv-dialog .rv-window{width:100%!important}
+
+</style>
 </head><body>
 <template id="page-ru">
 <div id="splash" aria-hidden="true"><i class="sp-half sp-top"></i><i class="sp-half sp-bot"></i><div class="sp-core"><div class="sp-scene"><i class="sp-sun"></i><svg class="sp-sky" viewBox="0 0 220 120" fill="none" aria-hidden="true">
@@ -6256,7 +6480,7 @@ html body .tabbar .tabbar-inner.se-tabbar,.tabbar-inner{background-color:#2a1f16
     </section>
 
     <section class="screen" id="screen-docs"><button class="consult" onclick="openConsult()"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><span class="cs-tx"><b>Консультация</b><small>Помощь ментора с документами</small></span><span class="cs-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button><div class="section-title" style="margin-top:20px"><h2>Документы в Италии</h2></div><div class="dsearch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="docSearch" placeholder="Поиск по документам" oninput="docQ=this.value;renderDocs()"></div><div class="dchips" id="docChips"></div><div id="docsList"></div></section>
-    <section class="screen" id="screen-events"><div class="section-title" style="margin-top:20px"><h2>События</h2></div><p class="sub-note">Встречи, фестивали и мероприятия для своих</p><div class="ev-list" id="eventsList"></div></section>
+    <section class="screen" id="screen-events"><div class="section-title" style="margin-top:20px"><h2>События</h2></div><p class="sub-note">Встречи, фестивали и мероприятия для своих</p><div id="siCalendar"></div><div class="ev-list" id="eventsList"></div></section>
     <!-- ================= REVIEWS ================= -->
     <section class="screen" id="screen-reviews">
       <div class="section-title" style="margin-top:20px;"><h2>Отзывы</h2></div>
@@ -8088,9 +8312,9 @@ function csGo(k){
 }
 let allEvents=[];
 function evDate(e){const v=e.date||e.start_date||e.datetime;if(!v)return null;const d=v.toDate?v.toDate():new Date(v);return isNaN(d)?null:d;}
-function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();},()=>renderEvents());}catch(e){renderEvents();}}
+function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
 function renderEvents(){const b=document.getElementById("eventsList");if(!b)return;
- if(!allEvents.length){b.innerHTML=emptyHTML("Пока нет событий","Как только появятся мероприятия — они покажутся здесь автоматически.");return;}
+ if(!allEvents.length){b.innerHTML="";return;}
  b.innerHTML=allEvents.map((e,i)=>{const d=evDate(e);const ds=d?d.toLocaleDateString(PAGE_LANGUAGE==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short"}):"";
   return `<div class="ev-card" style="--i:${i}"><div class="ev-date">${ds?esc(ds):ic("cal")}</div><div class="ev-main"><b>${esc(e.title||e.name||"")}</b><span>${esc([e.city,e.place||e.address].filter(Boolean).join(" · "))}</span>${e.description?`<p>${esc(e.description)}</p>`:""}${e.link?`<a href="#" onclick="event.preventDefault();(tg?.openLink?tg.openLink('${q(e.link)}'):window.open('${q(e.link)}'))">Подробнее ${ic("chev")}</a>`:""}</div></div>`}).join("");}
 document.body.dataset.ready=1;
@@ -8626,7 +8850,7 @@ function loadHousingListings(){
     </section>
 
     <section class="screen" id="screen-docs"><button class="consult" onclick="openConsult()"><span class="cs-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><span class="cs-tx"><b>Consultation</b><small>Mentor help with paperwork</small></span><span class="cs-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button><div class="section-title" style="margin-top:20px"><h2>Documents in Italy</h2></div><div class="dsearch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="docSearch" placeholder="Search documents" oninput="docQ=this.value;renderDocs()"></div><div class="dchips" id="docChips"></div><div id="docsList"></div></section>
-    <section class="screen" id="screen-events"><div class="section-title" style="margin-top:20px"><h2>Events</h2></div><p class="sub-note">Meetups, festivals and community events</p><div class="ev-list" id="eventsList"></div></section>
+    <section class="screen" id="screen-events"><div class="section-title" style="margin-top:20px"><h2>Events</h2></div><p class="sub-note">Meetups, festivals and community events</p><div id="siCalendar"></div><div class="ev-list" id="eventsList"></div></section>
     <!-- ================= REVIEWS ================= -->
     <section class="screen" id="screen-reviews">
       <div class="section-title" style="margin-top:20px;"><h2>Reviews</h2></div>
@@ -10458,9 +10682,9 @@ function csGo(k){
 }
 let allEvents=[];
 function evDate(e){const v=e.date||e.start_date||e.datetime;if(!v)return null;const d=v.toDate?v.toDate():new Date(v);return isNaN(d)?null:d;}
-function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();},()=>renderEvents());}catch(e){renderEvents();}}
+function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
 function renderEvents(){const b=document.getElementById("eventsList");if(!b)return;
- if(!allEvents.length){b.innerHTML=emptyHTML("No events yet","New events will appear here automatically.");return;}
+ if(!allEvents.length){b.innerHTML="";return;}
  b.innerHTML=allEvents.map((e,i)=>{const d=evDate(e);const ds=d?d.toLocaleDateString(PAGE_LANGUAGE==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short"}):"";
   return `<div class="ev-card" style="--i:${i}"><div class="ev-date">${ds?esc(ds):ic("cal")}</div><div class="ev-main"><b>${esc(e.title||e.name||"")}</b><span>${esc([e.city,e.place||e.address].filter(Boolean).join(" · "))}</span>${e.description?`<p>${esc(e.description)}</p>`:""}${e.link?`<a href="#" onclick="event.preventDefault();(tg?.openLink?tg.openLink('${q(e.link)}'):window.open('${q(e.link)}'))">Details ${ic("chev")}</a>`:""}</div></div>`}).join("");}
 document.body.dataset.ready=1;
@@ -11849,31 +12073,41 @@ window.ClubDefaults = {
 
 </script>
 <script>
-/* Анимация открытия кейса. Приз уже записан в базу до начала анимации — это только показ. */
+/* Анимация открытия кейса на весь экран. Приз уже записан в базу — здесь только показ.
+   1) сундук трясётся и светится  2) вспышка  3) лента призов в цветах редкости  4) карточка приза */
 window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, demo}){
   const t = (ru, eng) => en ? eng : ru;
+  const ct = s => window.siCoinText ? window.siCoinText(s) : String(s ?? "");
   const esc0 = escape || (s => String(s ?? ""));
   const esc = s => esc0(window.siCoinText ? window.siCoinText(s) : s);
   const COIN = '<i class="coin" aria-hidden="true"></i>';
   const P = window.RW_PRIZE || {};
-  const kindOf = r => window.RW_KIND ? window.RW_KIND(r) : (String(r||"").startsWith("xp") ? "xp" : "coupon");
-  const iconOf = r => { if (String(r||"").startsWith("xp")) return '<i class="coin big" aria-hidden="true"></i>'; const k = (window.RW_PRIZE||{})[r] ? r : "coupon"; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.coupon||"")+'</svg>'; };
+  const rar = r => window.RW_RARITY ? window.RW_RARITY(r) : {key:"xp", color:"#b9a588", name:"", rank:0};
+  const iconOf = r => String(r||"").startsWith("xp") ? '<i class="coin big" aria-hidden="true"></i>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[r]||P.coupon||"")+'</svg>';
   const options = pool?.length ? pool : [{title:prize.title, reward:prize.xp?"xp:"+prize.xp:"coupon", weight:1}];
   const winReward = prize.xp ? "xp:"+prize.xp : (options.find(o => o.title === prize.title)?.reward || "coupon");
+  const win = rar(winReward);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dlg = modal(demo ? t("Пример открытия","Preview opening") : t("Открываем кейс…","Opening the case…"),
-    '<div class="rv-stage'+(demo?' is-demo':'')+'">'+(demo?'<span class="rv-demo-tag">'+t("Демо","Demo")+'</span>':'')+'<div class="rv-chest"><i class="rv-rays"></i>'+(chest?'<img alt="" src="'+chest+'">':'')+'</div>'+
+  const dlg = modal(demo ? t("Пример открытия","Preview opening") : t("Открываем кейс","Opening the case"),
+    '<div class="rv-stage'+(demo?' is-demo':'')+'" style="--win:'+win.color+'">'+(demo?'<span class="rv-demo-tag">'+t("Демо","Demo")+'</span>':'')+
+    '<div class="rv-chest"><i class="rv-rays"></i><i class="rv-glow"></i>'+(chest?'<img alt="" src="'+chest+'">':'')+'<div class="rv-sparks">'+'<i></i>'.repeat(12)+'</div></div>'+
+    '<div class="rv-flashlight"></div>'+
     '<div class="rv-reel" hidden><div class="rv-window"><div class="rv-track"></div></div><i class="rv-pin"></i></div>'+
     '<div class="rv-result" hidden></div><div class="rv-confetti" aria-hidden="true"></div></div>'+
-    '<div class="rv-foot"><button type="button" class="rw-btn" data-rv-skip>'+t("Пропустить","Skip")+'</button></div>', "rv-dialog");
+    '<div class="rv-foot"><button type="button" class="rw-btn ghost" data-rv-skip>'+t("Пропустить","Skip")+'</button></div>', "rv-dialog");
   const $ = s => dlg.querySelector(s);
-  const track = $(".rv-track"), win = $(".rv-window"), foot = $(".rv-foot"), chestEl = $(".rv-chest"), reel = $(".rv-reel"), result = $(".rv-result");
+  const stage = $(".rv-stage"), track = $(".rv-track"), windowEl = $(".rv-window"), foot = $(".rv-foot"), chestEl = $(".rv-chest"), reel = $(".rv-reel"), result = $(".rv-result");
   const weighted = () => { let x = Math.random()*options.reduce((n,p)=>n+p.weight,0); return options.find(p => (x -= p.weight) < 0) || options[0]; };
-  const STOP = 34;
+  const STOP = 36;
   for (let i = 0; i < STOP + 6; i++){
-    const p = i === STOP ? {title:prize.title, reward:winReward} : weighted();
-    const c = document.createElement("div"); c.className = "rv-card"; c.dataset.kind = kindOf(p.reward);
-    c.innerHTML = '<span>'+iconOf(p.reward)+'</span>'+esc(p.title); track.append(c);
+    // рядом с выигрышем иногда подставляем «почти выпавший» редкий приз — так интереснее
+    let p = i === STOP ? {title:prize.title, reward:winReward} : weighted();
+    if ((i === STOP+1 || i === STOP-1) && Math.random() < .5){ const rare = [...options].sort((a,b)=>rar(b.reward).rank-rar(a.reward).rank)[0]; if (rare) p = rare; }
+    const r = rar(p.reward), c = document.createElement("div");
+    c.className = "rv-card"; c.dataset.kind = r.key; c.style.setProperty("--c", r.color);
+    c.innerHTML = '<span class="rv-ic">'+iconOf(p.reward)+'</span><b>'+esc(ct(p.title))+'</b><i class="rv-bar"></i>';
+    track.append(c);
   }
   const winner = track.children[STOP];
   let anim, frame, last = -1, done = false; const timers = [];
@@ -11881,55 +12115,58 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   function tick(){
     if (done || !dlg.isConnected) return;
     const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
-    const box = win.getBoundingClientRect(), left = track.getBoundingClientRect().left;
+    const box = windowEl.getBoundingClientRect(), left = track.getBoundingClientRect().left;
     const cur = Math.floor((box.left + box.width/2 - left) / stride);
     if (cur !== last){ track.children[last]?.classList.remove("passing"); track.children[cur]?.classList.add("passing"); last = cur; try{ hf()?.selectionChanged?.(); }catch{} }
     frame = requestAnimationFrame(tick);
   }
   function confetti(){
-    const box = $(".rv-confetti"), colors = ["#e6b45c","#a65437","#647b55","#f3c879","#7f9bb0","#fff3cf"];
-    for (let i = 0; i < 46; i++){
-      const s = document.createElement("i"), a = Math.random()*Math.PI*2, d = 90 + Math.random()*150;
-      s.style.cssText = "--c:"+colors[i%colors.length]+";--x:"+(Math.cos(a)*d).toFixed(0)+"px;--y:"+(Math.sin(a)*d-50).toFixed(0)+"px;--r:"+(Math.random()*720-360).toFixed(0)+"deg;--d:"+(Math.random()*140).toFixed(0)+"ms";
+    const box = $(".rv-confetti"), colors = [win.color, "#f6d38a", "#fff3df", win.color, "#e0a43a"];
+    for (let i = 0; i < 60; i++){
+      const s = document.createElement("i"), a = Math.random()*Math.PI*2, d = 110 + Math.random()*170;
+      s.style.cssText = "--c:"+colors[i%colors.length]+";--x:"+(Math.cos(a)*d).toFixed(0)+"px;--y:"+(Math.sin(a)*d-60).toFixed(0)+"px;--r:"+(Math.random()*720-360).toFixed(0)+"deg;--d:"+(Math.random()*160).toFixed(0)+"ms";
       box.append(s);
     }
   }
   function finish(){
     if (done || !dlg.isConnected) return;
     done = true; timers.forEach(clearTimeout); cancelAnimationFrame(frame); anim?.cancel();
-    chestEl.hidden = true; reel.hidden = true; result.hidden = false;
-    result.innerHTML = '<span class="rv-prize" data-kind="'+kindOf(winReward)+'">'+iconOf(winReward)+'</span><small>'+(demo?t("Могло бы выпасть","You could get"):t("Ваша награда","Your reward"))+'</small><strong>'+esc(prize.title)+'</strong>'+
-      (prize.code && !demo ? '<small>'+t("Купон уже лежит в «Мои награды»","The coupon is in “My rewards”")+'</small>' : '')+
+    chestEl.hidden = true; reel.hidden = true; result.hidden = false; stage.classList.add("won");
+    const real = ["gift","jackpot"].includes(win.key);
+    result.innerHTML = '<span class="rv-rarity">'+esc0(win.name)+'</span>'+
+      '<div class="rv-prize-wrap"><i class="rv-halo"></i><div class="rv-prize" data-kind="'+win.key+'"><span class="rv-ic">'+iconOf(winReward)+'</span></div></div>'+
+      '<small>'+(demo?t("Могло бы выпасть","You could get"):real?t("Реальный приз!","A real prize!"):t("Ваша награда","Your reward"))+'</small>'+
+      '<strong>'+esc(ct(prize.title))+'</strong>'+
+      (prize.code && !demo ? '<small>'+t("Уже лежит в «Мои»","Already in “Mine”")+'</small>' : '')+
       (levelUp ? '<small class="rv-lvl">'+t("Новый уровень: ","New level: ")+levelUp+'</small>' : '');
     if (demo){
       $("h2").textContent = t("Вот так это выглядит","This is how it looks");
-      result.insertAdjacentHTML("beforeend", '<small class="rv-note">'+t("Это пример — награда не начисляется. В настоящем кейсе приз сразу попадёт в «Мои награды».","This is a preview — nothing is credited. A real case puts the prize straight into “My rewards”.")+'</small>');
+      result.insertAdjacentHTML("beforeend", '<small class="rv-note">'+t("Это пример — ничего не начислено.","Just a preview — nothing credited.")+'</small>');
       foot.innerHTML = (demo.canBuy
-          ? '<button type="button" class="rw-btn ink" data-ca="exchange" data-key="'+demo.key+'">'+t("Открыть за ","Open for ")+Number(demo.price).toLocaleString(en?"en-GB":"ru-RU")+' '+COIN+'</button>'
-          : demo.signed ? '<button type="button" class="rw-btn ink" data-ca="tab" data-key="tasks">'+t("Копить монеты","Earn coins")+'</button>'
-          : '<a class="rw-btn ink" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+t("Открыть в Telegram","Open in Telegram")+'</a>')+
-        '<button type="button" class="rw-btn" data-ca="demo" data-key="'+demo.key+'">'+t("Ещё раз","Again")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
+          ? '<button type="button" class="rw-btn gold" data-ca="exchange" data-key="'+demo.key+'">'+t("Открыть за ","Open for ")+Number(demo.price).toLocaleString(en?"en-GB":"ru-RU")+' '+COIN+'</button>'
+          : demo.signed ? '<button type="button" class="rw-btn gold" data-ca="tab" data-key="tasks">'+t("Копить монеты","Earn coins")+'</button>'
+          : '<a class="rw-btn gold" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+t("Открыть в Telegram","Open in Telegram")+'</a>')+
+        '<button type="button" class="rw-btn ghost" data-ca="demo" data-key="'+demo.key+'">'+t("Ещё раз","Again")+'</button>';
     } else {
       $("h2").textContent = t("Поздравляем!","Congratulations!");
-      foot.innerHTML = '<button type="button" class="rw-btn ink" data-ca="tab" data-key="mine">'+t("Мои награды","My rewards")+'</button><button type="button" class="rw-btn" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
+      foot.innerHTML = '<button type="button" class="rw-btn gold" data-ca="tab" data-key="mine">'+t("Мои призы","My prizes")+'</button><button type="button" class="rw-btn ghost" data-ca="dismiss">'+t("Закрыть","Close")+'</button>';
     }
-    if (!demo && ["gift","jackpot"].includes(kindOf(winReward))) result.insertAdjacentHTML("afterbegin", '<span class="rv-real">'+t("Реальный приз!","Real prize!")+'</span>');
     if (!reduce) confetti();
     try{ hf()?.notificationOccurred?.("success"); }catch{}
   }
   function spin(){
     chestEl.hidden = true; reel.hidden = false;
-    const jitter = (Math.random() - .5) * winner.offsetWidth * .5;
-    const end = win.clientWidth/2 - winner.offsetLeft - winner.offsetWidth/2 + jitter;
-    anim = track.animate([{transform:"translateX(0)"},{transform:"translateX("+end+"px)"}], {duration:3800, easing:"cubic-bezier(.1,.7,.12,1)", fill:"forwards"});
+    const jitter = (Math.random() - .5) * winner.offsetWidth * .55;
+    const end = windowEl.clientWidth/2 - winner.offsetLeft - winner.offsetWidth/2 + jitter;
+    anim = track.animate([{transform:"translateX(0)"},{transform:"translateX("+end+"px)"}], {duration:4200, easing:"cubic-bezier(.08,.72,.1,1)", fill:"forwards"});
     frame = requestAnimationFrame(tick);
-    anim.onfinish = () => { track.children[last]?.classList.remove("passing"); winner.classList.add("winner"); timers.push(setTimeout(finish, 700)); };
+    anim.onfinish = () => { track.children[last]?.classList.remove("passing"); winner.classList.add("winner"); stage.classList.add("lock"); try{ hf()?.impactOccurred?.("heavy"); }catch{} timers.push(setTimeout(finish, 900)); };
   }
   $("[data-rv-skip]").onclick = finish;
   dlg.addEventListener("close", () => { done = true; timers.forEach(clearTimeout); cancelAnimationFrame(frame); anim?.cancel(); }, {once:true});
   if (reduce || !track.animate){ finish(); return; }
   try{ hf()?.impactOccurred?.("medium"); }catch{}
-  timers.push(setTimeout(() => { chestEl.classList.add("burst"); try{ hf()?.impactOccurred?.("heavy"); }catch{} timers.push(setTimeout(spin, 380)); }, 1150));
+  timers.push(setTimeout(() => { chestEl.classList.add("burst"); stage.classList.add("flash"); try{ hf()?.impactOccurred?.("heavy"); }catch{} timers.push(setTimeout(spin, 420)); }, 1400));
 };
 
 </script>
@@ -11984,6 +12221,15 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   const prizeKind = r => String(r||"").startsWith("xp") ? "xp" : r === "airpods" ? "jackpot" : GIFTS.has(r) ? "gift" : (["free","club20","house50"].includes(r) ? "gold" : "coupon");
   const prizeIcon = r => PRIZE_IC[r] || "ticket";
   window.RW_KIND = prizeKind;
+  const RARITY = {
+    xp:{rank:0, color:"#b9a588", ru:"Обычный", en:"Common"},
+    coupon:{rank:1, color:"#5fb36f", ru:"Необычный", en:"Uncommon"},
+    gold:{rank:2, color:"#4f97e0", ru:"Редкий", en:"Rare"},
+    gift:{rank:3, color:"#f0a52c", ru:"Реальный приз", en:"Real prize"},
+    jackpot:{rank:4, color:"#c95be8", ru:"Джекпот", en:"Jackpot"},
+  };
+  const rarity = r => { const k = prizeKind(r), v = RARITY[k]; return {key:k, color:v.color, name:en?v.en:v.ru, rank:v.rank}; };
+  window.RW_RARITY = rarity;
   window.RW_PRIZE = Object.fromEntries(Object.entries(PRIZE_IC).map(([k,v]) => [k, I[v]]));
   window.RW_PRIZE.coupon = I.ticket;
 
@@ -12097,7 +12343,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   }
   function tasksPanel(){
     if (!data) return guestNote();
-    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Серия: ","Streak: ")+data.user.streak+tr(" дн."," d"):tr("Завтра снова","Back tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 "+COIN,"gold pulse"):'<span class="rw-done">'+icon("check")+'</span>')+'</div>';
+    const gift = '<div class="rw-gift'+(data.gift?" is-ready":"")+'"><span class="rw-gift-ic">'+icon("gift")+'</span><div><b>'+tr("Подарок дня","Daily gift")+'</b><small>'+(data.gift?tr("Серия: ","Streak: ")+data.user.streak+tr(" дн."," d"):tr("Завтра снова","Back tomorrow"))+'</small></div>'+(data.gift?btn("gift","+5 "+COIN,"gold pulse"):'<span class="rw-fire" title="'+tr("Серия дней","Day streak")+'">'+icon("flame")+'<b>'+Math.max(1,data.user.streak||1)+'</b></span>')+'</div>';
     const groups = [["daily",tr("Сегодня","Today")],["weekly",tr("На этой неделе","This week")],["once",tr("Один раз","One-time")]];
     let n = 0;
     const lists = groups.map(([p,label]) => {
@@ -12123,7 +12369,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const order = {jackpot:0, gift:1, gold:2, coupon:3, xp:4};
     const pool = [...k.pool].sort((a,b) => order[prizeKind(a.reward)]-order[prizeKind(b.reward)] || a.weight-b.weight);
     const realChance = k.pool.filter(p => ["gift","jackpot"].includes(prizeKind(p.reward))).reduce((a,p)=>a+p.weight,0)*100/total;
-    const loot = pool.map(p => { const kind = prizeKind(p.reward); return '<li data-kind="'+kind+'">'+(kind==="xp"?COIN:icon(prizeIcon(p.reward)))+'<span>'+esc(ct(p.title))+'</span><em>'+pctOf(p)+'</em></li>'; }).join("");
+    const loot = pool.map(p => { const kind = prizeKind(p.reward); return '<li data-kind="'+kind+'" style="--c:'+rarity(p.reward).color+'">'+(kind==="xp"?COIN:icon(prizeIcon(p.reward)))+'<span>'+esc(ct(p.title))+'</span><em>'+pctOf(p)+'</em></li>'; }).join("");
     let buy;
     if (!data) buy = '<a class="rw-btn ink" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a>';
     else {
@@ -12135,9 +12381,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const terms = k.pool.filter(p=>p.terms).map(p => '<li>'+esc(ct(p.title))+': '+(p.terms.percent?p.terms.percent+'%, '+tr("до €","up to €")+p.terms.cap_eur:tr("приз до €","prize up to €")+p.terms.value_eur)+', '+p.terms.days+' '+tr("дн.","days")+'</li>').join("");
     return '<article class="rw-case" data-r="'+esc(k.id)+'" id="rw-case-'+esc(k.id)+'" style="--i:'+i+'">'+
       '<div class="rw-case-top"><div class="rw-case-art"><img alt="" src="'+caseArt(k.id)+'"><span class="rw-rar">'+esc(RAR[k.id]||tr("Кейс","Case"))+'</span></div>'+
-      '<div class="rw-case-head"><h3>'+esc(k.title)+'</h3>'+(realChance?'<small class="rw-real">'+icon("gift")+tr("Реальный приз: ","Real prize: ")+(realChance>=1?Math.round(realChance):realChance.toFixed(1))+'%</small>':'')+'<div class="rw-buy">'+buy+'</div></div></div>'+
+      '<div class="rw-case-head"><h3>'+esc(ct(k.title))+'</h3>'+(realChance?'<small class="rw-real">'+icon("gift")+tr("Реальный приз: ","Real prize: ")+(realChance>=1?Math.round(realChance):realChance.toFixed(1))+'%</small>':'')+'<div class="rw-buy">'+buy+'</div></div></div>'+
       '<ul class="rw-loot">'+loot+'</ul>'+
-      '<div class="rw-case-foot"><button type="button" class="rw-demo" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример","Preview")+'</button>'+(terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия","Terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
+      '<div class="rw-case-foot"><button type="button" class="rw-peek" data-ca="contents" data-key="'+esc(k.id)+'">'+icon("box")+tr("Смотреть призы","View prizes")+'</button><button type="button" class="rw-demo" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример","Preview")+'</button>'+(terms?'<details class="rw-terms" data-k="terms-'+esc(k.id)+'"><summary>'+tr("Условия","Terms")+'</summary><ul>'+terms+'</ul></details>':'')+'</div></article>';
   }
 
 
@@ -12155,6 +12401,26 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   }
 
 
+  function showContents(id){
+    const k = catalog().cases.find(c => c.id === id); if (!k) return;
+    const total = k.pool.reduce((a,p)=>a+p.weight,0) || 1;
+    const pctOf = p => { const v = 100*p.weight/total; return v >= 1 ? Math.round(v)+"%" : (Math.round(v*10)/10)+"%"; };
+    const items = [...k.pool].sort((a,b) => rarity(b.reward).rank - rarity(a.reward).rank || a.weight - b.weight);
+    const tiles = items.map((p,i) => { const r = rarity(p.reward);
+      return '<div class="cx-tile" data-kind="'+r.key+'" style="--c:'+r.color+';--i:'+i+'"><span class="cx-ic">'+(r.key==="xp"?'<i class="coin big"></i>':icon(prizeIcon(p.reward)))+'</span><b>'+esc(ct(p.title))+'</b><small>'+esc(r.name)+'</small><em>'+pctOf(p)+'</em></div>'; }).join("");
+    const legend = Object.keys(RARITY).filter(key => items.some(p => prizeKind(p.reward) === key)).sort((a,b)=>RARITY[b].rank-RARITY[a].rank)
+      .map(key => '<span style="--c:'+RARITY[key].color+'">'+(en?RARITY[key].en:RARITY[key].ru)+'</span>').join("");
+    let buy = "";
+    if (data){
+      const need = (k.xp_price||0) - balance();
+      buy = (k.xp_price ? (need>0 ? btn("need",fmt(k.xp_price)+" "+COIN,"muted",'data-key="'+need+'"') : btn("exchange",tr("Открыть за ","Open for ")+fmt(k.xp_price)+" "+COIN,"gold",'data-key="'+esc(k.id)+'"')) : "")
+          + btn(k.invoice_url ? "buy" : "nostars", '<span class="star">★</span>'+fmt(k.price||0), "stars"+(k.invoice_url?"":" off"), 'data-key="'+esc(k.id)+'"');
+    } else buy = '<a class="rw-btn gold" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть в Telegram","Open in Telegram")+'</a>';
+    const dlg = modal(ct(k.title), '<div class="cx-stage" data-r="'+esc(k.id)+'"><div class="cx-chest"><i class="cx-rays"></i><img alt="" src="'+caseArt(k.id)+'"></div><p class="cx-hint">'+tr("Что внутри","What’s inside")+' · '+esc(RAR[k.id]||"")+'</p><div class="cx-legend">'+legend+'</div><div class="cx-grid">'+tiles+'</div></div>'+
+      '<div class="cx-foot"><div class="cx-buy">'+buy+'</div><button type="button" class="rw-btn ghost" data-ca="demo" data-key="'+esc(k.id)+'">'+icon("play")+tr("Пример открытия","Preview opening")+'</button></div>', "cx-dialog");
+    haptic("medium");
+    requestAnimationFrame(() => dlg.querySelector(".cx-stage")?.classList.add("open"));
+  }
   // ---------- вкладка «Мои награды» ----------
   function coupon(c, i){
     const d = c.data, kind = prizeKind(Object.keys(window.ClubDefaults.rewards).find(k => window.ClubDefaults.rewards[k].title === d.title) || "");
@@ -12173,9 +12439,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const old = inv.filter(i=>i.status!=="available");
     let html = "";
     if (!boxes.length && !coupons.length) html = '<div class="rw-empty">'+icon("ticket")+'<b>'+tr("Пока пусто","Nothing here yet")+'</b><small>'+tr("Тут появятся призы и купоны","Prizes and coupons appear here")+'</small>'+btn("tab",tr("К кейсам","Go to cases"),"ink",'data-key="cases"')+'</div>';
-    if (boxes.length) html += '<h4 class="rw-h">'+tr("Кейсы","Cases")+'</h4><div class="rw-boxes">'+boxes.map((b,i)=>'<button type="button" class="rw-box" data-ca="open" data-key="'+esc(b.id)+'" style="--i:'+i+'"><img alt="" src="'+caseArt(b.data.case)+'"><b>'+esc(b.data.title)+'</b><span>'+tr("Открыть","Open")+'</span></button>').join("")+'</div>';
+    if (boxes.length) html += '<h4 class="rw-h">'+tr("Кейсы","Cases")+'</h4><div class="rw-boxes">'+boxes.map((b,i)=>'<button type="button" class="rw-box" data-ca="open" data-key="'+esc(b.id)+'" style="--i:'+i+'"><img alt="" src="'+caseArt(b.data.case)+'"><b>'+esc(ct(b.data.title))+'</b><span>'+tr("Открыть","Open")+'</span></button>').join("")+'</div>';
     if (coupons.length) html += '<h4 class="rw-h">'+tr("Призы и купоны","Prizes & coupons")+'</h4>'+coupons.map(coupon).join("")+'<p class="rw-fine">'+tr("Назовите код менеджеру — и всё.","Just tell the manager your code.")+'</p>';
-    if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(o.data.title)+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(ct(data.openings.find(x=>x.id===o.id)?.prize?.title||"")):"")+'</small></div>').join("")+'</details>';
+    if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(ct(o.data.title))+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(ct(data.openings.find(x=>x.id===o.id)?.prize?.title||"")):"")+'</small></div>').join("")+'</details>';
     if (data.ledger.length) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История монет","Coin history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(ct(l.label))+'</span><small>'+dateLabel(l.created)+'</small><b class="cn '+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"−")+fmt(Math.abs(l.xp))+COIN+'</b></div>').join("")+'</details>';
     return html;
   }
@@ -12186,9 +12452,9 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const short = (key,ic,label) => '<button type="button" class="se-shortcut" data-se="'+key+'">'+sv(ic)+'<span>'+label+'</span></button>';
     const shortcuts = '<nav class="si-shortcuts home-shortcuts" aria-label="'+tr("Разделы","Sections")+'">'+short("docs","paper",tr("Документы","Documents"))+short("events","calendar",tr("События","Events"))+short("budget","calc",tr("Бюджет","Budget"))+short("reviews","chat",tr("Отзывы","Reviews"))+short("progress","trophy",tr("Награды","Rewards"))+'</nav>';
     let daily = "";
-    if (data) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("gift")+'</span><div><h2>'+tr("Подарок дня","Daily gift")+'</h2><p>'+tr("Уровень ","Level ")+data.user.level+' · '+tr("баланс ","balance ")+amt(balance())+'</p><div class="si-daily-bottom"><span>+5 '+COIN+'</span>'+(data.gift?'<button type="button" data-ca="gift">'+tr("Забрать","Claim")+'</button>':'<em class="si-done">'+tr("Получено ✓","Claimed ✓")+'</em>')+'</div></div></div>';
+    if (data) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("gift")+'</span><div><h2>'+tr("Подарок дня","Daily gift")+'</h2><p>'+tr("Уровень ","Level ")+data.user.level+' · '+tr("баланс ","balance ")+amt(balance())+'</p><div class="si-daily-bottom"><span>+5 '+COIN+'</span>'+(data.gift?'<button type="button" data-ca="gift">'+tr("Забрать","Claim")+'</button>':'<em class="si-done si-fire">'+icon("flame")+Math.max(1,data.user.streak||1)+tr(" дн."," d")+'</em>')+'</div></div></div>';
     else if (!tg?.initData) daily = '<div class="si-daily home-daily"><span class="si-cal">'+sv("star")+'</span><div><h2>'+tr("Клуб студентов","Student club")+'</h2><p>'+tr("XP каждый день, кейсы со скидками на услуги — в Telegram.","Daily XP and cases with service discounts — in Telegram.")+'</p><div class="si-daily-bottom"><span>+50 XP</span><a class="si-daily-link" href="https://t.me/ItalyStudentsBot?startapp" target="_blank" rel="noopener">'+tr("Открыть","Open")+'</a></div></div></div>';
-    const crates = '<div class="si-case-head"><h2>'+sv("gift")+tr("Кейсы","Cases")+'</h2><button type="button" data-ca="view" data-key="cases">'+tr("Все","All")+sv("chevron")+'</button></div><div class="si-crates">'+catalog().cases.slice(0,3).map(k=>'<button type="button" data-ca="offer" data-key="'+esc(k.id)+'"><img alt="" src="'+caseArt(k.id)+'"><b>'+esc(k.title)+'</b><small>'+(k.xp_price?amt(k.xp_price):'★ '+fmt(k.price))+'</small></button>').join("")+'</div>';
+    const crates = '<div class="si-case-head"><h2>'+sv("gift")+tr("Кейсы","Cases")+'</h2><button type="button" data-ca="view" data-key="cases">'+tr("Все","All")+sv("chevron")+'</button></div><div class="si-crates">'+catalog().cases.slice(0,3).map(k=>'<button type="button" data-ca="offer" data-key="'+esc(k.id)+'"><img alt="" src="'+caseArt(k.id)+'"><b>'+esc(ct(k.title))+'</b><small>'+(k.xp_price?amt(k.xp_price):'★ '+fmt(k.price))+'</small></button>').join("")+'</div>';
     const ref = data ? '<button type="button" class="home-ref" data-ca="view" data-key="friends"><span class="rw-ref-ic">'+icon("users")+'</span><span><b>'+tr("Позови друга","Invite a friend")+'</b><small>+100 '+COIN+' '+tr("за каждого","each")+'</small></span>'+icon("chevron")+'</button>' : "";
     return shortcuts + ref + daily + crates;
   }
@@ -12350,9 +12616,10 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     if (action === "how-hide"){ try{ localStorage.setItem("rw-how","1"); }catch{} render(); return; }
     if (action === "rating"){ showRating(); return; }
     if (action === "retry"){ await boot(); return; }
-    if (action === "offer"){ open("cases"); setTimeout(() => { const c = byId("rw-case-"+key); if (c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("rw-flash"); setTimeout(() => c.classList.remove("rw-flash"), 1500); } }, 160); return; }
+    if (action === "offer"){ showContents(key); return; }
     if (action === "need"){ toast(tr("Не хватает ","You need ")+fmt(key)+" "+coinW(key)+tr(" — выполните задания и возвращайтесь."," more — complete tasks and come back.")); setTab("tasks"); render(); return; }
     if (action === "copycode"){ copy(key, tr("Код скопирован","Code copied")); return; }
+    if (action === "contents"){ showContents(key); return; }
     if (action === "nostars"){ toast(tr("Оплата звёздами подключается — загляните чуть позже.","Stars payment is being set up — check back soon.")); haptic(); return; }
     if (action === "soon"){ toast(tr("Обмен монет появится в одном из ближайших обновлений.","Coin exchange is coming in an upcoming update.")); haptic(); return; }
     if (action === "demo"){
@@ -12411,6 +12678,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     async syncListings(){ if (connected){ try{ await club.reconcile(); await sync(); }catch(e){ toast(readable(e)); } } },
     tab(name){
       try{ document.scrollingElement.scrollTop = 0; document.body.scrollTop = 0; }catch{}
+      document.body.dataset.tab = name;
+      if (name === "events") window.SICalendar?.render();
       if (name === "docs"){ if (connected) mutate("visit","docs").catch(e => toast(readable(e))); else sectionBeforeReady = true; }
       if (name === "club"){ animate = true; }
       render();
@@ -12424,6 +12693,127 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     try{ await club.enter(); await restorePayment(); await sync(); }catch(e){ toast(readable(e)); }
   });
   boot();
+})();
+
+</script>
+<script>
+/* Календарь на экране «События»: праздники Италии + события из Firestore (коллекция events). */
+(() => {
+  "use strict";
+  const en = () => document.documentElement.lang === "en";
+  const tr = (ru, eng) => en() ? eng : ru;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const key = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+
+  // Пасха по григорианскому календарю (алгоритм Гаусса/Мееса)
+  function easter(y){
+    const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+      h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+      mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+    return new Date(y, mo-1, da);
+  }
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+  const nthSunday = (y, m, n) => { const d = new Date(y, m, 1); d.setDate(1 + (7 - d.getDay()) % 7 + 7*(n-1)); return d; };
+  const lastSunday = (y, m) => { const d = new Date(y, m+1, 0); d.setDate(d.getDate() - d.getDay()); return d; };
+
+  // type: off — государственный выходной; fest — праздник/традиция (не выходной); city — день покровителя города (выходной только там)
+  function holidays(y){
+    const E = easter(y), L = [];
+    const add = (date, type, it, ru, eng, ruDesc, enDesc) => L.push({date, type, it, ru, en:eng, ruDesc, enDesc});
+    const D = (m, d) => new Date(y, m-1, d);
+    add(D(1,1),"off","Capodanno","Новый год","New Year’s Day","Всё закрыто, вечером 31-го — фейерверки.","Everything is closed; fireworks on the 31st.");
+    add(D(1,6),"off","Epifania","Крещение (Бефана)","Epiphany (Befana)","Бефана приносит детям сладости — конец праздников.","The Befana brings sweets — end of the holidays.");
+    add(E,"off","Pasqua","Пасха","Easter Sunday","Семейный обед, кулич colomba.","Family lunch and colomba cake.");
+    add(plus(E,1),"off","Pasquetta","Пасхальный понедельник","Easter Monday","Традиция — пикник за городом с друзьями.","Tradition: a picnic out of town with friends.");
+    add(D(4,25),"off","Festa della Liberazione","День освобождения","Liberation Day","Освобождение Италии в 1945 году.","Italy’s liberation in 1945.");
+    add(D(5,1),"off","Festa dei Lavoratori","День труда","Labour Day","Большой бесплатный концерт в Риме.","A big free concert in Rome.");
+    add(D(6,2),"off","Festa della Repubblica","День Республики","Republic Day","Парад и пилотажная группа над Римом.","Parade and the aerobatic team over Rome.");
+    add(D(8,15),"off","Ferragosto","Феррагосто","Ferragosto","Пик лета: многие магазины и офисы закрыты.","Peak summer: many shops and offices close.");
+    if (y >= 2026) add(D(10,4),"off","San Francesco d’Assisi","День святого Франциска","St Francis of Assisi","Покровитель Италии. Снова выходной с 2026 года.","Patron of Italy. A day off again since 2026.");
+    add(D(11,1),"off","Ognissanti","День всех святых","All Saints’ Day","Государственный выходной.","National day off.");
+    add(D(12,8),"off","Immacolata","Непорочное зачатие","Immaculate Conception","Ставят ёлки — старт рождественского сезона.","Christmas trees go up — the season starts.");
+    add(D(12,25),"off","Natale","Рождество","Christmas Day","Семейный праздник, всё закрыто.","Family day; everything is closed.");
+    add(D(12,26),"off","Santo Stefano","День святого Стефана","St Stephen’s Day","Второй рождественский выходной.","The second Christmas day off.");
+    add(D(2,14),"fest","San Valentino","День святого Валентина","Valentine’s Day","","");
+    add(plus(E,-47),"fest","Martedì grasso","Карнавал","Carnival","Финал карнавала: Венеция, Виареджо, костюмы и chiacchiere.","Carnival finale: Venice, Viareggio, costumes.");
+    add(D(3,8),"fest","Festa della donna","Женский день","Women’s Day","Дарят веточки мимозы.","Mimosa sprigs are the gift.");
+    add(D(3,19),"fest","Festa del papà","День отца","Father’s Day","В Италии — в день святого Иосифа.","In Italy it’s on St Joseph’s day.");
+    add(lastSunday(y,2),"fest","Ora legale","Переводим часы вперёд","Clocks go forward","Ночью стрелки +1 час.","Clocks move +1 hour overnight.");
+    add(nthSunday(y,4,2),"fest","Festa della mamma","День матери","Mother’s Day","","");
+    add(lastSunday(y,9),"fest","Ora solare","Переводим часы назад","Clocks go back","Ночью стрелки −1 час.","Clocks move −1 hour overnight.");
+    add(D(10,31),"fest","Halloween","Хэллоуин","Halloween","","");
+    add(D(12,24),"fest","Vigilia di Natale","Сочельник","Christmas Eve","Ужин из рыбы, многое закрывается раньше.","Fish dinner; many places close early.");
+    add(D(12,31),"fest","San Silvestro","Канун Нового года","New Year’s Eve","Концерты на площадях и фейерверки.","Concerts in the squares and fireworks.");
+    add(D(7,2),"fest","Palio di Siena","Палио в Сиене","Siena Palio","Знаменитые скачки на Пьяцца-дель-Кампо.","The famous horse race on Piazza del Campo.");
+    add(D(8,16),"fest","Palio di Siena","Палио в Сиене","Siena Palio","Вторые скачки сезона.","The second race of the season.");
+    [["Roma","Рим",6,29,"Santi Pietro e Paolo"],["Milano","Милан",12,7,"Sant’Ambrogio"],["Torino","Турин",6,24,"San Giovanni"],["Firenze","Флоренция",6,24,"San Giovanni"],
+     ["Genova","Генуя",6,24,"San Giovanni"],["Bologna","Болонья",10,4,"San Petronio"],["Napoli","Неаполь",9,19,"San Gennaro"],["Venezia","Венеция",4,25,"San Marco"],
+     ["Palermo","Палермо",7,15,"Santa Rosalia"],["Padova","Падуя",6,13,"Sant’Antonio"],["Pisa","Пиза",6,17,"San Ranieri"],["Bari","Бари",12,6,"San Nicola"],
+     ["Catania","Катания",2,5,"Sant’Agata"],["Trieste","Триест",11,3,"San Giusto"],["Verona","Верона",5,21,"San Zeno"],["Parma","Парма",1,13,"Sant’Ilario"],
+     ["Modena","Модена",1,31,"San Geminiano"],["Perugia","Перуджа",1,29,"Sant’Ercolano"],["Lecce","Лечче",8,26,"Sant’Oronzo"],["Siracusa","Сиракузы",12,13,"Santa Lucia"]]
+      .forEach(([it, ru, m, d, saint]) => add(D(m,d),"city",saint,ru+": день покровителя",it+": patron saint’s day",ru+" — выходной только в этом городе.","A day off in "+it+" only."));
+    return L;
+  }
+  function userEvents(){
+    try{
+      // allEvents объявлен в логике приложения (коллекция events в Firestore)
+      return (typeof allEvents !== "undefined" ? allEvents : []).map(e => {
+        const raw = e.date?.toDate ? e.date.toDate() : e.date ? new Date(e.date) : e.start?.toDate ? e.start.toDate() : null;
+        return raw && !isNaN(raw) ? {date:new Date(raw.getFullYear(), raw.getMonth(), raw.getDate()), type:"event", it:"", ru:e.title||e.name||"", en:e.title||e.name||"", ruDesc:[e.city,e.place].filter(Boolean).join(" · "), enDesc:[e.city,e.place].filter(Boolean).join(" · ")} : null;
+      }).filter(Boolean);
+    }catch{ return []; }
+  }
+
+  let view = new Date(); view = new Date(view.getFullYear(), view.getMonth(), 1);
+  let picked = null;
+  const TYPE = {off:{ru:"Выходной",en:"Day off"}, fest:{ru:"Праздник",en:"Celebration"}, city:{ru:"Местный",en:"Local"}, event:{ru:"Наше событие",en:"Our event"}};
+  const monthName = d => d.toLocaleDateString(en()?"en-GB":"ru-RU", {month:"long", year:"numeric"});
+  const dayLabel = d => d.toLocaleDateString(en()?"en-GB":"ru-RU", {weekday:"short", day:"numeric", month:"long"});
+
+  function render(){
+    const box = document.getElementById("siCalendar"); if (!box) return;
+    const y = view.getFullYear(), m = view.getMonth();
+    const all = [...holidays(y-1), ...holidays(y), ...holidays(y+1), ...userEvents()];
+    const byDay = new Map(); all.forEach(h => { const k = key(h.date); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(h); });
+    const today = new Date(), tk = key(today);
+    const first = new Date(y, m, 1), offset = (first.getDay() + 6) % 7, days = new Date(y, m+1, 0).getDate();
+    const wd = en() ? ["Mo","Tu","We","Th","Fr","Sa","Su"] : ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+    let cells = "";
+    for (let i = 0; i < offset; i++) cells += '<span class="cal-d empty"></span>';
+    for (let d = 1; d <= days; d++){
+      const dt = new Date(y, m, d), k = key(dt), list = byDay.get(k) || [];
+      const types = [...new Set(list.map(h => h.type))];
+      const cls = ["cal-d", k===tk?"today":"", types.includes("off")?"off":"", (dt.getDay()===0)?"sun":"", picked===k?"picked":""].filter(Boolean).join(" ");
+      cells += '<button type="button" class="'+cls+'" data-cal-day="'+k+'" style="--i:'+(offset+d)+'"><b>'+d+'</b><span class="cal-dots">'+types.filter(t=>t!=="off").map(t=>'<i class="t-'+t+'"></i>').join("")+'</span></button>';
+    }
+    // ближайший выходной
+    const next = all.filter(h => h.type === "off" && key(h.date) >= tk).sort((a,b) => a.date - b.date)[0];
+    const inDays = next ? Math.round((next.date - new Date(today.getFullYear(), today.getMonth(), today.getDate()))/864e5) : 0;
+    const nextHTML = next ? '<div class="cal-next"><span class="cal-next-n"><b>'+(inDays===0?"🎉":inDays)+'</b><small>'+(inDays===0?tr("сегодня","today"):tr("дн.","days"))+'</small></span><div><small>'+tr("Ближайший выходной","Next day off")+'</small><b>'+esc(en()?next.en:next.ru)+'</b><span>'+esc(next.it)+' · '+esc(dayLabel(next.date))+'</span></div></div>' : "";
+    // список месяца (или выбранного дня)
+    const inMonth = all.filter(h => h.date.getFullYear()===y && h.date.getMonth()===m && (!picked || key(h.date)===picked)).sort((a,b) => a.date - b.date || "off fest event city".indexOf(a.type) - "off fest event city".indexOf(b.type));
+    const local = inMonth.filter(h => h.type === "city"), main = inMonth.filter(h => h.type !== "city");
+    const item = (h, i) => '<div class="cal-item t-'+h.type+'" style="--i:'+i+'"><span class="cal-badge"><b>'+h.date.getDate()+'</b><small>'+h.date.toLocaleDateString(en()?"en-GB":"ru-RU",{month:"short"}).replace(".","")+'</small></span><div><b>'+esc(en()?h.en:h.ru)+'</b>'+(h.it?'<i>'+esc(h.it)+'</i>':'')+((en()?h.enDesc:h.ruDesc)?'<p>'+esc(en()?h.enDesc:h.ruDesc)+'</p>':'')+'</div><em>'+(TYPE[h.type][en()?"en":"ru"])+'</em></div>';
+    const list = (main.length ? main.map(item).join("") : '<p class="cal-empty">'+(picked?tr("В этот день праздников нет.","No holidays on this day."):tr("В этом месяце праздников нет.","No holidays this month."))+'</p>') +
+      (local.length ? '<details class="cal-local"'+(picked?' open':'')+'><summary>'+tr("Дни покровителей городов","City patron days")+' · '+local.length+'</summary>'+local.map(item).join("")+'</details>' : "");
+    box.innerHTML =
+      '<div class="cal-soon"><span>'+'🎈'+'</span><div><b>'+tr("Наших встреч пока нет","No meetups from us yet")+'</b><small>'+tr("Скоро анонсируем первые события для студентов — следите в сообществе.","We’ll announce the first student events soon — follow the community.")+'</small></div><a href="https://t.me/io_student_vRimeGo" target="_blank" rel="noopener">'+tr("Сообщество","Community")+'</a></div>'+
+      nextHTML+
+      '<section class="cal-card"><div class="cal-head"><button type="button" data-cal-nav="-1" aria-label="'+tr("Предыдущий месяц","Previous month")+'">‹</button><b>'+esc(monthName(view))+'</b><button type="button" data-cal-nav="1" aria-label="'+tr("Следующий месяц","Next month")+'">›</button></div>'+
+      '<div class="cal-wd">'+wd.map(w=>'<span>'+w+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>'+
+      '<div class="cal-legend"><span class="l-off">'+tr("выходной","day off")+'</span><span class="l-fest">'+tr("праздник","celebration")+'</span><span class="l-city">'+tr("местный","local")+'</span><span class="l-event">'+tr("наше событие","our event")+'</span></div></section>'+
+      '<div class="cal-list"><h3>'+(picked?esc(dayLabel(new Date(picked+"T12:00"))):tr("В этом месяце","This month"))+(picked?'<button type="button" data-cal-all>'+tr("Весь месяц","Whole month")+'</button>':'')+'</h3>'+list+'</div>';
+  }
+  document.addEventListener("click", e => {
+    const nav = e.target.closest("[data-cal-nav]"), day = e.target.closest("[data-cal-day]"), all = e.target.closest("[data-cal-all]");
+    if (nav){ view = new Date(view.getFullYear(), view.getMonth() + Number(nav.dataset.calNav), 1); picked = null; render(); try{ window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); }catch{} }
+    else if (day){ picked = picked === day.dataset.calDay ? null : day.dataset.calDay; render(); try{ window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); }catch{} }
+    else if (all){ picked = null; render(); }
+  });
+  window.SICalendar = {render};
+  // экран событий может открыться раньше, чем придут события из базы — перерисовываем позже
+  setTimeout(render, 1500);
 })();
 
 </script>
