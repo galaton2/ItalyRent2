@@ -12844,6 +12844,14 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       if (action === "join"){ await mutate("membership", key); toast(tr("Проверим участие и начислим монеты.","We will check your membership and add coins.")); }
       if (action === "buy") await buy(key);
       if (action === "invite"){
+        // Бот готовит сообщение: картинка, текст и кнопка «Open the app» с вашей реф-ссылкой.
+        if (tg?.shareMessage && tg.isVersionAtLeast?.("8.0")){
+          try{
+            const r = await window.SIGate.call("share.prepare", {key:"ref"}, {timeout:15000});
+            tg.shareMessage(r.id, sent => { if (sent) notifyH("success"); });
+            return;
+          }catch(e){ console.warn("ref share", e); }
+        }
         const url = "https://t.me/share/url?url="+encodeURIComponent(data.referrals.url)+"&text="+encodeURIComponent(tr("Присоединяйся к Students Italy: жильё, документы и клуб для студентов в Италии","Join Students Italy: housing, documents and a student club in Italy"));
         if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank", "noopener");
       }
