@@ -48,7 +48,7 @@
 })();
 
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8efe3"><title>Students Italy · Жильё</title><script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#f8efe3"><title>Students Italy · Жильё</title><script>
 const requested=new URLSearchParams(location.search).get("lang");let saved;try{saved=localStorage.getItem("italyHousingLanguage");}catch{}
 document.documentElement.lang=(["en","ru"].includes(requested)?requested:saved)==="en"?"en":"ru";
 document.title=document.documentElement.lang==="en"?"Students Italy · Housing":"Students Italy · Жильё";
@@ -6716,6 +6716,98 @@ dialog.hb-sheet>header h2{margin:0;font:500 24px/1.1 Georgia,serif}
 .profile-action-grid button span svg{stroke:#e7b35e!important;color:#e7b35e!important}
 .profile-actions-head{margin-bottom:10px!important}
 
+/* ===== v13 ===== */
+html,body{touch-action:manipulation}
+/* без заголовков экранов */
+#screen-events>.section-title,#screen-docs>.section-title,#screen-reviews>.section-title{display:none!important}
+#screen-events #siCalendar{margin-top:16px}
+#screen-docs .dsearch{margin-top:14px}
+.hb-bar{display:flex;align-items:center;gap:10px;margin-top:16px}
+.hb-bar .hb-search{flex:1;min-width:0}
+.hb-round.gold{background:linear-gradient(140deg,#f6d38a,#d99a46);color:var(--hb-ink)}
+.hb-round .hb-i{width:21px;height:21px}
+/* главная: уровень, монеты, подарок */
+#home-club:empty{display:none}
+.hc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:14px 0 4px;padding:14px;border-radius:24px;background:radial-gradient(120% 140% at 100% 0,#5a3d26 0,#2a1f16 60%);color:#f8ead6;box-shadow:0 14px 28px #2a1f1640;animation:hb-in .45s cubic-bezier(.2,.7,.2,1) both}
+.hc-main{display:flex;align-items:center;gap:12px;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left}
+.hc-main .rw-ring{flex:none;width:58px!important;height:58px!important}
+.hc-main .rw-ring b{font-size:22px!important}
+.hc-tx{display:grid;gap:4px;min-width:0;flex:1}
+.hc-tx small{color:#cdb596;font:600 12px/1 var(--se-sans,system-ui)}
+.hc-tx>b{display:flex;align-items:center;gap:6px;font:500 28px/1 Georgia,serif;color:#fff4e5}
+.hc-tx>b .coin{width:24px;height:24px}
+.hc-bar{display:block;height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden}
+.hc-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#f6d38a,#d99a46)}
+.hc-gift{display:grid;justify-items:center;align-content:center;gap:3px;min-width:74px;padding:9px 8px;border:0;border-radius:18px;font-family:var(--se-sans,system-ui)}
+.hc-gift .rw-i{width:24px;height:24px}
+.hc-gift b{display:flex;align-items:center;gap:3px;font:800 15px/1 var(--se-sans,system-ui)}
+.hc-gift small{font:600 11px/1 var(--se-sans,system-ui)}
+.hc-gift.ready{background:linear-gradient(140deg,#f6d38a,#d99a46);color:var(--hb-ink);box-shadow:0 8px 18px #d99a4655;animation:hc-pulse 2s ease-in-out infinite}
+.hc-gift.done{background:#ffffff12;color:#ffb36b}
+.hc-gift.done b{color:#fff4e5;font-size:20px}
+.hc-gift.done small{color:#cdb596}
+@keyframes hc-pulse{50%{transform:scale(1.05);box-shadow:0 10px 26px #d99a4688}}
+.hc-foot{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hc-foot button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 6px;border:0;border-radius:12px;background:#ffffff12;color:#f3dfc1;font:700 12.5px/1 var(--se-sans,system-ui);white-space:nowrap}
+.hc-foot .rw-i{width:16px;height:16px;color:#e7b35e}
+.hc-foot i{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#c8402f;color:#fff;font:800 10.5px/1 var(--se-sans,system-ui);font-style:normal}
+/* выбор города и типа */
+#screen-home .rent-field select{pointer-events:none}
+#screen-home .rent-field{cursor:pointer}
+.pk-search{margin-bottom:10px}
+.pk-list{display:grid;gap:4px}
+.pk-opt{display:grid;grid-template-columns:38px minmax(0,1fr) auto 22px;align-items:center;gap:11px;width:100%;padding:8px 10px 8px 8px;border:0;border-radius:15px;background:transparent;color:var(--hb-ink);text-align:left;transition:background .15s}
+.pk-opt[hidden]{display:none}
+.pk-opt:active{background:#efdfc8}
+.pk-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#f1e2cc;color:#a6543a}
+.pk-ic .hb-i{width:19px;height:19px}
+.pk-opt b{font:600 15.5px/1.2 var(--se-sans,system-ui)}
+.pk-opt em{padding:4px 8px;border-radius:9px;background:#efdfc8;color:#7a6450;font:700 12px/1 var(--se-sans,system-ui);font-style:normal}
+.pk-opt>i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:transparent}
+.pk-opt>i .hb-i{width:14px;height:14px}
+.pk-opt[aria-pressed=true]{background:linear-gradient(150deg,var(--hb-ink2),var(--hb-ink));color:#fff4e5}
+.pk-opt[aria-pressed=true] .pk-ic{background:#ffffff14;color:#e7b35e}
+.pk-opt[aria-pressed=true] em{background:#ffffff1a;color:#e9d3b4}
+.pk-opt[aria-pressed=true]>i{background:#e7b35e;color:var(--hb-ink)}
+/* события */
+.cal-soon button{padding:9px 12px;border:0;border-radius:11px;background:#2a1f16;color:#f6d38a;font:700 12.5px var(--se-sans,system-ui);white-space:nowrap}
+.ev-head{margin-top:20px!important}
+.evc{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;margin-top:10px;padding:13px;border:1px solid var(--hb-line);border-radius:20px;background:linear-gradient(160deg,#fdf6ec,#f4e5cf);box-shadow:0 8px 20px #6b42200f;animation:hb-in .4s both;animation-delay:calc(var(--i,0)*40ms)}
+.evc-date{display:grid;place-items:center;align-content:center;height:58px;border-radius:15px;background:linear-gradient(150deg,var(--hb-ink2),var(--hb-ink));color:#fff4e5}
+.evc-date b{font:500 24px/1 Georgia,serif}
+.evc-date small{color:#e7b35e;font:700 11px/1.2 var(--se-sans,system-ui);text-transform:uppercase}
+.evc-main{display:grid;gap:5px;min-width:0}
+.evc-main>b{font:700 15.5px/1.25 var(--se-sans,system-ui);color:var(--hb-ink)}
+.evc-main>small{display:flex;align-items:center;gap:4px;color:var(--hb-muted);font:500 12.5px/1.2 var(--se-sans,system-ui)}
+.evc-main>small .hb-i{width:14px;height:14px;color:#c0623f}
+.evc-main p{margin:0;color:#5b4838;font:400 13.5px/1.4 var(--se-sans,system-ui)}
+.evc-foot{display:flex;align-items:center;gap:10px;margin-top:2px}
+.evc-who{display:flex;align-items:center;gap:6px;margin-right:auto;color:var(--hb-ink);font:600 12.5px/1 var(--se-sans,system-ui)}
+.evc-who.official{color:#a6543a;font-weight:800}
+.hb-link.danger{color:#b23b22}
+/* колокольчик: новое */
+.si-bell{position:relative}
+.si-bell>i{display:none!important}
+body.hb-new .si-bell::after{content:"";position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#e0623c;box-shadow:0 0 0 2px #f8eedf}
+.lt-list{display:grid;gap:6px}
+.lt-row{display:grid;grid-template-columns:52px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;padding:8px;border:0;border-radius:16px;background:#fffaf2;color:var(--hb-ink);text-align:left}
+.lt-row.new{background:#fbe9cf;box-shadow:inset 3px 0 0 #e0623c}
+.lt-row>.hb-i{width:16px;height:16px;color:#b39a80}
+.lt-thumb{--c:#c0623f;position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,var(--hb-ink2),var(--hb-ink));color:color-mix(in srgb,var(--c) 70%,#fff)}
+.lt-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lt-tx{display:grid;gap:3px;min-width:0}
+.lt-tx em{color:#a6543a;font:800 10.5px/1 var(--se-sans,system-ui);font-style:normal;text-transform:uppercase;letter-spacing:.05em}
+.lt-tx b{font:700 14.5px/1.25 var(--se-sans,system-ui);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lt-tx small{color:var(--hb-muted);font:500 12px/1.2 var(--se-sans,system-ui);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* сундук: экран не уезжает и не приближается */
+dialog.cb-dialog.cx-dialog[open],dialog.cb-dialog.rv-dialog[open]{overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y}
+.cx-stage,.rv-stage{overflow-x:clip;max-width:100vw}
+.cx-grid{width:100%;max-width:100%}
+.cx-tile{min-width:0}
+/* мои объявления скрыты, если пусто */
+#myListingsList[hidden],#screen-profile .section-title[hidden]{display:none!important}
+#club-root.pf-rewards{margin-top:16px}
+
 </style>
 </head><body>
 <template id="page-ru">
@@ -6751,7 +6843,7 @@ dialog.hb-sheet>header h2{margin:0;font:500 24px/1.1 Georgia,serif}
   <main>
 
     <!-- ================= HOME ================= -->
-    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Поиск жилья"><label class="rent-field"><span>Город</span><select id="rent-city" onchange="setHousingSearch()"><option value="">Вся Италия</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Тип жилья</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Любой тип</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Найти на карте</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Доступное жильё</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Показать ещё</button></section></section>
+    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Поиск жилья"><label class="rent-field"><span>Город</span><select id="rent-city" onchange="setHousingSearch()"><option value="">Вся Италия</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Тип жилья</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Любой тип</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Найти на карте</button></form><div id="home-extras"></div><div id="home-club"></div><div id="home-fresh"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Доступное жильё</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Показать ещё</button></section></section>
 <!-- ================= SEARCH (карта на весь экран + шторка с результатами; фильтры скрыты за кнопкой) ================= -->
     <section class="screen" id="screen-search">
 
@@ -6816,7 +6908,7 @@ dialog.hb-sheet>header h2{margin:0;font:500 24px/1.1 Georgia,serif}
         </div>
         <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Изменить профиль</span></button>
       </div>
-      <div class="section-title pf-h"><h2>Награды</h2></div><div id="club-root" class="pf-rewards"></div>
+      <div id="club-root" class="pf-rewards"></div>
       <div class="section-title" style="margin-top:20px;"><h2>Избранное</h2><span class="link" id="favCountLink"></span></div>
       <div class="fav-scroll" id="favoritesList"></div>
 
@@ -8611,7 +8703,7 @@ function csGo(k){
 }
 let allEvents=[];
 function evDate(e){const v=e.date||e.start_date||e.datetime;if(!v)return null;const d=v.toDate?v.toDate():new Date(v);return isNaN(d)?null:d;}
-function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
+function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false).concat(window.SI_USER_EVENTS||[]);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
 function renderEvents(){const b=document.getElementById("eventsList");if(!b)return;
  if(!allEvents.length){b.innerHTML="";return;}
  b.innerHTML=allEvents.map((e,i)=>{const d=evDate(e);const ds=d?d.toLocaleDateString(PAGE_LANGUAGE==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short"}):"";
@@ -9121,7 +9213,7 @@ function loadHousingListings(){
   <main>
 
     <!-- ================= HOME ================= -->
-    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Housing search"><label class="rent-field"><span>City</span><select id="rent-city" onchange="setHousingSearch()"><option value="">All of Italy</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Housing type</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Any type</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Find on the map</button></form><div id="home-extras"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Available homes</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Show more</button></section></section>
+    <section class="screen active" id="screen-home"><div id="club-home" hidden></div><header class="rent-hero rent-hero-slim" aria-hidden="true"></header><form class="rent-search" onsubmit="event.preventDefault();openHousingMap()" aria-label="Housing search"><label class="rent-field"><span>City</span><select id="rent-city" onchange="setHousingSearch()"><option value="">All of Italy</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><label class="rent-field"><span>Housing type</span><select id="rent-room" onchange="setHousingSearch()"><option value="">Any type</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><button type="submit" class="rent-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Find on the map</button></form><div id="home-extras"></div><div id="home-club"></div><div id="home-fresh"></div><section class="rent-feed" aria-labelledby="rent-title"><div class="rent-section-head"><h2 id="rent-title">Available homes</h2><span id="rent-count" hidden></span></div><div class="listing-grid" id="homeList" aria-live="polite"></div><button type="button" id="rent-more" class="rent-more" onclick="housingLimit+=6;renderHousingFeed()" hidden>Show more</button></section></section>
 <!-- ================= SEARCH (карта на весь экран + шторка с результатами; фильтры скрыты за кнопкой) ================= -->
     <section class="screen" id="screen-search">
 
@@ -9186,7 +9278,7 @@ function loadHousingListings(){
         </div>
         <button type="button" class="profile-edit-btn" onclick="openProfileEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Edit profile</span></button>
       </div>
-      <div class="section-title pf-h"><h2>Rewards</h2></div><div id="club-root" class="pf-rewards"></div>
+      <div id="club-root" class="pf-rewards"></div>
       <div class="section-title" style="margin-top:20px;"><h2>Favourites</h2><span class="link" id="favCountLink"></span></div>
       <div class="fav-scroll" id="favoritesList"></div>
 
@@ -10981,7 +11073,7 @@ function csGo(k){
 }
 let allEvents=[];
 function evDate(e){const v=e.date||e.start_date||e.datetime;if(!v)return null;const d=v.toDate?v.toDate():new Date(v);return isNaN(d)?null:d;}
-function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
+function loadEvents(){try{db.collection("events").onSnapshot(sn=>{allEvents=sn.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.active!==false).concat(window.SI_USER_EVENTS||[]);allEvents.sort((a,b)=>(evDate(a)||0)-(evDate(b)||0));renderEvents();window.SICalendar?.render();},()=>renderEvents());}catch(e){renderEvents();}}
 function renderEvents(){const b=document.getElementById("eventsList");if(!b)return;
  if(!allEvents.length){b.innerHTML="";return;}
  b.innerHTML=allEvents.map((e,i)=>{const d=evDate(e);const ds=d?d.toLocaleDateString(PAGE_LANGUAGE==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short"}):"";
@@ -12342,6 +12434,7 @@ window.ClubDefaults = {
     if(action==="community"){
       dialog(t("Сообщество","Community"),row("friends","people",t("Пригласить друга","Invite a friend"),t("Персональная ссылка и активные друзья","Your invite link and active friends"))+row("events","calendar",t("События","Events"),t("Встречи для студентов","Student meetups"))+row("reviews","chat",t("Отзывы","Reviews"),t("Прочитать истории студентов","Read student experiences"))+row("tasks","check",t("Задания сообщества","Community tasks"),t("Подписки, участие и награды","Membership, participation and rewards")));return;
     }
+    if(action==="activity"&&window.SIHub?.latest){closeDialog();window.SIHub.latest();return;}
     if(action==="activity"){
       const hist=state.data?.ledger||[];
       dialog(t("Активность","Activity"),hist.length?'<ul class="se-activity-list">'+hist.slice(0,30).map(l=>{
@@ -12660,7 +12753,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       items.sort((a,b) => (b.ready-a.ready) || (a.claimed-b.claimed));
       return '<h4 class="rw-h">'+label+'</h4><div class="rw-list">'+items.map(t => taskRow(t, n++)).join("")+'</div>';
     }).join("");
-    return inviteCard() + gift + lists;
+    return inviteCard() + lists;
   }
 
 
@@ -12744,10 +12837,25 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     if (boxes.length) html += '<h4 class="rw-h">'+tr("Кейсы","Cases")+'</h4><div class="rw-boxes">'+boxes.map((b,i)=>'<button type="button" class="rw-box" data-ca="open" data-key="'+esc(b.id)+'" style="--i:'+i+'"><img alt="" src="'+caseArt(b.data.case)+'"><b>'+esc(ct(b.data.title))+'</b><span>'+tr("Открыть","Open")+'</span></button>').join("")+'</div>';
     if (coupons.length) html += '<h4 class="rw-h">'+tr("Призы и купоны","Prizes & coupons")+'</h4>'+coupons.map(coupon).join("")+'<p class="rw-fine">'+tr("Назовите код менеджеру — и всё.","Just tell the manager your code.")+'</p>';
     if (old.length) html += '<details class="rw-more" data-k="old"><summary>'+tr("Использованные и истёкшие","Used and expired")+' · '+old.length+'</summary>'+old.map(o=>'<div class="rw-row"><span>'+esc(ct(o.data.title))+'</span><small>'+(o.status==="used"?tr("использовано","used"):tr("истекло","expired"))+(o.kind==="case"&&o.status==="used"?' · '+esc(ct(data.openings.find(x=>x.id===o.id)?.prize?.title||"")):"")+'</small></div>').join("")+'</details>';
-    if (data.ledger.length) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История монет","Coin history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(ct(l.label))+'</span><small>'+dateLabel(l.created)+'</small><b class="cn '+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"−")+fmt(Math.abs(l.xp))+COIN+'</b></div>').join("")+'</details>';
+    if (false) html += '<details class="rw-more" data-k="ledger"><summary>'+tr("История монет","Coin history")+'</summary>'+data.ledger.slice(0,40).map(l=>'<div class="rw-row"><span>'+esc(ct(l.label))+'</span><small>'+dateLabel(l.created)+'</small><b class="cn '+(l.xp<0?"neg":"")+'">'+(l.xp>=0?"+":"−")+fmt(Math.abs(l.xp))+COIN+'</b></div>').join("")+'</details>';
     return html;
   }
 
+  // ---------- главная: уровень, монеты, место и подарок дня ----------
+  function homeClub(){
+    if (!data) return "";
+    loadRanking();
+    const u = data.user, p = pct(u), b = balance();
+    const ready = data.tasks.filter(t=>t.ready).length;
+    const gift = data.gift
+      ? '<button type="button" class="hc-gift ready" data-ca="gift">'+icon("gift")+'<b>+5 '+COIN+'</b><small>'+tr("Подарок","Gift")+'</small></button>'
+      : '<span class="hc-gift done">'+icon("flame")+'<b>'+Math.max(1,u.streak||1)+'</b><small>'+tr("дн. подряд","day streak")+'</small></span>';
+    return '<section class="hc"><button type="button" class="hc-main" data-ca="view" data-key="tasks"><span class="rw-ring" style="--p:'+p+'"><b>'+u.level+'</b></span>'+
+      '<span class="hc-tx"><small>'+esc(levelTitle(u.level))+'</small><b>'+COIN+fmt(b)+'</b><span class="hc-bar"><i style="width:'+p+'%"></i></span></span></button>'+gift+
+      '<div class="hc-foot"><button type="button" data-ca="rating">'+icon("trophy")+(rank.my?rank.my+tr(" место"," place"):tr("Рейтинг","Ranking"))+'</button>'+
+      '<button type="button" data-ca="view" data-key="tasks">'+icon("spark")+tr("Задания","Tasks")+(ready?'<i>'+ready+'</i>':'')+'</button>'+
+      '<button type="button" data-ca="view" data-key="cases">'+icon("box")+tr("Кейсы","Cases")+'</button></div></section>';
+  }
   function ratingPanel(){
     loadRanking();
     if (!rank.list) return '<div class="rw-podium">'+[2,1,3].map(n=>'<div class="rw-pod p'+n+'"><span class="av sk"></span><span class="stand"></span></div>').join("")+'</div>';
@@ -12803,17 +12911,19 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       if (idx >= 0) rank.my = idx + 1;
       else if (data){ try{ const above = await window.firebase.firestore().collection("si2_ranking").where("xp",">",data.user.xp).get(); rank.my = above.size + 1; }catch{ rank.my = null; } }
     }catch{ rank.list = rank.list || []; }
-    finally{ rank.loading = false; render(); }
+    finally{ rank.loading = false; if (!rank.at) rank.at = Date.now(); render(); }
   }
 
 
   // ---------- отрисовка ----------
   function render(){
+    const hc = byId("home-club");
+    if (hc){ const n = homeClub(); if (hc._html !== n){ hc._html = n; hc.innerHTML = n; } }
     const root = byId("club-root");
     if (root){
       const open = new Set([...root.querySelectorAll("details[open]")].map(d => d.dataset.k));
       const panel = {tasks:tasksPanel, cases:casesPanel, mine:minePanel, rating:ratingPanel}[tab]();
-      const html = '<div class="rw">'+hero()+tabsBar()+'<div class="rw-panel" data-tab="'+tab+'">'+panel+'</div></div>';
+      const html = '<div class="rw">'+(data?'':hero())+tabsBar()+'<div class="rw-panel" data-tab="'+tab+'">'+panel+'</div></div>';
       if (root._html === html && !animate){ window.ClubEditorial?.decorate({data, en, view:"rewards", tab:originTab()}); return; }
       root._html = html; root.innerHTML = html;
       root.querySelectorAll("details[data-k]").forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
@@ -13074,14 +13184,14 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       // allEvents объявлен в логике приложения (коллекция events в Firestore)
       return (typeof allEvents !== "undefined" ? allEvents : []).map(e => {
         const raw = e.date?.toDate ? e.date.toDate() : e.date ? new Date(e.date) : e.start?.toDate ? e.start.toDate() : null;
-        return raw && !isNaN(raw) ? {date:new Date(raw.getFullYear(), raw.getMonth(), raw.getDate()), type:"event", it:"", ru:e.title||e.name||"", en:e.title||e.name||"", ruDesc:[e.city,e.place].filter(Boolean).join(" · "), enDesc:[e.city,e.place].filter(Boolean).join(" · ")} : null;
+        return raw && !isNaN(raw) ? {date:new Date(raw.getFullYear(), raw.getMonth(), raw.getDate()), type:"event", it:"", ru:e.title||e.name||"", en:e.title||e.name||"", ruDesc:[typeof displayCity==="function"?displayCity(e.city||""):e.city,e.place].filter(Boolean).join(" · "), enDesc:[e.city,e.place].filter(Boolean).join(" · ")} : null;
       }).filter(Boolean);
     }catch{ return []; }
   }
 
   let view = new Date(); view = new Date(view.getFullYear(), view.getMonth(), 1);
   let picked = null;
-  const TYPE = {off:{ru:"Выходной",en:"Day off"}, fest:{ru:"Праздник",en:"Celebration"}, city:{ru:"Местный",en:"Local"}, event:{ru:"Наше событие",en:"Our event"}};
+  const TYPE = {off:{ru:"Выходной",en:"Day off"}, fest:{ru:"Праздник",en:"Celebration"}, city:{ru:"Местный",en:"Local"}, event:{ru:"Событие",en:"Event"}};
   const monthName = d => d.toLocaleDateString(en()?"en-GB":"ru-RU", {month:"long", year:"numeric"});
   const dayLabel = d => d.toLocaleDateString(en()?"en-GB":"ru-RU", {weekday:"short", day:"numeric", month:"long"});
 
@@ -13112,11 +13222,11 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const list = (main.length ? main.map(item).join("") : '<p class="cal-empty">'+(picked?tr("В этот день праздников нет.","No holidays on this day."):tr("В этом месяце праздников нет.","No holidays this month."))+'</p>') +
       (local.length ? '<details class="cal-local"'+(picked?' open':'')+'><summary>'+tr("Дни покровителей городов","City patron days")+' · '+local.length+'</summary>'+local.map(item).join("")+'</details>' : "");
     box.innerHTML =
-      '<div class="cal-soon"><span>'+'🎈'+'</span><div><b>'+tr("Наших встреч пока нет","No meetups from us yet")+'</b><small>'+tr("Скоро анонсируем первые события для студентов — следите в сообществе.","We’ll announce the first student events soon — follow the community.")+'</small></div><a href="https://t.me/io_student_vRimeGo" target="_blank" rel="noopener">'+tr("Сообщество","Community")+'</a></div>'+
+      '<div class="cal-soon"><span>'+'🎈'+'</span><div><b>'+tr("Своё событие","Your event")+'</b><small>'+tr("Встреча, экскурсия, вечеринка","Meetup, tour, party")+'</small></div><button type="button" data-hb="event-add">'+tr("Добавить","Add")+'</button></div>'+
       nextHTML+
       '<section class="cal-card"><div class="cal-head"><button type="button" data-cal-nav="-1" aria-label="'+tr("Предыдущий месяц","Previous month")+'">‹</button><b>'+esc(monthName(view))+'</b><button type="button" data-cal-nav="1" aria-label="'+tr("Следующий месяц","Next month")+'">›</button></div>'+
       '<div class="cal-wd">'+wd.map(w=>'<span>'+w+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>'+
-      '<div class="cal-legend"><span class="l-off">'+tr("выходной","day off")+'</span><span class="l-fest">'+tr("праздник","celebration")+'</span><span class="l-city">'+tr("местный","local")+'</span><span class="l-event">'+tr("наше событие","our event")+'</span></div></section>'+
+      '<div class="cal-legend"><span class="l-off">'+tr("выходной","day off")+'</span><span class="l-fest">'+tr("праздник","celebration")+'</span><span class="l-city">'+tr("местный","local")+'</span><span class="l-event">'+tr("событие","event")+'</span></div></section>'+
       '<div class="cal-list"><h3>'+(picked?esc(dayLabel(new Date(picked+"T12:00"))):tr("В этом месяце","This month"))+(picked?'<button type="button" data-cal-all>'+tr("Весь месяц","Whole month")+'</button>':'')+'</h3>'+list+'</div>';
   }
   document.addEventListener("click", e => {
@@ -13161,6 +13271,10 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     work:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M10.5 12.5v2h3v-2"/>',
     hand:'<path d="M3 13.5h3.5l3.5 1.6c.9.4 1.4 1.4 1 2.3-.3.7-1.1 1-1.9.8l-2.6-.7"/><path d="m10.5 17.5 5.6 1.4c.8.2 1.6 0 2.2-.5L21 16c.7-.6.1-1.8-.8-1.6l-4 1"/><path d="M14 4.5c-1-1.1-2.9-.9-3.6.6-.7 1.6.6 3.1 3.6 5.4 3-2.3 4.3-3.8 3.6-5.4-.7-1.5-2.6-1.7-3.6-.6Z"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
+    calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 11h1m3 0h2.5m-6.5 4h1m3 0h2.5m-6.5 3.5h1m3 0h2.5"/>',
+    check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    bell:'<path d="M5 16.5c1.4-1.6 1.8-2.6 1.8-6 0-3 1.9-5.6 5.2-5.6s5.2 2.6 5.2 5.6c0 3.4.4 4.4 1.8 6zM10 19.5c.6 1.6 3.4 1.6 4 0"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     photo:'<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="9" cy="9.5" r="2"/><path d="m21 16-5-5-9 9.5"/>',
     copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
@@ -13269,8 +13383,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const root = $("svc-root"); if (!root) return;
     if (!shellBuilt.svc){
       shellBuilt.svc = true;
-      root.innerHTML = '<header class="hb-head"><h1>'+T("Услуги","Services")+'</h1><button type="button" class="hb-add" data-hb="compose">'+ico("plus")+T("Разместить","Post")+'</button></header>'+
-        '<label class="hb-search">'+ico("search")+'<input type="search" id="svc-q" enterkeyhint="search" placeholder="'+T("Найти услугу","Find a service")+'" autocomplete="off"></label>'+
+      root.innerHTML = '<div class="hb-bar"><label class="hb-search">'+ico("search")+'<input type="search" id="svc-q" enterkeyhint="search" placeholder="'+T("Найти услугу","Find a service")+'" autocomplete="off"></label>'+
+        '<button type="button" class="hb-round gold" data-hb="compose" aria-label="'+T("Разместить услугу","Post a service")+'">'+ico("plus")+'</button></div>'+
         '<div class="hb-seg" role="tablist">'+[["all",T("Все","All")],["offer",T("Предлагают","Offers")],["request",T("Ищут","Requests")]].map(([k,t]) => '<button type="button" data-hb="kind" data-key="'+k+'">'+t+'</button>').join("")+'</div>'+
         '<div class="hb-chips">'+[["all",T("Все","All"),"other"]].concat(CATS.map(c => [c.id, catName(c), c.ic, c.color])).map(([k,t,ic,col]) => '<button type="button" data-hb="cat" data-key="'+k+'"'+(col?' style="--c:'+col+'"':'')+'>'+(k==="all"?'':ico(ic))+esc(t)+'</button>').join("")+'</div>'+
         '<div class="sv-list" id="svc-list" aria-live="polite"></div>';
@@ -13315,8 +13429,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     const root = $("feed-root"); if (!root) return;
     if (!shellBuilt.feed){
       shellBuilt.feed = true;
-      root.innerHTML = '<header class="hb-head"><h1>'+T("Лента","Feed")+'</h1><button type="button" class="hb-round" data-hb="feed-settings" aria-label="'+T("Настройки ленты","Feed settings")+'">'+ico("sliders")+'<i class="hb-dot" hidden></i></button></header>'+
-        '<label class="hb-search">'+ico("search")+'<input type="search" id="feed-q" enterkeyhint="search" placeholder="'+T("Жильё, услуги, город…","Homes, services, city…")+'" autocomplete="off"></label>'+
+      root.innerHTML = '<div class="hb-bar"><label class="hb-search">'+ico("search")+'<input type="search" id="feed-q" enterkeyhint="search" placeholder="'+T("Жильё, услуги, город…","Homes, services, city…")+'" autocomplete="off"></label>'+
+        '<button type="button" class="hb-round" data-hb="feed-settings" aria-label="'+T("Настройки ленты","Feed settings")+'">'+ico("sliders")+'<i class="hb-dot" hidden></i></button></div>'+
         '<div class="hb-seg four">'+[["all",T("Всё","All")],["home",T("Жильё","Homes")],["svc",T("Услуги","Services")],["parcel",T("Посылки","Parcels")]].map(([k,t]) => '<button type="button" data-hb="feed" data-key="'+k+'">'+t+'</button>').join("")+'</div>'+
         '<div class="fd-list" id="feed-list" aria-live="polite"></div>';
       $("feed-q").addEventListener("input", e => { ui.fq = e.target.value; renderFeedList(); });
@@ -13353,11 +13467,14 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   function renderHome(){
     const box = $("home-extras"); if (!box) return;
     const s = (key, ic, label, extra="") => '<button type="button" class="hb-short" data-hb="'+key+'"'+extra+'><span>'+ico(ic)+'</span><b>'+label+'</b></button>';
-    let html = '<nav class="hb-shorts" aria-label="'+T("Разделы","Sections")+'">'+s("tab","work",T("Услуги","Services"),' data-key="services"')+s("tab","feed",T("Лента","Feed"),' data-key="feed"')+s("tab","cal",T("События","Events"),' data-key="events"')+s("compose","plus",T("Разместить","Post"))+'</nav>';
+    const short = '<nav class="hb-shorts" aria-label="'+T("Разделы","Sections")+'">'+s("tab","docs",T("Документы","Documents"),' data-key="docs"')+s("calc","calc",T("Бюджет","Budget"))+s("tab","cal",T("События","Events"),' data-key="events"')+s("compose","plus",T("Разместить","Post"))+'</nav>';
+    if (box._html !== short){ box._html = short; box.innerHTML = short; }
+    const freshBox = $("home-fresh"); if (!freshBox) return;
+    let html = "";
     const fresh = services.slice(0, 8);
     if (fresh.length) html += '<section class="hb-fresh"><div class="hb-row-head"><h2>'+T("Новые услуги","New services")+'</h2><button type="button" data-hb="tab" data-key="services">'+T("Все","All")+ico("chev")+'</button></div><div class="hb-rail">'+
       fresh.map(x => { const c = cat(x.category); return '<button type="button" class="hb-mini" data-hb="svc" data-id="'+esc(x.id)+'" style="--c:'+c.color+'"><span class="sv-ic">'+ico(c.ic)+'</span><b>'+esc(x.title)+'</b><small>'+where(x)+'</small>'+priceTag(x)+'</button>'; }).join("")+'</div></section>';
-    if (box._html !== html){ box._html = html; box.innerHTML = html; }
+    if (freshBox._html !== html){ freshBox._html = html; freshBox.innerHTML = html; }
   }
 
   // ---------- профиль: мои услуги ----------
@@ -13370,8 +13487,14 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
         : '<button type="button" class="hb-cta" data-hb="compose"><span>'+ico("hand")+'</span><b>'+T("Предложите свою помощь","Offer your help")+'<small>'+T("Посылки, переезд, уроки","Parcels, moving, lessons")+'</small></b>'+ico("chev")+'</button>');
     if (box._html !== html){ box._html = html; box.innerHTML = html; }
   }
+  function tidyMyListings(){
+    const list = $("myListingsList"); if (!list) return;
+    const has = !!list.querySelector(".listing-card,.rent-card,.mini-card");
+    list.hidden = !has;
+    const head = list.previousElementSibling; if (head?.classList.contains("section-title")) head.hidden = !has;
+  }
   function renderAll(){
-    renderHome(); renderMine();
+    renderHome(); renderMine(); updateBell();
     const active = document.querySelector(".screen.active")?.id;
     if (active === "screen-services" || shellBuilt.svc) renderServices();
     if (active === "screen-feed" || shellBuilt.feed) renderFeed();
@@ -13483,33 +13606,67 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
   }
 
   // ---------- поделиться ----------
-  function shareSheet({title, text, link, photo}){
+  function shareSheet({title, text, link, photo, key}){
     const story = !!(photo && tgw?.shareToStory && tgAt("7.8"));
     const d = sheet(T("Поделиться","Share"),
       '<div class="sh-prev">'+(photo?'<img src="'+esc(photo)+'" alt="" onerror="this.remove()">':'<span>'+ico("share")+'</span>')+'<b>'+esc(title)+'</b></div>'+
       '<div class="sh-acts"><button type="button" class="hb-btn gold wide" data-hb="sh-chat">'+ico("send")+T("Отправить в чат","Send to a chat")+'</button>'+
       (story?'<button type="button" class="hb-btn ghost wide" data-hb="sh-story">'+ico("story")+T("В историю","To your story")+'</button>':'')+
       '<button type="button" class="hb-btn ghost wide" data-hb="sh-copy">'+ico("link")+T("Скопировать ссылку","Copy link")+'</button></div>', "sh");
-    d._share = {title, text, link, photo};
+    d._share = {title, text, link, photo, key};
   }
-  function shareChat({text, link, photo}){
-    // Превью сообщения Telegram строит по первой ссылке: если это фото — в чате появится картинка.
-    const url = photo || link, msg = photo ? text+"\n\n👉 "+link : text;
-    const share = "https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(msg);
+  function shareChat({text, link, key}){
+    // Лучший вариант: бот в inline-режиме присылает карточку с фото и кнопкой (share_inline.py).
+    if (key && botCfg.inline_share && tgw?.switchInlineQuery && tgAt("6.7")){
+      try{ tgw.switchInlineQuery(key, ["users","groups","channels"]); return; }catch(e){ console.warn("inline share", e); }
+    }
+    // Иначе — короткий текст, ссылка одна и в конце.
+    const msg = text+"\n\n"+link;
+    const share = "https://t.me/share/url?url="+encodeURIComponent(msg);
     if (tgw?.openTelegramLink){ try{ tgw.openTelegramLink(share); return; }catch{} }
-    if (navigator.share){ navigator.share({title:"Students Italy", text:msg, url}).catch(() => {}); return; }
+    if (navigator.share){ navigator.share({title:"Students Italy", text:msg}).catch(() => {}); return; }
     window.open(share, "_blank", "noopener");
   }
   function copyLink(link){
     const done = () => say(T("Ссылка скопирована","Link copied"));
     try{ navigator.clipboard.writeText(link).then(done, () => { try{ copyText(link); }catch{} }); }catch{ try{ copyText(link); }catch{} }
   }
+  const BOT = (() => { try{ return BOT_USERNAME; }catch{ return "ItalyStudentsBot"; } })();
+  const shortLink = key => "https://t.me/"+(botCfg.username || BOT)+"?startapp="+encodeURIComponent(key);
+  const euro = n => "€"+Number(n).toLocaleString(en?"en-GB":"ru-RU").replace(/\u00a0/g," ");
+  function placeOf(l){
+    const city = G.city(l.city||""), addr = String(l.address||"").trim();
+    const dup = addr && [l.city, city].filter(Boolean).some(c => addr.toLowerCase().includes(String(c).toLowerCase()));
+    return [city, dup ? "" : addr].filter(Boolean).join(", ");
+  }
+  function cleanListingText(l){
+    const title = l.title || G.room(l) || l.housing_type || T("Жильё","Home");
+    const lines = ["🏠 "+title, "📍 "+(placeOf(l) || "—")];
+    if (Number(l.price) > 0) lines.push("💶 "+euro(l.price)+(l.price_type==="person"?T(" / чел. в месяц"," / person a month"):T(" / мес."," / month")));
+    if (l.available_from) lines.push("📅 "+T("Свободно с ","Available from ")+l.available_from);
+    if (l.gender === "male" || l.gender === "female") lines.push("👤 "+(l.gender==="male"?T("Для парней","Men only"):T("Для девушек","Women only")));
+    const d = String(l.description||"").trim(); if (d) lines.push("\n"+d.slice(0,160)+(d.length>160?"…":""));
+    return lines.join("\n");
+  }
+  // Писать по жилью — всегда менеджеру (PUBLIC_CONTACTS), с готовым текстом про объявление.
+  function managerText(l){
+    return T("Здравствуйте! Интересует жильё: ","Hi! I’m interested in this home: ")+[l.title || G.room(l) || l.housing_type, placeOf(l), Number(l.price)>0?euro(l.price):""].filter(Boolean).join(", ")+"\n"+shortLink("listing_"+l.id);
+  }
+  function writeManager(id, via){
+    const l = G.listing(id); if (!l) return;
+    let c; try{ c = PUBLIC_CONTACTS; }catch{ c = {telegram:"io_student_vrime_1"}; }
+    haptic("medium");
+    if (via === "wa" && c.whatsapp){
+      const u = "https://wa.me/"+String(c.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent(managerText(l));
+      try{ return tgw?.openLink ? tgw.openLink(u) : window.open(u, "_blank"); }catch{ return window.open(u, "_blank"); }
+    }
+    openTg("https://t.me/"+c.telegram+"?text="+encodeURIComponent(managerText(l)));
+  }
   function listingTitle(l){ return [l.title || G.room(l) || l.housing_type || T("Жильё","Home"), G.city(l.city||"")].filter(Boolean).join(" · "); }
   function shareListingHub(id){
     const l = G.listing(id); if (!l) return;
     haptic();
-    let text; try{ text = shareListingText(l); }catch{ text = listingTitle(l); }
-    shareSheet({title:listingTitle(l), text, link:G.link("listing_"+l.id), photo:G.photos(l)[0] || ""});
+    shareSheet({title:listingTitle(l), text:cleanListingText(l), link:shortLink("listing_"+l.id), photo:G.photos(l)[0] || "", key:"listing_"+l.id});
   }
   function shareService(s){
     const c = cat(s.category);
@@ -13518,13 +13675,18 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     if (s.date) lines.push("📅 "+day(s.date));
     lines.push("💶 "+(Number(s.price)>0 ? G.price(Number(s.price)) : T("договорная","negotiable")));
     if (s.text) lines.push("\n"+String(s.text).slice(0,200));
-    shareSheet({title:s.title, text:lines.join("\n"), link:G.link("service_"+s.id), photo:""});
+    shareSheet({title:s.title, text:lines.join("\n"), link:shortLink("service_"+s.id), photo:"", key:"service_"+s.id});
   }
 
   // ---------- жильё: карточка на весь экран и просмотр фото ----------
   function enhanceListing(id){
     const sheetEl = $("sheet"), content = $("sheetContent"); if (!sheetEl || !content) return;
     sheetEl.classList.add("lv-full");
+    content.querySelectorAll(".contact-btn").forEach(a => {
+      const via = a.classList.contains("wa") ? "wa" : "tg";
+      a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("role","button");
+      a.dataset.hb = "mgr"; a.dataset.id = id; a.dataset.key = via;
+    });
     content.closest(".sheet-scroll")?.scrollTo?.(0,0);
     const gal = content.querySelector(".sheet-gallery"); if (!gal || gal.closest(".lv-media")) return;
     const l = G.listing(id) || {};
@@ -13578,6 +13740,135 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     return true;
   }
 
+  // ---------- выбор города и типа жилья на главной ----------
+  function openPicker(sel, title){
+    const city = sel.id === "rent-city", all = G.listings();
+    const count = v => !v ? all.length : all.filter(l => city ? (l.city === v || G.city(l.city||"") === G.city(v)) : l.room === v).length;
+    const opts = [...sel.options].map(o => ({v:o.value, t:o.text, n:count(o.value)}));
+    const row = o => '<button type="button" class="pk-opt" data-hb="pick" data-key="'+esc(o.v)+'" aria-pressed="'+(o.v===sel.value)+'" data-t="'+esc(o.t.toLowerCase())+'">'+
+      '<span class="pk-ic">'+ico(!o.v ? "other" : city ? "pin" : "home")+'</span><b>'+esc(o.t)+'</b>'+(o.n?'<em>'+o.n+'</em>':'')+'<i>'+ico("check")+'</i></button>';
+    const d = sheet(title || (city ? T("Город","City") : T("Тип жилья","Housing type")),
+      (opts.length > 8 ? '<label class="hb-search pk-search">'+ico("search")+'<input type="search" placeholder="'+T("Найти город","Find a city")+'" autocomplete="off"></label>' : '')+
+      '<div class="pk-list">'+opts.map(row).join("")+'</div>', "pk");
+    d._select = sel;
+    const input = d.querySelector(".pk-search input");
+    if (input) input.addEventListener("input", () => { const q = input.value.trim().toLowerCase(); d.querySelectorAll(".pk-opt").forEach(b => b.hidden = !!q && !b.dataset.t.includes(q)); });
+    requestAnimationFrame(() => d.querySelector('.pk-opt[aria-pressed="true"]')?.scrollIntoView({block:"center"}));
+  }
+  document.addEventListener("click", e => {
+    const lab = e.target.closest("#screen-home .rent-field"); if (!lab) return;
+    const sel = lab.querySelector("select"); if (!sel) return;
+    e.preventDefault(); e.stopPropagation(); haptic(); openPicker(sel, lab.querySelector("span")?.textContent);
+  }, true);
+
+  // ---------- события от всех ----------
+  let userEvents = [];
+  const evWhen = e => { const v = e.date || e.start_date || e.datetime; if (!v) return null; const d = v.toDate ? v.toDate() : new Date(v); return isNaN(d) ? null : d; };
+  function loadUserEvents(){
+    const fs = G.db(); if (!fs) return;
+    try{
+      fs.collection("si2_events").where("active","==",true).limit(200).onSnapshot(snap => {
+        userEvents = snap.docs.map(d => ({...d.data(), id:d.id, _user:true}));
+        window.SI_USER_EVENTS = userEvents;
+        mergeEvents(); updateBell();
+      }, err => console.error("events", err));
+    }catch(e){ console.error(e); }
+  }
+  function mergeEvents(){
+    try{ allEvents = allEvents.filter(e => !e._user).concat(userEvents).sort((a,b) => (evWhen(a)||0) - (evWhen(b)||0)); }catch{}
+    try{ renderEvents(); }catch{}
+    window.SICalendar?.render?.();
+  }
+  function eventCard(e, i){
+    const d = evWhen(e), u = G.user(), own = e._user && u && Number(u.id) === Number(e.owner_id);
+    const time = e._user && /T\d\d:\d\d/.test(String(e.date||"")) ? String(e.date).slice(11,16) : "";
+    const meta = [time, G.city(e.city||""), e.place || e.address].filter(Boolean).join(" · ");
+    return '<article class="evc" style="--i:'+i+'"><span class="evc-date"><b>'+(d?d.getDate():"—")+'</b><small>'+(d?d.toLocaleDateString(en?"en-GB":"ru-RU",{month:"short"}).replace(".",""):"")+'</small></span>'+
+      '<div class="evc-main"><b>'+esc(e.title||e.name||"")+'</b>'+(meta?'<small>'+ico("pin")+esc(meta)+'</small>':'')+(e.description||e.text?'<p>'+esc(e.description||e.text)+'</p>':'')+
+      '<div class="evc-foot">'+(e._user?'<span class="evc-who"><i class="sv-av">'+esc(initials(e.name||"?"))+'</i>'+esc(e.name||"")+'</span>':'<span class="evc-who official">Students Italy</span>')+
+      (e.link?'<button type="button" class="hb-link" data-hb="event-link" data-id="'+esc(e.id)+'">'+T("Подробнее","Details")+ico("chev")+'</button>':'')+
+      (own?'<button type="button" class="hb-link danger" data-hb="event-del" data-id="'+esc(e.id)+'">'+ico("trash")+'</button>':'')+'</div></div></article>';
+  }
+  function renderEventsHub(){
+    const b = $("eventsList"); if (!b) return;
+    let list = []; try{ list = allEvents.slice(); }catch{}
+    const today = new Date(); today.setHours(0,0,0,0);
+    list = list.filter(e => { const d = evWhen(e); return !d || d >= today; });
+    b.innerHTML = list.length ? '<div class="hb-row-head ev-head"><h2>'+T("Ближайшие события","Upcoming events")+'</h2></div>'+list.map(eventCard).join("") : "";
+  }
+  function composeEvent(){
+    const u = G.user();
+    if (!u){ say(T("Откройте приложение в Telegram, чтобы добавить событие","Open the app in Telegram to add an event")); return; }
+    const today = new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const opt = (v,t) => '<option value="'+esc(v)+'">'+esc(t)+'</option>';
+    const d = sheet(T("Новое событие","New event"),
+      '<form class="cp" novalidate>'+
+      '<label class="cp-f"><span>'+T("Название","Title")+'</span><input name="title" maxlength="70" required placeholder="'+T("Пикник в парке","Picnic in the park")+'"></label>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Дата","Date")+'</span><input type="date" name="date" min="'+today+'" required></label><label class="cp-f"><span>'+T("Время","Time")+'</span><input type="time" name="time"></label></div>'+
+      '<div class="cp-two"><label class="cp-f"><span>'+T("Город","City")+'</span><select name="city">'+opt("",T("Онлайн / любой","Online / any"))+CITIES.map(c => opt(c, G.city(c))).join("")+'</select></label>'+
+      '<label class="cp-f"><span>'+T("Место","Place")+'</span><input name="place" maxlength="60" placeholder="'+T("Villa Borghese","Villa Borghese")+'"></label></div>'+
+      '<label class="cp-f"><span>'+T("Подробнее","Details")+' <small>'+T("необязательно","optional")+'</small></span><textarea name="text" maxlength="300" rows="3"></textarea></label>'+
+      '<label class="cp-f"><span>'+T("Ссылка","Link")+' <small>'+T("необязательно","optional")+'</small></span><input name="link" maxlength="200" inputmode="url" placeholder="https://t.me/…"></label>'+
+      '<p class="cp-err" role="alert"></p><button type="submit" class="hb-btn gold wide">'+T("Опубликовать","Publish")+'</button></form>', "cp-sheet");
+    const f = d.querySelector("form");
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = f.querySelector(".cp-err"), btn = f.querySelector('[type="submit"]');
+      const title = f.title.value.trim(), link = f.link.value.trim();
+      if (title.length < 3){ err.textContent = T("Напишите название","Add a title"); return; }
+      if (!f.date.value){ err.textContent = T("Выберите дату","Pick a date"); return; }
+      if (link && !/^https:\/\/\S+$/i.test(link)){ err.textContent = T("Ссылка должна начинаться с https://","The link must start with https://"); return; }
+      const FV = window.firebase.firestore.FieldValue;
+      btn.disabled = true; err.textContent = "";
+      try{
+        await G.db().collection("si2_events").doc().set({
+          owner_id:Number(u.id), name:[u.first_name, u.last_name].filter(Boolean).join(" ").slice(0,60) || T("Студент","Student"), username:u.username || null,
+          title:title.slice(0,70), date:f.date.value + (f.time.value ? "T"+f.time.value : ""), city:f.city.value || null,
+          place:f.place.value.trim().slice(0,60) || null, text:f.text.value.trim().slice(0,300) || null, link:link || null,
+          active:true, created_at:FV.serverTimestamp(), updated_at:FV.serverTimestamp(),
+        });
+        try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
+        d.close(); say(T("Событие опубликовано","Event published"));
+      }catch(ex){ console.error(ex); err.textContent = T("Не получилось сохранить. Попробуйте ещё раз.","Couldn’t save. Try again."); btn.disabled = false; }
+    });
+  }
+  async function removeEvent(id){
+    const ok = await new Promise(r => { try{ if (tgw?.showConfirm && tgAt("6.2")) return tgw.showConfirm(T("Удалить событие?","Delete this event?"), r); }catch{} r(confirm(T("Удалить событие?","Delete this event?"))); });
+    if (!ok) return;
+    try{ await G.db().collection("si2_events").doc(id).delete(); say(T("Удалено","Deleted")); }catch(e){ console.error(e); say(T("Не удалось удалить","Couldn’t delete")); }
+  }
+
+  // ---------- колокольчик: 10 последних публикаций ----------
+  function latestItems(){
+    return [].concat(
+      G.listings().map(l => ({type:"home", at:ms(l.created_at), id:l.id, title:l.title || G.room(l) || l.housing_type || T("Жильё","Home"), meta:[G.city(l.city||""), Number(l.price)>0?euro(l.price):""].filter(Boolean).join(" · "), ph:G.photos(l)[0]})),
+      services.map(s => ({type:"svc", at:ms(s.created_at), id:s.id, title:s.title, meta:[catName(cat(s.category)), s.from&&s.to ? s.from+" → "+s.to : G.city(s.city||"")].filter(Boolean).join(" · "), c:cat(s.category)})),
+      userEvents.map(e => ({type:"event", at:ms(e.created_at), id:e.id, title:e.title, meta:[evWhen(e)?.toLocaleDateString(en?"en-GB":"ru-RU",{day:"numeric",month:"short"}), G.city(e.city||"")].filter(Boolean).join(" · ")}))
+    ).filter(x => x.at).sort((a,b) => b.at - a.at).slice(0, 10);
+  }
+  const seenKey = () => "hb-seen-"+(G.user()?.id || "guest");
+  const seenAt = () => { try{ return Number(localStorage.getItem(seenKey())) || 0; }catch{ return 0; } };
+  function updateBell(){
+    const top = latestItems()[0];
+    document.body.classList.toggle("hb-new", !!top && top.at > seenAt());
+  }
+  function latest(){
+    const items = latestItems(), seen = seenAt();
+    const label = {home:T("Жильё","Home"), svc:T("Услуга","Service"), event:T("Событие","Event")};
+    const row = x => '<button type="button" class="lt-row'+(x.at>seen?' new':'')+'" data-hb="'+(x.type==="home"?"listing":x.type==="svc"?"svc":"event-open")+'" data-id="'+esc(x.id)+'">'+
+      '<span class="lt-thumb"'+(x.c?' style="--c:'+x.c.color+'"':'')+'>'+(x.ph?'<img src="'+esc(x.ph)+'" alt="" onerror="this.remove()">':'')+ico(x.type==="home"?"home":x.type==="svc"?x.c.ic:"cal")+'</span>'+
+      '<span class="lt-tx"><em>'+label[x.type]+'</em><b>'+esc(x.title)+'</b><small>'+esc([x.meta, ago(x.at)].filter(Boolean).join(" · "))+'</small></span>'+ico("chev")+'</button>';
+    sheet(T("Новое","What’s new"), items.length ? '<div class="lt-list">'+items.map(row).join("")+'</div>' : empty(T("Пока тихо","All quiet"), T("Здесь будут новые публикации","New posts will show up here")), "lt");
+    try{ localStorage.setItem(seenKey(), String(Date.now())); }catch{}
+    updateBell(); haptic();
+  }
+
+  // ---------- настройки от бота (inline-режим для «Поделиться») ----------
+  let botCfg = {};
+  function loadBotConfig(){
+    try{ G.db()?.collection("si2_config").doc("bot").get().then(s => { botCfg = (s.exists && s.data()) || {}; }).catch(() => {}); }catch{}
+  }
+
   // ---------- кнопка «Назад» Telegram ----------
   function closeTop(){
     if ($("hb-lb")){ closeLightbox(); return true; }
@@ -13602,7 +13893,14 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       case "tab": haptic(); window.goTab(key); return;
       case "compose": haptic("medium"); compose(); return;
       case "svc": openService(id); return;
-      case "listing": window.openListing(id); return;
+      case "listing": el.closest("dialog")?.close(); window.openListing(id); return;
+      case "calc": haptic(); try{ openCalc(); }catch{} return;
+      case "pick": { const d = el.closest("dialog"), sel = d?._select; if (sel && sel.value !== key){ sel.value = key; sel.dispatchEvent(new Event("change", {bubbles:true})); } d?.close(); haptic(); return; }
+      case "event-add": haptic("medium"); composeEvent(); return;
+      case "event-del": removeEvent(id); return;
+      case "event-open": el.closest("dialog")?.close(); window.goTab("events"); return;
+      case "event-link": { const ev = userEvents.find(x => x.id === id) || (()=>{ try{ return allEvents.find(x => x.id === id); }catch{ return null; } })(); if (ev?.link){ try{ tgw?.openLink ? tgw.openLink(ev.link) : window.open(ev.link, "_blank"); }catch{ window.open(ev.link, "_blank"); } } return; }
+      case "mgr": writeManager(id, el.dataset.key); return;
       case "kind": ui.kind = key; haptic(); renderServices(); return;
       case "cat": ui.cat = key; haptic(); renderServices(); el.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}); return;
       case "feed": ui.feed = key; haptic(); renderFeed(); return;
@@ -13636,7 +13934,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       origGo(name);
       if (name === "services") renderServices();
       if (name === "feed") renderFeed();
-      if (name === "profile") renderMine();
+      if (name === "profile"){ renderMine(); tidyMyListings(); }
+      if (name === "events") renderEventsHub();
     };
     window.goTab = goTab;
   }catch(e){ console.error(e); }
@@ -13652,18 +13951,27 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
     handleBack = function(){ if (closeTop()) return; return origBack.apply(this, arguments); };
     window.handleBack = handleBack;
     const origSync = syncTgButtons;
-    syncTgButtons = function(){ origSync.apply(this, arguments); try{ if ($("hb-lb") || document.querySelector("dialog[open]") || document.body.classList.contains("hb-sub")) tgw?.BackButton?.show(); }catch{} };
+    syncTgButtons = function(){ origSync.apply(this, arguments);
+      try{ const id = currentSheetId; if (typeof id === "string" && !id.startsWith("friend:") && $("sheet")?.classList.contains("open") && G.listing(id)) setMainButton(T("Написать по объявлению","Message about this listing"), () => writeManager(id)); }catch{}
+      try{ if ($("hb-lb") || document.querySelector("dialog[open]") || document.body.classList.contains("hb-sub")) tgw?.BackButton?.show(); }catch{} };
     window.syncTgButtons = syncTgButtons;
   }catch(e){ console.error(e); }
 
+  try{
+    renderEvents = renderEventsHub; window.renderEvents = renderEventsHub;
+    const origMy = renderMyListings;
+    renderMyListings = function(){ const r = origMy.apply(this, arguments); tidyMyListings(); return r; };
+    window.renderMyListings = renderMyListings;
+  }catch(e){ console.error(e); }
+  tidyMyListings();
   const sp = tgw?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get("startapp") || "";
   if (sp.startsWith("service_")) pendingService = sp.slice(8);
-  window.SIHub = {compose, renderAll, openService, lightbox, get services(){ return services; }};
+  window.SIHub = {compose, renderAll, openService, lightbox, latest, composeEvent, get services(){ return services; }};
   renderHome();
-  loadServices();
+  loadServices(); loadUserEvents(); loadBotConfig();
   // лента и главная обновляются, когда приходят объявления
   let lastCount = -1;
-  setInterval(() => { const n = G.listings().length; if (n !== lastCount){ lastCount = n; if (shellBuilt.feed) renderFeedList(); } }, 1500);
+  setInterval(() => { const n = G.listings().length; if (n !== lastCount){ lastCount = n; if (shellBuilt.feed) renderFeedList(); updateBell(); } }, 1500);
 })();
 
 </script>
