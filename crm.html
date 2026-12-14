@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Italy Housing CRM · v3.0 Pro -->
+<!-- Italy Housing CRM · v4.0 — модерация через бота, рассылки, напоминания, клуб -->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -427,52 +427,6 @@ body.dense .c{padding:13px}
  .wgrid{grid-template-columns:1fr}
  .csub{margin-left:0;width:100%}
 }
-/* ── модерация ── */
-.mq{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
-.mc{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s}
-.mc .ph{padding:10px 10px 4px;margin:0}
-.mc .ph img{height:150px}
-.mcb{padding:10px 14px;display:grid;gap:6px;flex:1;align-content:start}
-.mct{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
-.mct b{font-size:15.5px}
-.mcp{font-size:17px;font-weight:700;color:var(--acc);white-space:nowrap}
-.mcm{display:flex;flex-wrap:wrap;gap:5px}
-.mcd{color:var(--ink2);font-size:13px;white-space:pre-wrap;max-height:7.5em;overflow:auto;word-break:break-word}
-.mca{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--ln2);background:var(--pn2)}
-.mca .btn{padding:7px 11px}
-.mc.busy{opacity:.45;pointer-events:none}
-.mhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
-/* ── рассылки и напоминания ── */
-.bcg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
-.c label.f{display:grid;gap:4px;color:var(--dim);font-size:12px;font-weight:500;margin-top:10px}
-.c label.f small{font-weight:400}
-.c label.f input,.c label.f select{width:100%;color:var(--ink);font-size:14px}
-textarea{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;color:var(--ink);resize:vertical;min-height:110px;width:100%}
-textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
-.f3{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 8px}
-.cnt{float:right;font-variant-numeric:tabular-nums;font-weight:400}
-.cnt.over{color:var(--bad);font-weight:700}
-.aud{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accsoft);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.aud b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--acc)}
-.prev{background:var(--pn2);border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;word-break:break-word}
-.pbtn{display:block;margin-top:8px;text-align:center;border-radius:8px;background:var(--accsoft);color:var(--acc);padding:6px;font-weight:600;font-size:12.5px;white-space:normal}
-.jl{display:grid;gap:8px;margin-top:10px}
-.jb{border:1px solid var(--ln2);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
-.jh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.jh small{color:var(--dim);margin-left:auto;font-size:12px}
-.jb p{margin:0;color:var(--ink2);font-size:13px;white-space:pre-wrap;max-height:4.5em;overflow:hidden;word-break:break-word}
-.jst{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
-.tgl{display:flex!important;gap:9px;align-items:center;font-size:13.5px;cursor:pointer;margin:10px 0 0;color:var(--ink2)}
-.bact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-.b.bd{background:var(--bad2);color:var(--bad)}
-.b.bl{background:var(--bl2);color:var(--bl)}
-.eic.service{background:var(--bl2);color:var(--bl)}
-.eic.meetup{background:var(--vi2);color:var(--vi)}
-dialog textarea{margin-top:4px}
-.qr{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.qr button{border:1px solid var(--ln);background:var(--pn2);border-radius:99px;padding:5px 11px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
-.qr button:hover{border-color:var(--acc);color:var(--acc)}
-@media (max-width:900px){.bcg{grid-template-columns:1fr}.mq{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){
  #dr{animation:slidein .2s ease-out}
  .card,.fp,#bar,.toast,.pbox{animation:pop .2s ease-out}
@@ -480,6 +434,66 @@ dialog textarea{margin-top:4px}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+/* ── v4: модерация, рассылки, напоминания ── */
+.alert.bad{background:linear-gradient(115deg,var(--bad2),transparent 65%),var(--pn);border-color:var(--bad2)}
+.alert.bad>.i{color:var(--bad)}
+.b.bl{background:var(--bl2);color:var(--bl)}.b.bad{background:var(--bad2);color:var(--bad)}
+.mhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
+.mhead b{font-size:15px}.mhead small{display:block;color:var(--dim);font-size:12.5px;max-width:720px}
+.mhead .btn{margin-left:auto}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.mc{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:opacity .2s}
+.mc.isdup{border-color:var(--wn)}.mc.wait{opacity:.5;pointer-events:none}
+.mph{display:flex;gap:4px;overflow-x:auto;background:var(--pn2);padding:4px;position:relative;min-height:60px;scroll-snap-type:x mandatory}
+.mph img{height:150px;border-radius:9px;flex:none;cursor:zoom-in;scroll-snap-align:start;background:var(--of2)}
+.mph .ph0{width:100%;height:110px}
+.mph .more{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.mb{padding:12px 14px 14px;display:grid;gap:8px;flex:1}
+.mt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.mt b{font-size:15px}
+.mp{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.mcity{display:flex;gap:6px;align-items:center;color:var(--ink2);font-size:13px}.mcity .i{width:14px;height:14px;color:var(--dim)}
+.mwarn{display:flex;gap:6px;align-items:center;background:var(--wn2);color:var(--wn);border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:600}.mwarn .i{width:14px;height:14px}
+.mdesc{margin:0;color:var(--ink2);font-size:13px;white-space:pre-wrap;max-height:120px;overflow:auto}
+.mdl{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:0;font-size:12.5px}
+.mdl div{display:flex;gap:6px;min-width:0}.mdl dt{color:var(--dim);flex:none}.mdl dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mauth{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--ln2);padding-top:9px}.mauth small{color:var(--dim);font-size:12px;text-align:right}
+.macts{display:flex;gap:6px;flex-wrap:wrap}.macts .btn{flex:1}
+.ico.w:hover{color:var(--bad);border-color:var(--bad)}
+.rgrid{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.rchip{border:1px solid var(--ln);background:var(--pn2);border-radius:99px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+.rchip:hover,.rchip.on{border-color:var(--acc);color:var(--acc);background:var(--accsoft)}
+dialog textarea,.bc textarea{width:100%;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font:inherit;color:inherit;resize:vertical;min-height:70px}
+dialog textarea:focus,.bc textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.row2{display:grid;grid-template-columns:140px 1fr;gap:8px}
+.bc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.bgrid,.bgrid3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.bgrid3{grid-template-columns:1fr 1fr 1.3fr}
+.bgrid label,.bgrid3 label{display:grid;gap:5px;color:var(--dim);font-size:12.5px;font-weight:500}
+.bgrid input,.bgrid select,.bgrid3 input{width:100%;color:var(--ink)}
+.bcount{display:flex;gap:7px;align-items:center;margin-top:12px;background:var(--accsoft);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13.5px;flex-wrap:wrap}
+.bcount .i{color:var(--acc)}.bcount small{color:var(--dim)}
+.pv{display:grid;gap:14px;margin-top:12px}
+.pvb small{display:block;color:var(--dim);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.tgm{background:#EEF6FF;color:#0E1621;border-radius:14px 14px 14px 4px;overflow:hidden;max-width:380px;box-shadow:var(--sh)}
+:root[data-theme=dark] .tgm{background:#182533;color:#E9EEF3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tgm{background:#182533;color:#E9EEF3}}
+.tgm img{display:block;width:100%;max-height:220px;object-fit:cover}
+.tgt{padding:9px 12px;font-size:14px;line-height:1.45;word-break:break-word}
+.tgt a{color:#2F80C2}
+.tgb{max-width:380px;margin-top:4px;text-align:center;background:rgba(80,120,160,.18);border-radius:10px;padding:8px;font-size:13.5px;font-weight:500}
+.bh{display:flex;gap:12px;align-items:center;border-top:1px solid var(--ln2);padding:11px 0}
+.bh:first-of-type{margin-top:8px}.bht{flex:1;min-width:0}
+.bht b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bht small{display:block;color:var(--dim);font-size:12px}.bht .pgr{margin:6px 0 3px;max-width:420px}
+.bha{display:flex;gap:6px;align-items:center;flex:none}
+pre.cmd{background:var(--pn2);border:1px solid var(--ln2);border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:auto;margin:0 0 8px}
+.ucard{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chipx{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--of2);color:var(--of)}
+.chipx.ok{background:var(--ok2);color:var(--ok)}.chipx.bad{background:var(--bad2);color:var(--bad)}.chipx.wn{background:var(--wn2);color:var(--wn)}
+#pk{width:auto;padding:0 10px}.tools .chips{flex:none}a.btn{text-decoration:none;color:inherit}
+.kbot b{font-size:20px!important}.kbot.on b{color:var(--ok)}.kbot.off b{color:var(--bad)}
+.coin{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.bc{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.bgrid,.bgrid3{grid-template-columns:1fr}.mph img{height:130px}.bh{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -601,11 +615,12 @@ alert:'<path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 9.5v4.5"/><path d="
 plus:'<path d="M12 5.5v13M5.5 12h13"/>',
 save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
 img:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 18 5-5 3 3 3.5-3.5 3.5 3.5"/>',
+bag:'<path d="M5 8h14l-1.2 12.5H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-mega:'<path d="M3.5 10v4a1 1 0 0 0 1 1H7l7 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M20 6.5a7.5 7.5 0 0 1 0 11"/>',
-msg:'<path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z"/>',
-brief:'<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5v-2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/>',
-clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.7c0 2.4-5 1.4-5 4 0 1.1 1.1 1.8 2.5 1.8s2.5-.6 2.5-1.6"/>',
+ban:'<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
+msg:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 
 /* ───────── настройки внешнего вида ───────── */
@@ -637,9 +652,9 @@ try{
  firebase.initializeApp({apiKey:"AIzaSyAMQiC3mT8TmnpeU34piR4Vugq3QT4X_So",authDomain:"italy-rent.firebaseapp.com",projectId:"italy-rent",storageBucket:"italy-rent.firebasestorage.app",messagingSenderId:"712654556706",appId:"1:712654556706:web:6a1bf74096c5110129847b"});
  fdb=firebase.firestore();auth=firebase.auth();FIRE_OK=true;
 }catch(e){FIRE_OK=false}
-const COLS=[['listings','listings'],['users','users'],['reviews','reviews'],['subscriptions','subscriptions'],['services','si2_services'],['meetups','si2_meetups']];
-const CN={services:'si2_services',meetups:'si2_meetups'};const cn=c=>CN[c]||c;
-let WARN=[];
+const COLS={listings:'listings',users:'users',reviews:'reviews',subscriptions:'subscriptions',friends:'friend_profiles',services:'si2_services',meetups:'si2_meetups',club:'si2_users',bcasts:'si2_broadcasts',actions:'si2_admin_actions'};
+const COLN=Object.keys(COLS);
+let LOADERR={},SYS={},REMCFG=null;
 const plain=v=>{if(v&&typeof v.toDate==='function')return v.toDate().toISOString();if(Array.isArray(v))return v.map(plain);
  if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,plain(x)]));return v};
 const ERRM={'permission-denied':'Нет доступа: UID админа не прописан в firestore.rules или правила не опубликованы.','auth/invalid-credential':'Неверный email или пароль','auth/invalid-login-credentials':'Неверный email или пароль','auth/too-many-requests':'Слишком много попыток, подождите несколько минут','auth/invalid-email':'Некорректный email','auth/network-request-failed':'Проблема с сетью. Проверьте соединение','auth/user-not-found':'Неверный email или пароль'};
@@ -648,36 +663,24 @@ async function api(path,b){
   if(path==='login'){await auth.signInWithEmailAndPassword(b.email,b.password);return{}}
   if(path==='logout'){await auth.signOut();return{}}
   if(!auth.currentUser)throw{code:'auth'};
-  if(path==='data'){WARN=[];
-   const r=await Promise.all(COLS.map(([k,c])=>fdb.collection(c).get().catch(e=>{if(k==='listings'||k==='users')throw e;WARN.push(k);return null})));
-   const out=Object.fromEntries(COLS.map(([k],i)=>[k,r[i]?r[i].docs.map(d=>({_id:d.id,...plain(d.data())})):[]]));
-   try{const s=await fdb.collection('si2_config').doc('reminders').get();out.rcfg=s.exists?plain(s.data()):{}}catch(e){out.rcfg=null;WARN.push('reminders')}
-   return out}
-  if(path==='active'){const p={active:b.on};if(b.col==='listings'&&b.on)p.status='approved';
-   for(const id of b.ids)await fdb.collection(cn(b.col)).doc(id).update(p)}
+  if(path==='data'){const out={},err={};
+   // каждая коллекция грузится отдельно: одна ошибка больше не ломает всю панель
+   await Promise.all(COLN.map(async k=>{try{let q=fdb.collection(COLS[k]);
+     if(k==='actions'||k==='bcasts')q=q.orderBy('created_at','desc').limit(k==='actions'?80:60);
+     const r=await q.get();out[k]=r.docs.map(d=>({_id:d.id,...plain(d.data())}))}
+    catch(e){out[k]=[];err[k]=ERRM[e.code]||e.message;if(e.code==='permission-denied'&&(k==='listings'||k==='users'))throw e}}));
+   try{const[bt,rm,cf]=await Promise.all([fdb.doc('si2_status/bot').get(),fdb.doc('si2_status/reminders').get(),fdb.doc('si2_settings/reminders').get()]);
+    SYS={bot:bt.exists?plain(bt.data()):null,rem:rm.exists?plain(rm.data()):null};REMCFG=cf.exists?plain(cf.data()):null}
+   catch(e){err.status=ERRM[e.code]||e.message}
+   LOADERR=err;return out}
+  if(path==='active'){
+   if(b.col==='listings'){ // объявления — через бота: автор, подписчики и чат модерации узнают об изменении
+    const rs=await Promise.all(b.ids.map(id=>{const r=(D.listings||[]).find(x=>x._id===id)||{};
+     return botAct(b.on?(r.status==='pending'?'listing.approve':'listing.show'):'listing.hide',{id})}));return{results:rs}}
+   for(const id of b.ids)await fdb.collection(COLS[b.col]).doc(id).update({active:b.on})}
  }catch(e){
   if(e.code==='auth'){showLogin();throw new Error('auth')}
   throw new Error(ERRM[e.code]||e.message)}}
-
-/* ───────── задания боту (si2_admin_jobs) ─────────
-   CRM не может писать в Telegram сама: кладёт задание, бот (notifier.py) выполняет и пишет статус. */
-let JOBS=[],JERR='',JUN=null;
-function job(type,data,{wait=true}={}){
- const ref=fdb.collection('si2_admin_jobs').doc();
- const p=ref.set({type,...data,status:'new',by:auth.currentUser?auth.currentUser.email:'CRM',created_at:firebase.firestore.FieldValue.serverTimestamp()})
-  .catch(e=>{throw new Error(ERRM[e.code]||e.message)});
- if(!wait)return p.then(()=>ref.id);
- return p.then(()=>new Promise((res,rej)=>{let un=()=>{};
-  const t=setTimeout(()=>{un();rej(new Error('Бот не ответил за 60 секунд — проверьте, что он запущен'))},60000);
-  un=ref.onSnapshot(s=>{const d=s.data()||{};
-   if(d.status==='done'){clearTimeout(t);un();res(d.result||{})}
-   else if(d.status==='error'){clearTimeout(t);un();rej(new Error(d.error||'Ошибка у бота'))}},
-   e=>{clearTimeout(t);un();rej(new Error(ERRM[e.code]||e.message))})}))}
-function watchJobs(){if(JUN||!fdb)return;
- JUN=fdb.collection('si2_admin_jobs').orderBy('created_at','desc').limit(40).onSnapshot(s=>{
-  JERR='';JOBS=s.docs.map(d=>({_id:d.id,...plain(d.data({serverTimestamps:'estimate'}))}));
-  if(tab==='broadcast'||tab==='reminders')renderJobs();if(loaded)nav()},
-  e=>{JERR='История недоступна: '+(ERRM[e.code]||e.message);JUN=null;if(tab==='broadcast'||tab==='reminders')renderJobs()})}
 
 /* ───────── время ───────── */
 const ms=v=>{const t=v?Date.parse(v):NaN;return isNaN(t)?0:t};
@@ -695,25 +698,17 @@ setInterval(()=>{$$('[data-ts]').forEach(e=>{e.textContent=ago(+e.dataset.ts)})}
 let D={},EV=[],UM={},tab='stats',R={from:0,to:0,chip:'all'},q='',F={},df='last_seen',sel=new Set(),view=[],lim=CFG.psize,busy=false,loading=false,loaded=false,ACH='all',DYNK='users',hashDone=false;
 let SORT=LS.get('crm_sort',{}),VIEWS=LS.get('crm_views',[]);
 
-const TABS=[['stats','grid','Обзор'],['activity','bolt','Активность'],['moderation','alert','Модерация'],['listings','home','Объявления'],['users','users','Люди'],['services','brief','Услуги'],['meetups','cal','События'],['reviews','star','Отзывы'],['subscriptions','bell','Подписки'],['broadcast','mega','Рассылки'],['reminders','clock','Напоминания']];
-const CUSTOM={stats:()=>renderStats(),moderation:()=>renderMod(),broadcast:()=>renderBc(),reminders:()=>renderRem()};
-const SCAT={parcel:'📦 Посылки',move:'🚚 Переезд',docs:'📄 Документы',translate:'🌐 Перевод',lessons:'📚 Уроки',beauty:'💅 Красота',photo:'📷 Фото',other:'✨ Другое'};
-const catL=c=>SCAT[c]||c||'—';
-const kindL=k=>k==='request'?'Ищу':'Предлагаю';
-const evDate=r=>String(r.date||'');
-const upcoming=r=>evDate(r).slice(0,10)>=dkey(Date.now());
-const evStr=r=>{const v=evDate(r);if(!v)return '—';const d=new Date(v.length>10?v:v+'T00:00');
- return isNaN(d)?esc(v):esc(d.toLocaleString('ru-RU',v.length>10?{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'}))};
-const tidOf=u=>{const n=Number(u.id??u._id);return n>0?n:0};
-const profDone=u=>u.profile_completed===true||(u.profile_schema_version===2&&!!u.hometown_city);
-const reachL=u=>u.blocked_bot?'Заблокировал бота':u.notify_off?'Без напоминаний':'Получает';
-const reach=u=>tag(reachL(u),u.blocked_bot?'bd':u.notify_off?'of':'ok');
+const TABS=[['stats','grid','Обзор'],['activity','bolt','Активность'],['mod','shield','Модерация'],['listings','home','Объявления'],['services','bag','Услуги'],['meetups','cal','События'],['reviews','star','Отзывы'],['users','users','Люди'],['friends','user','Анкеты'],['club','coin','Клуб'],['subscriptions','bell','Подписки'],['bcast','send','Рассылки'],['remind','msg','Напоминания'],['sys','set','Система']];
+const CUSTOM=['stats','mod','bcast','remind','sys'];
+let OWN={},CLUB={};
 const who=id=>{const u=UM[String(id)];return u?(u.name||'Без имени')+(u.username?' @'+u.username:''):'id '+id};
-const ownerN=id=>{const u=UM[String(id)];const ids=new Set([String(id)]);if(u&&u.id!=null)ids.add(String(u.id));return (D.listings||[]).filter(l=>ids.has(String(l.owner_id))).length};
+const ownerN=id=>{const u=UM[String(id)];return OWN[String(id)]||(u&&u.id!=null?OWN[String(u.id)]:0)||0};
 const stT=r=>r.status==='pending'?'На модерации':r.active?'Опубликовано':'Скрыто';
 const tag=(t,c)=>`<span class="b ${c}">${esc(t)}</span>`;
 const lst=r=>tag(stT(r),r.status==='pending'?'wn':r.active?'ok':'of');
 const act=r=>r.active===false?tag('Скрыто','of'):tag('Активно','ok');
+const SVCAT={parcel:'Посылки',move:'Переезд',docs:'Документы',translate:'Переводы',lessons:'Уроки',beauty:'Красота',photo:'Фото',other:'Другое'};
+const act2=act;
 const two=(a,b)=>`${esc(a??'—')}${b?`<small>${esc(b)}</small>`:''}`;
 const cut=(s,n=90)=>{s=String(s??'');return esc(s.length>n?s.slice(0,n)+'…':s)};
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
@@ -723,8 +718,10 @@ function pcell(id,name,username){const nm=name||who(id);const un=username?'@'+us
 /* ───────── колонки таблиц ───────── */
 const stOrd=r=>r.status==='pending'?0:r.active?1:2;
 function qaCell(r){const b=(a,i2,t)=>`<button class="qab" data-a="${a}" title="${t}" aria-label="${t}">${ic(i2)}</button>`;
- if(tab==='listings')return r.status==='pending'?b('ap','check','Одобрить')+b('rj','x','Отклонить'):r.active!==true?b('on','eye','Показать снова'):b('off','eyeOff','Скрыть');
- if(['reviews','subscriptions','services','meetups'].includes(tab))return r.active===false?b('on','eye','Показать'):r.active===true?b('off','eyeOff','Скрыть'):'';
+ if(tab==='listings')return r.active!==true?b('on','check','Опубликовать'):b('off','eyeOff','Скрыть');
+ if(['reviews','subscriptions','services','meetups','friends'].includes(tab))return (r.active===false?b('on','eye','Показать'):b('off','eyeOff','Скрыть'))+b('del','trash','Удалить').replace('class="qab"','class="qab w"');
+ if(tab==='club')return b('coins','coin','Монеты');
+ if(tab==='users')return b('msg','msg','Написать');
  return ''}
 const C={
  listings:[
@@ -736,15 +733,46 @@ const C={
   ['Автор',r=>pcell(r.owner_id),r=>who(r.owner_id)],
   ['Создано',r=>dcell(ms(r.created_at)),r=>ms(r.created_at)],
   ['',qaCell,null]],
+ services:[
+  ['Услуга',r=>two(r.title,[{offer:'Предлагает',request:'Ищет'}[r.kind],SVCAT[r.category]||r.category].filter(Boolean).join(' · ')),r=>r.title||''],
+  ['Город',r=>r.category==='parcel'&&(r.from||r.to)?esc([r.from,r.to].filter(Boolean).join(' → ')):esc(r.city||'—'),r=>r.city||''],
+  ['Цена',r=>r.price?`<b class="mono">${eur(r.price)}</b>`:'—',r=>+r.price||0],
+  ['Статус',act2,r=>r.active===false?1:0],
+  ['Автор',r=>pcell(r.owner_id,r.name,r.username),r=>r.name||''],
+  ['Создано',r=>dcell(ms(r.created_at||r.updated_at)),r=>ms(r.created_at||r.updated_at)],
+  ['',qaCell,null]],
+ meetups:[
+  ['Событие',r=>two(r.title,[r.place,r.city].filter(Boolean).join(', ')),r=>r.title||''],
+  ['Когда',r=>{const t=Date.parse(r.date||'');return t?`${esc(new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:r.date.length>10?'2-digit':undefined,minute:r.date.length>10?'2-digit':undefined}))}${t<Date.now()-864e5?'<small>прошло</small>':''}`:esc(r.date||'—')},r=>Date.parse(r.date||'')||0],
+  ['Статус',act2,r=>r.active===false?1:0],
+  ['Автор',r=>pcell(r.owner_id,r.name,r.username),r=>r.name||''],
+  ['Создано',r=>dcell(ms(r.created_at)),r=>ms(r.created_at)],
+  ['',qaCell,null]],
+ friends:[
+  ['Человек',r=>pcell(r._id,r.name,r.username),r=>r.name||''],
+  ['Откуда',r=>two(r.country,r.hometown_city),r=>r.country||''],
+  ['Учёба',r=>two(r.university_name||r.university||(r.is_student===false?'не студент':'—'),r.study_city),r=>r.university_name||''],
+  ['Статус',act2,r=>r.active===false?1:0],
+  ['Обновлено',r=>dcell(ms(r.profile_updated_at||r.updated_at)),r=>ms(r.profile_updated_at||r.updated_at)],
+  ['',qaCell,null]],
+ club:[
+  ['Участник',r=>pcell(r._id,r.name||(UM[r._id]||{}).name,(UM[r._id]||{}).username),r=>r.name||''],
+  ['Монеты',r=>`<span class="coin">${ic('coin')}${nf.format(+r.xp||0)}</span>`,r=>+r.xp||0],
+  ['Друзья',r=>`${nf.format(+r.active||0)}<small>пригласил · засчитано</small>`,r=>+r.active||0],
+  ['Входы',r=>nf.format(((r.total||{}).login)||0),r=>((r.total||{}).login)||0],
+  ['Статус',r=>r.blocked?tag('Заблокирован','wn'):tag('Активен','ok'),r=>r.blocked?1:0],
+  ['С нами с',r=>dcell(Date.parse(r.created||'')||0),r=>Date.parse(r.created||'')||0],
+  ['',qaCell,null]],
  users:[
   ['Человек',r=>pcell(r._id,r.name||'Без имени',r.username),r=>r.name||''],
   ['Университет',r=>esc(r.university||'—'),r=>r.university||''],
   ['Откуда',r=>two(r.country,r.hometown_city),r=>r.country||''],
   ['Язык',r=>esc(r.language||'—'),r=>r.language||''],
-  ['Рассылки',reach,r=>r.blocked_bot?2:r.notify_off?1:0],
   ['Объявлений',r=>`<span class="jnum" data-j="listings" data-id="${esc(r.id??r._id)}" title="Показать объявления автора">${ownerN(r._id)||'·'}</span>`,r=>ownerN(r._id)],
   ['Регистрация',r=>dcell(ms(r.first_seen)),r=>ms(r.first_seen)],
-  ['Был(а) в боте',r=>dcell(ms(r.last_seen)),r=>ms(r.last_seen)]],
+  ['Был(а) в боте',r=>dcell(ms(r.last_seen)),r=>ms(r.last_seen)],
+  ['Статус',r=>r.blocked?tag('Заблокирован','wn'):r.bot_blocked?tag('Остановил бота','of'):tag('Активен','ok'),r=>r.blocked?2:r.bot_blocked?1:0],
+  ['',qaCell,null]],
  reviews:[
   ['Автор',r=>pcell(r._id,r.name,r.username),r=>r.name||''],
   ['Отзыв',r=>cut(r.text,150),r=>(r.text||'').length],
@@ -758,30 +786,16 @@ const C={
   ['Цена до',r=>r.price_max>=1e9?'без лимита':`<b class="mono">${eur(r.price_max)}</b>`,r=>+r.price_max||0],
   ['Статус',act,r=>r.active===false?1:0],
   ['Создана',r=>dcell(ms(r.created_at)),r=>ms(r.created_at)],
-  ['',qaCell,null]],
- services:[
-  ['Услуга',r=>two(r.title,catL(r.category)+' · '+kindL(r.kind)),r=>r.title||''],
-  ['Где',r=>r.category==='parcel'&&(r.from||r.to)?esc((r.from||'?')+' → '+(r.to||'?')):esc(r.city||'—'),r=>r.city||r.from||''],
-  ['Цена',r=>+r.price?`<b class="mono">${eur(r.price)}</b>`:'<span class="dim2">договорная</span>',r=>+r.price||0],
-  ['Автор',r=>pcell(r.owner_id,r.name,r.username),r=>r.name||who(r.owner_id)],
-  ['Статус',act,r=>r.active===false?1:0],
-  ['Создано',r=>dcell(ms(r.created_at)),r=>ms(r.created_at)],
-  ['',qaCell,null]],
- meetups:[
-  ['Событие',r=>two(r.title,r.place),r=>r.title||''],
-  ['Когда',r=>evStr(r)+(upcoming(r)?'':'<small>уже прошло</small>'),r=>evDate(r)],
-  ['Город',r=>esc(r.city||'Онлайн / любой'),r=>r.city||''],
-  ['Автор',r=>pcell(r.owner_id,r.name,r.username),r=>r.name||who(r.owner_id)],
-  ['Статус',act,r=>r.active===false?1:0],
-  ['Создано',r=>dcell(ms(r.created_at)),r=>ms(r.created_at)],
   ['',qaCell,null]]};
-const TM={listings:r=>ms(r.created_at),users:r=>ms(r[df]),reviews:r=>ms(r.created_at),subscriptions:r=>ms(r.created_at),services:r=>ms(r.created_at),meetups:r=>ms(r.created_at),activity:e=>e.t};
+const TM={services:r=>ms(r.created_at||r.updated_at),meetups:r=>ms(r.created_at),friends:r=>ms(r.profile_updated_at||r.updated_at),club:r=>Date.parse(r.created||'')||0,listings:r=>ms(r.created_at),users:r=>ms(r[df]),reviews:r=>ms(r.created_at),subscriptions:r=>ms(r.created_at),activity:e=>e.t};
 const FA={
- listings:[['Статус',stT],['Город',r=>r.city],['Тип жилья',r=>r.housing_type],['Размещение',r=>r.room],['Контракт',r=>r.contract]],
- users:[['Университет',r=>r.university],['Страна',r=>r.country],['Родной город',r=>r.hometown_city],['Язык',r=>r.language],['Профиль',r=>r.profile_completed?'Заполнен':'Не заполнен'],['Объявления',r=>ownerN(r._id)?'Есть':'Нет'],['Рассылки',reachL]],
- services:[['Категория',r=>catL(r.category)],['Тип',r=>kindL(r.kind)],['Город',r=>r.city],['Статус',r=>r.active===false?'Скрыто':'Активно']],
- meetups:[['Когда',r=>upcoming(r)?'Предстоящие':'Прошедшие'],['Город',r=>r.city||'Онлайн / любой'],['Статус',r=>r.active===false?'Скрыто':'Активно']],
+ listings:[['Статус',stT],['Дубль',r=>isDup(r)?'Дубль':'Нет'],['Город',r=>r.city],['Тип жилья',r=>r.housing_type],['Размещение',r=>r.room],['Контракт',r=>r.contract]],
+ users:[['Университет',r=>r.university],['Страна',r=>r.country],['Родной город',r=>r.hometown_city],['Язык',r=>r.language],['Профиль',r=>r.profile_completed?'Заполнен':'Не заполнен'],['Объявления',r=>ownerN(r._id)?'Есть':'Нет'],['Статус',r=>r.blocked?'Заблокирован':r.bot_blocked?'Остановил бота':'Активен'],['Напоминания',r=>r.reminders_off?'Выключены':'Включены']],
  reviews:[['Статус',r=>r.active===false?'Скрыто':'Активно']],
+ services:[['Категория',r=>SVCAT[r.category]||r.category],['Тип',r=>({offer:'Предлагает',request:'Ищет'})[r.kind]],['Город',r=>r.city],['Статус',r=>r.active===false?'Скрыто':'Активно']],
+ meetups:[['Город',r=>r.city],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Когда',r=>(Date.parse(r.date||'')||0)<Date.now()-864e5?'Прошло':'Предстоит']],
+ friends:[['Страна',r=>r.country],['Город учёбы',r=>r.study_city],['Статус',r=>r.active===false?'Скрыто':'Активно']],
+ club:[['Статус',r=>r.blocked?'Заблокирован':'Активен'],['Пригласил друзей',r=>(+r.active||0)?'Да':'Нет']],
  subscriptions:[['Город',r=>r.city],['Тип',r=>r.room],['Статус',r=>r.active===false?'Скрыто':'Активно']],
  activity:[['Событие',e=>e.label]]};
 const inR=t=>(!R.from&&!R.to)||(t&&(!R.from||t>=R.from)&&(!R.to||t<=R.to));
@@ -790,6 +804,8 @@ const base=()=>tab==='activity'?EV:(D[tab]||[]);
 /* ───────── лента событий ───────── */
 function buildEv(){
  UM={};(D.users||[]).forEach(u=>{UM[u._id]=u;if(u.id!=null)UM[String(u.id)]=u});EV=[];
+ OWN={};(D.listings||[]).forEach(l=>{const k=String(l.owner_id);OWN[k]=(OWN[k]||0)+1});
+ CLUB={};(D.club||[]).forEach(m=>{CLUB[m._id]=m});
  const add=(t,type,label,uid,col,id,txt,det)=>t&&EV.push({t,type,label,uid,col,id,txt,det});
  (D.users||[]).forEach(u=>{const f=ms(u.first_seen),l=ms(u.last_seen);
   add(f,'new','Новый пользователь',u._id,'users',u._id,'впервые запустил бота');
@@ -797,12 +813,12 @@ function buildEv(){
   add(ms(u.updated_at),'profile','Профиль',u._id,'users',u._id,'сохранил профиль',[u.university,u.hometown_city].filter(Boolean).join(', '))});
  (D.listings||[]).forEach(l=>add(ms(l.created_at),'listing','Объявление',l.owner_id,'listings',l._id,'подал объявление: '+[l.city,'€'+l.price].filter(Boolean).join(', '),stT(l)));
  (D.reviews||[]).forEach(r=>add(ms(r.created_at),'review','Отзыв',r.user_id,'reviews',r._id,'оставил отзыв',(r.text||'').slice(0,120)));
- (D.services||[]).forEach(s=>add(ms(s.created_at),'service','Услуга',s.owner_id,'services',s._id,(s.kind==='request'?'ищет услугу: ':'предлагает услугу: ')+(s.title||''),catL(s.category)));
- (D.meetups||[]).forEach(m=>add(ms(m.created_at),'meetup','Событие',m.owner_id,'meetups',m._id,'создал событие: '+(m.title||''),[m.city,evDate(m).replace('T',' ')].filter(Boolean).join(' · ')));
+ (D.services||[]).forEach(s=>add(ms(s.created_at),'svc','Услуга',s.owner_id,'services',s._id,(s.kind==='request'?'ищет: ':'предлагает: ')+(s.title||''),[SVCAT[s.category],s.city].filter(Boolean).join(' · ')));
+ (D.meetups||[]).forEach(m=>add(ms(m.created_at),'meet','Событие',m.owner_id,'meetups',m._id,'создал событие: '+(m.title||''),[m.date,m.city].filter(Boolean).join(' · ')));
  (D.subscriptions||[]).forEach(s=>add(ms(s.created_at),'sub','Подписка',s.user_id,'subscriptions',s._id,'подписался на поиск: '+[s.city,s.room].filter(Boolean).join(', '),s.price_max>=1e9?'без лимита цены':'до €'+s.price_max));
  EV.sort((a,b)=>b.t-a.t)}
-const TYP={new:'user',start:'bolt',profile:'user',listing:'home',review:'star',sub:'bell',service:'brief',meetup:'cal'};
-const TYPL={new:'Новый пользователь',start:'/start',profile:'Профиль',listing:'Объявление',review:'Отзыв',sub:'Подписка',service:'Услуга',meetup:'Событие'};
+const TYP={new:'user',start:'bolt',profile:'user',listing:'home',review:'star',sub:'bell',svc:'bag',meet:'cal'};
+const TYPL={new:'Новый пользователь',start:'/start',profile:'Профиль',listing:'Объявление',review:'Отзыв',sub:'Подписка',svc:'Услуга',meet:'Событие'};
 
 /* ───────── статистика: помощники ───────── */
 const nIn=(a,f)=>a.filter(r=>inR(ms(f(r)))).length;
@@ -864,11 +880,11 @@ function kpiCards(){const has=id=>!CFG.off.includes(id),out=[];
  if(has('lv'))add('lv','check','Опубликовано',D.listings.filter(x=>x.active&&x.status!=='pending').length,'num','сейчас видны в боте');
  if(has('rv')){const c=cntR(D.reviews,r=>r.created_at);add('rv','star','Отзывы',D.reviews.length,'num',`+${nf.format(c)} ${perLabel()} ${dltHtml(c,cntP(D.reviews,r=>r.created_at))}`,spk(D.reviews,r=>r.created_at))}
  if(has('sb')){const c=cntR(D.subscriptions,r=>r.created_at);add('sb','bell','Подписки на поиск',D.subscriptions.length,'num',`+${nf.format(c)} ${perLabel()} ${dltHtml(c,cntP(D.subscriptions,r=>r.created_at))}`,spk(D.subscriptions,r=>r.created_at))}
- if(has('sv'))add('sv','brief','Услуги',(D.services||[]).filter(x=>x.active!==false).length,'num',`активных · всего ${nf.format((D.services||[]).length)}`);
- if(has('mt'))add('mt','cal','Предстоящие события',(D.meetups||[]).filter(x=>x.active!==false&&upcoming(x)).length,'num',`всего ${nf.format((D.meetups||[]).length)}`);
- if(has('rc')){const n=D.users.filter(u=>!u.blocked_bot&&!u.notify_off&&tidOf(u)).length;add('rc','mega','Получают рассылки',Math.round(n/(D.users.length||1)*100),'pct',`${nf.format(n)} чел. · заблокировали ${nf.format(D.users.filter(u=>u.blocked_bot).length)}`,pgr(n/(D.users.length||1)*100))}
  if(has('pf')){const n=D.users.filter(r=>r.profile_completed).length;add('pf','user','Профиль заполнен',Math.round(n/(D.users.length||1)*100),'pct',`${nf.format(n)} из ${nf.format(D.users.length)}`,pgr(n/(D.users.length||1)*100))}
  if(has('ow')){const n=new Set(D.listings.map(x=>String(x.owner_id))).size;add('ow','home','Подали объявление',Math.round(n/(D.users.length||1)*100),'pct',`${nf.format(n)} чел.`,pgr(n/(D.users.length||1)*100))}
+ if(has('sv')){const c=cntR(D.services||[],r=>r.created_at);add('sv','bag','Услуги и посылки',(D.services||[]).length,'num',`+${nf.format(c)} ${perLabel()}`,spk(D.services||[],r=>r.created_at))}
+ if(has('mt')){const up=(D.meetups||[]).filter(m=>(Date.parse(m.date||'')||0)>=Date.now()-864e5).length;add('mt','cal','События',(D.meetups||[]).length,'num',`${nf.format(up)} предстоит`)}
+ if(has('dp')&&dupExtra())add('dp','copy','Дубли объявлений',dupExtra(),'num','удалить — во вкладке «Модерация»');
  if(has('pr')){const p=D.listings.map(x=>+x.price).filter(Boolean);add('pr','down','Средняя цена',p.length?Math.round(p.reduce((a,b)=>a+b)/p.length):null,'eur',`по ${nf.format(p.length)} объявл.${p.length?` · от ${eur(Math.min(...p))} до ${eur(Math.max(...p))}`:''}`)}
  return out}
 function avgBy(){const m={};(D.listings||[]).forEach(l=>{if(l.city&&+l.price){(m[l.city]=m[l.city]||[]).push(+l.price)}});
@@ -880,7 +896,8 @@ function renderStats(){
  const on=id=>!CFG.off.includes(id);
  const pend=D.listings.filter(x=>x.status==='pending').length;
  let h='';
- if(pend&&on('pe'))h+=`<div class="alert">${ic('alert')}<div><b>${nf.format(pend)} ${pend===1?'объявление ждёт':'объявлений ждут'} модерации</b><small>Проверьте и опубликуйте или скройте их</small></div><button class="btn p" data-go="pend">Проверить</button></div>`;
+ if(pend&&on('pe'))h+=`<div class="alert">${ic('alert')}<div><b>${nf.format(pend)} ${plural(pend,'объявление ждёт','объявления ждут','объявлений ждут')} модерации</b><small>Одобрить или отклонить можно прямо здесь — автор получит уведомление в боте</small></div><button class="btn p" data-gomod="1">Проверить</button></div>`;
+ h=botBanner()+h;
  h+=`<div class="kp">${kpiCards().join('')}</div>`;
  const cards=[];
  if(on('dyn')){const met=DYN.find(m=>m[0]===DYNK);const s=days(met[2](),met[3]);lastDyn=s;
@@ -904,7 +921,7 @@ function renderStats(){
  $$('#st b[data-n]').forEach(anim);
  const ch=$('#st .chart');if(ch)mountChart(ch,lastDyn)}
 /* ───────── настройки (диалог) ───────── */
-const WID=[['u','KPI: Пользователи'],['a','KPI: Входили в бот'],['l','KPI: Объявления'],['pe','KPI: На модерации'],['lv','KPI: Опубликовано'],['rv','KPI: Отзывы'],['sb','KPI: Подписки'],['pf','KPI: Профиль заполнен'],['ow','KPI: Подали объявление'],['pr','KPI: Средняя цена'],['sv','KPI: Услуги'],['mt','KPI: События'],['rc','KPI: Получают рассылки'],['dyn','График динамики'],['st','Статусы (донат)'],['fn','Воронка вовлечённости'],['cc','Города объявлений'],['pc','Цены по городам'],['un','Университеты'],['co','Страны'],['rm','Типы размещения'],['hc','Родные города'],['lg','Языки']];
+const WID=[['u','KPI: Пользователи'],['a','KPI: Входили в бот'],['l','KPI: Объявления'],['pe','KPI: На модерации'],['lv','KPI: Опубликовано'],['rv','KPI: Отзывы'],['sb','KPI: Подписки'],['pf','KPI: Профиль заполнен'],['ow','KPI: Подали объявление'],['pr','KPI: Средняя цена'],['sv','KPI: Услуги'],['mt','KPI: События'],['dp','KPI: Дубли'],['dyn','График динамики'],['st','Статусы (донат)'],['fn','Воронка вовлечённости'],['cc','Города объявлений'],['pc','Цены по городам'],['un','Университеты'],['co','Страны'],['rm','Типы размещения'],['hc','Родные города'],['lg','Языки']];
 const seg=(k,v,label)=>`<button data-k="${k}" data-v="${v}" class="${String(CFG[k])===String(v)?'on':''}">${label}</button>`;
 function settings(){const d=$('#cw');d.className='set';
  d.innerHTML=`<h2>Настройки</h2>
@@ -942,7 +959,7 @@ function settings(){const d=$('#cw');d.className='set';
 /* ───────── фильтры ───────── */
 function buildFilters(){const n=Object.values(F).filter(Boolean).length;
  $('#fb').textContent='Фильтры'+(n?` · ${n}`:'');$('#fb').classList.toggle('hasn',n>0);
- if(CUSTOM[tab])return;
+ if(tab==='stats')return;
  const fa=FA[tab]||[],b2=base();
  let html=`<div class="fphead"><b>${ic('filter')}Фильтры${n?` · ${n}`:''}</b><span class="sp"></span><button class="btn ghost" id="fsave">${ic('plus')}Сохранить вид</button><button class="ico" id="fpx" aria-label="Закрыть">${ic('x')}</button></div>`;
  html+=fa.map(([nm,f])=>{const m={};b2.forEach(r=>{const v=f(r);if(v!=null&&v!=='')m[v]=(m[v]||0)+1});
@@ -952,7 +969,7 @@ function buildFilters(){const n=Object.values(F).filter(Boolean).length;
  $('#fp').innerHTML=html}
 
 /* ───────── сохранённые виды ───────── */
-function renderSv(){const el=$('#sv');if(CUSTOM[tab]){el.classList.add('hide');return}
+function renderSv(){const el=$('#sv');if(tab==='stats'){el.classList.add('hide');return}
  const vs=VIEWS.filter(v=>v.tab===tab);
  const canSave=!!(q||Object.values(F).some(Boolean)||R.from||R.to);
  el.classList.toggle('hide',!vs.length&&!canSave);
@@ -1025,13 +1042,12 @@ function setChip(k){
 
 /* ───────── навигация ───────── */
 function nav(){const pend=(D.listings||[]).filter(x=>x.status==='pending').length;
- const run=JOBS.filter(j=>j.type==='broadcast'&&['new','running'].includes(j.status)).length;
- const cnt2=k2=>k2==='activity'?EV.length:k2==='moderation'?pend:k2==='broadcast'?(run||''):k2==='reminders'?'':((D[k2]||[]).length);
- const NG=[['Аналитика',['stats','activity']],['Управление',['moderation','listings','users','services','meetups','reviews','subscriptions']],['Связь',['broadcast','reminders']]];
+ const cnt2=k2=>k2==='stats'?'':k2==='activity'?EV.length:k2==='mod'?pend:k2==='bcast'?(D.bcasts||[]).filter(b=>['queued','sending'].includes(b.status)).length:k2==='sys'?(botOnline()?'●':'!'):['remind'].includes(k2)?'':((D[k2]||[]).length);
+ const NG=[['Аналитика',['stats','activity']],['Модерация',['mod','listings','services','meetups','reviews']],['Люди',['users','friends','club','subscriptions']],['Связь',['bcast','remind']],['Система',['sys']]];
  $('#nav').innerHTML=`<div class="brand"><span class="logo">${ic('home')}</span><div><b>Italy Housing</b><small>CRM · панель админа</small></div></div>`
  +NG.map(([g,ks])=>`<div class="ng">${g}</div>`+ks.map(k2=>{const t3=TABS.find(t=>t[0]===k2);
-  const v=cnt2(k2),w=(k2==='moderation'&&pend)||(k2==='broadcast'&&run);
-  return `<button class="ni ${k2===tab?'on':''}" data-t="${k2}"${w?' data-warn="1"':''}>${ic(t3[1])}${t3[2]}${v===''?'':`<span class="n${w?' warn':''}">${nf.format(v)}</span>`}</button>`}).join('')).join('')
+  const c3=cnt2(k2),warn=(k2==='mod'&&pend)||(k2==='sys'&&!botOnline());
+  return `<button class="ni ${k2===tab?'on':''}" data-t="${k2}"${warn?' data-warn="1"':''}>${ic(t3[1])}${t3[2]}${c3===''||c3===0&&k2==='bcast'?'':`<span class="n${warn?' warn':''}">${typeof c3==='number'?nf.format(c3):c3}</span>`}</button>`}).join('')).join('')
  +`<div class="sfoot"><div class="who"><b>${esc(auth&&auth.currentUser?auth.currentUser.email:'Администратор')}</b><small>Полный доступ</small></div><button class="ico" id="lo" title="Выйти" aria-label="Выйти">${ic('out')}</button></div>`}
 
 /* ───────── отрисовка ───────── */
@@ -1048,16 +1064,14 @@ function render(){
  $('#skel').classList.add('hide');
  $('#ttl').textContent=TABS.find(t=>t[0]===tab)[2];
  chipsR();renderSv();
- const isC=!!CUSTOM[tab],quiet=tab==='broadcast'||tab==='reminders';
- $('.tools').classList.toggle('hide',quiet);
- $('#ch').classList.toggle('hide',tab==='moderation');$('.dates').classList.toggle('hide',tab==='moderation');
- $('#qw').classList.toggle('hide',tab==='stats');$('#fb').classList.toggle('hide',isC);
- $('#csvb').classList.toggle('hide',isC||tab==='activity');
- if(WARN.length&&!render._w){render._w=1;toast('Нет доступа к: '+WARN.join(', ')+' — добавьте правила Firestore (см. инструкцию)',{dur:8000})}
+ const isS=CUSTOM.includes(tab);
+ $('.tools').classList.toggle('hide',isS&&tab!=='stats');
+ $('#qw').classList.toggle('hide',isS);$('#fb').classList.toggle('hide',isS);
+ $('#csvb').classList.toggle('hide',isS||tab==='activity');
  $('#dfl').classList.toggle('hide',tab!=='users');
  $('#fp').classList.add('hide');
  ['st','ls','fd'].forEach(k=>$('#'+k).classList.add('hide'));$('#em').classList.add('hide');$('#more').classList.add('hide');
- if(isC){$('#st').classList.remove('hide');CUSTOM[tab]();barU();syncHash();return}
+ if(isS){$('#st').classList.remove('hide');({stats:renderStats,mod:renderMod,bcast:renderBcast,remind:renderRemind,sys:renderSys})[tab]();barU();syncHash();return}
  view=sortRows(rows());const part=view.slice(0,lim);
  if(!view.length){showEmpty();barU();syncHash();return}
  if(tab==='activity'){$('#fd').classList.remove('hide');feedR(part)}
@@ -1081,19 +1095,18 @@ function tableR(part){const cols=C[tab],s=SORT[tab];
  $('#tb').innerHTML=part.map(r=>'<tr data-id="'+esc(r._id)+'" tabindex="0"><td class="ckc" data-l=""><input type="checkbox" class="ck" '+(sel.has(r._id)?'checked':'')+' aria-label="Выбрать"></td>'+cols.map((c,i)=>{
   const isQa=i===cols.length-1&&!c[0];
   return `<td class="${!c[0]?(isQa?'qa':'raw'):''}" data-l="${c[0]||(isQa?'Действия':'')}">${c[1](r)}</td>`}).join('')+'</tr>').join('')}
-function barU(){const can=!CUSTOM[tab]&&tab!=='activity';
+function barU(){const can=!CUSTOM.includes(tab)&&!['activity','club'].includes(tab);
  const n=can?[...sel].filter(id=>(D[tab]||[]).some(r=>r._id===id)).length:0;
  $('#bar').classList.toggle('hide',!n);
  if(!n)return;
  $('#bc').textContent='Выбрано: '+nf.format(n);
- const act2=['listings','reviews','subscriptions','services','meetups'].includes(tab);
- $('#ba').classList.toggle('hide',!act2);$('#bh').classList.toggle('hide',!act2);
- $('#ba').textContent=tab==='listings'?'Опубликовать':'Показать';
+ const actOk=['listings','reviews','subscriptions','services','meetups','friends'].includes(tab);
+ $('#ba').classList.toggle('hide',!actOk);$('#bh').classList.toggle('hide',!actOk);
  const a=$('#all');
  if(a){const v=view.filter(r=>sel.has(r._id)).length;a.checked=v>0&&v===view.length;a.indeterminate=v>0&&v<view.length}}
 
 /* ───────── карточка записи ───────── */
-const FL={title:'Название',category:'Категория',kind:'Тип',place:'Место',date:'Дата',link:'Ссылка',contact:'Контакт',from:'Откуда',to:'Куда',notify_off:'Напоминания выключены',blocked_bot:'Заблокировал бота',source:'Источник',phone:'Телефон',whatsapp:'WhatsApp',description:'Описание',deposit:'Депозит, €',available_from:'Свободно с',study_city:'Город учёбы',mod_send_failed:'Не дошло в чат модерации',approved_at:'Одобрено',approved_by:'Кем одобрено',_id:'ID',id:'Telegram ID',name:'Имя',username:'Username',city:'Город',price:'Цена, €',address:'Адрес',housing_type:'Тип жилья',room:'Размещение',contract:'Контракт',status:'Статус',active:'Активно',owner_id:'ID автора',created_at:'Создано',updated_at:'Обновлено',first_seen:'Регистрация',last_seen:'Был(а) в боте',profile_completed:'Профиль заполнен',university:'Университет',country:'Страна',hometown_city:'Родной город',language:'Язык',user_id:'ID пользователя',text:'Текст',price_max:'Цена до, €'};
+const FL={blocked:'Заблокирован',bot_blocked:'Остановил бота',reminders_off:'Напоминания выкл.',last_reminder_at:'Последнее напоминание',study_city:'Город учёбы',title:'Название',kind:'Тип',category:'Категория',date:'Дата',place:'Место',link:'Ссылка',xp:'Монеты',mod_send_failed:'Не дошло в модерацию',source:'Источник',_id:'ID',id:'Telegram ID',name:'Имя',username:'Username',city:'Город',price:'Цена, €',address:'Адрес',housing_type:'Тип жилья',room:'Размещение',contract:'Контракт',status:'Статус',active:'Активно',owner_id:'ID автора',created_at:'Создано',updated_at:'Обновлено',first_seen:'Регистрация',last_seen:'Был(а) в боте',profile_completed:'Профиль заполнен',university:'Университет',country:'Страна',hometown_city:'Родной город',language:'Язык',user_id:'ID пользователя',text:'Текст',price_max:'Цена до, €'};
 function fmtVal(k,v){
  if(typeof v==='boolean')return v?'<b>Да</b>':'Нет';
  if(k==='price')return eur(v);
@@ -1105,22 +1118,25 @@ function fmtVal(k,v){
  return esc(v??'—')}
 function detail(col,id){const r=(D[col]||[]).find(x=>String(x._id)===String(id));if(!r)return;
  const dr=$('#dr'),isU=col==='users',isL=col==='listings';
- const title=isU?(r.name||'Без имени'):isL?[r.city,r.address].filter(Boolean).join(', '):col==='subscriptions'?who(r.user_id):(r.title||r.name||String(r.text||'').slice(0,60)||r._id);
- const sub=isU?[(r.username?'@'+r.username:''),(r.id?'id '+r.id:'id '+r._id),reachL(r)].filter(Boolean).join(' · '):isL?[stT(r),eur(r.price)].filter(Boolean).join(' · '):col==='services'?catL(r.category)+' · '+kindL(r.kind):col==='meetups'?evDate(r).replace('T',' '):'';
- const head=isU?avat(title,r._id):(isL&&r.photo_urls&&r.photo_urls[0]?`<img class="dav" src="${esc(r.photo_urls[0])}" referrerpolicy="no-referrer" alt="">`:`<span class="dav2">${ic(isL?'home':col==='subscriptions'?'bell':col==='services'?'brief':col==='meetups'?'cal':'star')}</span>`);
- const ph=(r.photo_urls||[]).map(u=>`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" alt="">`).join('');
+ const title=isU?(r.name||'Без имени'):isL?[r.city,r.address].filter(Boolean).join(', '):col==='subscriptions'?who(r.user_id):col==='club'?who(r._id):(r.title||r.name||cut(r.text,60)||r._id);
+ const sub=isU?[(r.username?'@'+r.username:''),(r.id?'id '+r.id:'id '+r._id)].filter(Boolean).join(' · '):isL?[stT(r),eur(r.price)].filter(Boolean).join(' · '):'';
+ const head=isU?avat(title,r._id):(isL&&r.photo_urls&&r.photo_urls[0]?`<img class="dav" src="${esc(r.photo_urls[0])}" referrerpolicy="no-referrer" alt="">`:`<span class="dav2">${ic(isL?'home':col==='subscriptions'?'bell':'star')}</span>`);
+ const ph=(r.photo_urls||r.photos||[]).filter(u2=>/^https?:/.test(u2)).map(u=>`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" alt="">`).join('');
  const fields=Object.entries(r).filter(([k])=>!['_id','photo_urls','photos','photo_file_ids'].includes(k)).sort((a,b)=>(FL[a[0]]||a[0]).localeCompare(FL[b[0]]||b[0],'ru')).map(([k,v])=>`<div class="fr"><dt>${esc(FL[k]||k)}</dt><dd>${fmtVal(k,v)}</dd></div>`).join('');
  const mine=isU?EV.filter(e=>String(e.uid)===String(id)).slice(0,15):[];
- const jumps=isU?(()=>{const tid=String(r.id??r._id);return [['listings','Объявления',(D.listings||[]).filter(l=>String(l.owner_id)===tid).length],['reviews','Отзывы',(D.reviews||[]).filter(x=>String(x.user_id)===tid).length],['subscriptions','Подписки',(D.subscriptions||[]).filter(x=>String(x.user_id)===tid).length],['services','Услуги',(D.services||[]).filter(x=>String(x.owner_id)===tid).length],['meetups','События',(D.meetups||[]).filter(x=>String(x.owner_id)===tid).length]].filter(j=>j[2])})():[];
+ const jumps=isU?(()=>{const tid=String(r.id??r._id);return [['listings','Объявления',(D.listings||[]).filter(l=>String(l.owner_id)===tid).length],['services','Услуги',(D.services||[]).filter(x=>String(x.owner_id)===tid).length],['meetups','События',(D.meetups||[]).filter(x=>String(x.owner_id)===tid).length],['reviews','Отзывы',(D.reviews||[]).filter(x=>String(x.user_id)===tid||String(x._id)===tid).length],['subscriptions','Подписки',(D.subscriptions||[]).filter(x=>String(x.user_id)===tid).length],['club','Клуб',CLUB[tid]?1:0]].filter(j=>j[2])})():[];
  const tg=isU&&r.username?`<a class="btn" target="_blank" rel="noopener" href="https://t.me/${esc(r.username)}">${ic('send')}Telegram</a>`:'';
- const pendL=isL&&r.status==='pending';
- const showBtn=pendL?`<button class="btn p" data-a="ap">${ic('check')}Одобрить</button><button class="btn" data-a="rj">${ic('x')}Отклонить</button><button class="btn" data-a="rs" title="Заново отправить в чат модерации">${ic('send')}В чат</button>`
-  :!isU&&r.active!==true?`<button class="btn p" data-a="on">${isL?'Опубликовать':'Показать'}</button>`:'';
- const uBtn=isU&&tidOf(r)?`<button class="btn p" data-a="msg">${ic('msg')}Написать от бота</button><button class="btn" data-a="${r.notify_off?'non':'noff'}">${ic('bell')}${r.notify_off?'Включить напоминания':'Отключить напоминания'}</button>`:'';
- const hideBtn=!isU&&r.active!==false&&r.active!==undefined?`<button class="btn" data-a="off">${ic('eyeOff')}Скрыть</button>`:'';
+ const isC=col==='club';
+ const showBtn=!isU&&!isC&&!(isL&&r.status==='pending')&&r.active!==true?`<button class="btn p" data-a="on">${isL?'Опубликовать':'Показать'}</button>`:'';
+ const hideBtn=!isU&&!isC&&!(isL&&r.status==='pending')&&r.active!==false&&r.active!==undefined?`<button class="btn" data-a="off">${ic('eyeOff')}Скрыть</button>`:'';
+ const uid=isU?String(r.id??r._id):isC?String(r._id):'';const uu=UM[uid]||{},cm=CLUB[uid];
+ const extra=(isL&&r.status==='pending'?`<button class="btn p" data-la="listing.approve">${ic('check')}Одобрить</button><button class="btn" data-la="listing.reject">${ic('x')}Отклонить</button>`:'')
+  +(isL?`<button class="btn" data-la="listing.resend" title="Отправить в чат модерации ещё раз">${ic('ref')}В модерацию</button>`:'')
+  +(uid?`<button class="btn" data-ua="msg">${ic('msg')}Написать</button>${cm?`<button class="btn" data-ua="coins">${ic('coin')}Монеты</button>`:''}<button class="btn" data-ua="${uu.blocked?'unblock':'block'}">${ic('ban')}${uu.blocked?'Разблокировать':'Заблокировать'}</button><button class="btn" data-ua="remtest" title="Прислать этому человеку пример напоминания">${ic('bell')}Напоминание</button>`:'');
+ const chips=uid?`<div class="ucard">${uu.blocked?'<span class="chipx bad">Заблокирован в CRM</span>':''}${uu.bot_blocked?'<span class="chipx wn">Остановил бота</span>':''}${uu.reminders_off?'<span class="chipx">Напоминания выключены</span>':''}<span class="chipx">${uu.language==='en'?'English':'Русский'}</span>${cm?`<span class="chipx ok">${ic('coin')}${nf.format(+cm.xp||0)} монет</span>`:''}</div>`:'';
  dr.innerHTML=`<div class="dh">${head}<div class="tt"><h3>${esc(title)}</h3><small>${esc(sub||col)}</small></div><button class="ico" id="dx" aria-label="Закрыть">${ic('x')}</button></div>
- <div class="dacts">${showBtn}${uBtn}${hideBtn}${tg}<button class="btn" data-cp="${esc(r._id)}">${ic('copy')}ID</button><button class="btn d" data-a="del">${ic('trash')}Удалить</button></div>
- <div class="dbody">${jumps.length?`<div class="jump">${jumps.map(j=>`<button class="btn" data-jc="${j[0]}" data-jid="${esc(id)}">${ic('ext')}${j[1]} · ${j[2]}</button>`).join('')}</div>`:''}${ph?`<div class="ph">${ph}</div>`:''}
+ <div class="dacts">${extra}${showBtn}${hideBtn}${tg}<button class="btn" data-cp="${esc(r._id)}">${ic('copy')}ID</button>${isC?'':`<button class="btn d" data-a="del">${ic('trash')}Удалить</button>`}</div>
+ <div class="dbody">${chips}${jumps.length?`<div class="jump">${jumps.map(j=>`<button class="btn" data-jc="${j[0]}" data-jid="${esc(id)}">${ic('ext')}${j[1]} · ${j[2]}</button>`).join('')}</div>`:''}${ph?`<div class="ph">${ph}</div>`:''}
  <h4 class="dsec">Все поля</h4><dl class="fields">${fields}</dl>
  ${mine.length?`<h4 class="dsec">Последние действия</h4>${mine.map(e=>`<div class="ev static"><span class="eic ${e.type}">${ic(TYP[e.type])}</span><div><b>${esc(TYPL[e.type])}</b><small>${esc(e.txt)}${e.det?` — ${esc(e.det)}`:''}</small></div><time>${esc(ago(e.t))}</time></div>`).join('')}`:''}</div>`;
  dr.dataset.id=id;dr.dataset.col=col;dr.classList.remove('hide');
@@ -1135,12 +1151,16 @@ function searchRecs(s){const out=[];const push=(col,id,t,sub2)=>{if(t&&t.toLower
  (D.users||[]).forEach(u=>push('users',u._id,[u.name,u.username].filter(Boolean).join(' '),[u.university,u.country].filter(Boolean).join(', ')));
  (D.listings||[]).forEach(l=>push('listings',l._id,[l.city,l.address].filter(Boolean).join(', '),(l.price!=null?'€'+l.price:'')+' · '+who(l.owner_id)));
  (D.reviews||[]).forEach(r=>push('reviews',r._id,cut(r.text,60),r.name||''));
+ (D.services||[]).forEach(x=>push('services',x._id,x.title||'',[SVCAT[x.category],x.city,who(x.owner_id)].filter(Boolean).join(' · ')));
+ (D.meetups||[]).forEach(x=>push('meetups',x._id,x.title||'',[x.date,x.city].filter(Boolean).join(' · ')));
  (D.subscriptions||[]).forEach(x=>push('subscriptions',x._id,[x.city,x.room].filter(Boolean).join(', '),'подписка · '+who(x.user_id)));
  return out.sort((a,b)=>b.sc-a.sc).slice(0,8)}
 function palData(qy){const s=(qy||'').trim().toLowerCase();
  const acts=[];
  TABS.forEach(([k,i2,n2])=>acts.push({ic:i2,t:n2,s:'Раздел',run:()=>go(k)}));
  acts.push({ic:'ref',t:'Обновить данные',s:'Действие',run:()=>load()});
+ acts.push({ic:'send',t:'Новая рассылка',s:'Действие',run:()=>go('bcast')});
+ if(dupExtra())acts.push({ic:'trash',t:'Удалить дубли объявлений ('+dupExtra()+')',s:'Действие',run:cleanDups});
  acts.push({ic:'down',t:'Экспорт CSV (текущий вид)',s:'Действие',run:exportCSV});
  acts.push({ic:'save',t:'Резервная копия JSON',s:'Действие',run:exportJSON});
  acts.push({ic:'sun',t:'Сменить тему',s:'Действие',run:cycleTheme});
@@ -1149,8 +1169,8 @@ function palData(qy){const s=(qy||'').trim().toLowerCase();
  const f2=acts.filter(i=>!s||(i.t+' '+i.s).toLowerCase().includes(s));
  const recs=s?searchRecs(s):[];
  return{acts:f2,recs}}
-const COLIC={listings:'home',users:'user',reviews:'star',subscriptions:'bell'};
-const COLL={listings:'Объявление',users:'Человек',reviews:'Отзыв',subscriptions:'Подписка'};
+const COLIC={listings:'home',users:'user',reviews:'star',subscriptions:'bell',services:'bag',meetups:'cal',friends:'user',club:'coin'};
+const COLL={listings:'Объявление',users:'Человек',reviews:'Отзыв',subscriptions:'Подписка',services:'Услуга',meetups:'Событие',friends:'Анкета',club:'Клуб'};
 function renderPal(){const{acts,recs}=palData($('#pi').value);
  PALS=[...acts,...recs];PALI=0;
  const pit=(it,i2)=>`<div class="pit ${i2===PALI?'on':''}" data-pi="${i2}">${ic(it.ic||COLIC[it.col])}<div class="pt"><b>${esc(it.t)}</b>${it.s?`<small>${esc(it.s)}</small>`:''}</div><span class="pk">↵</span></div>`;
@@ -1169,16 +1189,18 @@ async function snapshot(col,ids,cascade){const out=[];
   if(col==='users'&&cascade){
    await grab(fdb.collection('users').doc(id));
    if(/^\d+$/.test(id)){
-    for(const[c2,f2]of[['listings','owner_id'],['reviews','user_id'],['subscriptions','user_id'],['si2_services','owner_id'],['si2_meetups','owner_id']]){
+    for(const[c2,f2]of[['listings','owner_id'],['reviews','user_id'],['subscriptions','user_id']]){
      const qr=await fdb.collection(c2).where(f2,'==',Number(id)).get();
      qr.docs.forEach(d2=>out.push({ref:d2.ref,data:d2.data()}))}}
-   await grab(fdb.collection('friend_profiles').doc(id))}
-  else await grab(fdb.collection(cn(col)).doc(id))}
+   await grab(fdb.collection('friend_profiles').doc(id));
+   await grab(fdb.collection('si2_users').doc(id));await grab(fdb.collection('si2_ranking').doc(id));
+   for(const c2 of['si2_services','si2_meetups']){const qr=await fdb.collection(c2).where('owner_id','==',Number(id)).get();qr.docs.forEach(d2=>out.push({ref:d2.ref,data:d2.data()}))}}
+  else await grab(fdb.collection(COLS[col]||col).doc(id))}
  return out}
 function ask(col,ids){return new Promise(res=>{const n=ids.length,d=$('#cf');d.className='dg';
- const info={listings:'Объявление пропадёт из бота и мини-приложения, его карточка уберётся из чата модерации. Автор уведомления не получит.',services:'Услуга пропадёт из мини-приложения.',meetups:'Событие пропадёт из мини-приложения.',users:'Удалится профиль пользователя. Если он снова нажмёт /start, профиль создастся заново.',reviews:'Отзыв пропадёт из мини-приложения.',subscriptions:'Подписка на поиск будет отменена.'}[col]||'Запись будет удалена.';
+ const info={services:'Услуга пропадёт из ленты.',meetups:'Событие пропадёт из календаря.',friends:'Анкета пропадёт из поиска друзей.',listings:'Объявление пропадёт из бота и мини-приложения, его сообщения в чате модерации бот удалит.',users:'Удалится профиль пользователя. Если он снова нажмёт /start, профиль создастся заново.',reviews:'Отзыв пропадёт из мини-приложения.',subscriptions:'Подписка на поиск будет отменена.'}[col]||'Запись будет удалена.';
  const lc=col==='users'?ids.reduce((a,i)=>a+ownerN(i),0):0;
- d.innerHTML=`<h2>Удалить ${n>1?nf.format(n)+' записей':'запись'}?</h2><p>${info} Это нельзя отменить.</p>${col==='users'?`<label class="ckl"><input type="checkbox" id="cas" checked> Удалить также: объявления (${lc}), услуги, события, анкету друга, отзывы, подписки</label>`:''}<div id="tw"></div><div class="row"><button id="no">Отмена</button><button class="btn d" id="yes">Удалить</button></div>`;
+ d.innerHTML=`<h2>Удалить ${n>1?nf.format(n)+' записей':'запись'}?</h2><p>${info} Это нельзя отменить.</p>${col==='users'?`<label class="ckl"><input type="checkbox" id="cas" checked> Удалить также: объявления (${lc}), услуги, события, анкету друга, клуб и монеты, отзывы, подписки</label>`:''}<div id="tw"></div><div class="row"><button id="no">Отмена</button><button class="btn d" id="yes">Удалить</button></div>`;
  const need=()=>n>1||(col==='users'&&d.querySelector('#cas')&&d.querySelector('#cas').checked);
  const sync=()=>{const w=d.querySelector('#tw');
   if(need()){if(!w.innerHTML)w.innerHTML='<p>Для подтверждения введите <b>УДАЛИТЬ</b></p><input type="text" id="tp" autocomplete="off" style="width:100%">';
@@ -1192,243 +1214,33 @@ function ask(col,ids){return new Promise(res=>{const n=ids.length,d=$('#cf');d.c
 async function doDelete(col,ids){if(busy)return;const o=await ask(col,ids);if(!o)return;busy=true;
  try{const snap=await snapshot(col,ids,!!o.cascade);
   if(!snap.length){toast('Записи уже не существуют');await load();return}
-  const batch=fdb.batch();snap.forEach(s=>batch.delete(s.ref));await batch.commit();
-  const mods=snap.filter(s=>s.ref.parent.id==='listings'&&s.data.mod_chat_id).map(s=>({chat_id:s.data.mod_chat_id,ids:[s.data.mod_info_msg_id,...(s.data.mod_photo_msg_ids||[])].filter(Boolean)})).filter(m=>m.ids.length);
-  if(mods.length)job('cleanup_mod',{items:mods},{wait:false}).catch(()=>{});
+  for(let i=0;i<snap.length;i+=450){const batch=fdb.batch();snap.slice(i,i+450).forEach(s=>batch.delete(s.ref));await batch.commit()}
+  // сообщения удалённых объявлений в чате модерации убирает бот
+  snap.filter(s=>s.ref.parent.id==='listings'&&s.data.mod_chat_id).forEach(s=>botAct('mod.cleanup',{mod_chat_id:s.data.mod_chat_id,mod_info_msg_id:s.data.mod_info_msg_id||null,mod_photo_msg_ids:s.data.mod_photo_msg_ids||[]},{wait:false}));
   ids.forEach(i=>sel.delete(i));closeDr();
   toast(`Удалено: ${nf.format(snap.length)}`,{label:'Отменить',dur:9000,run:async()=>{
-   try{const b2=fdb.batch();snap.forEach(s=>b2.set(s.ref,s.data));await b2.commit();toast('Восстановлено');await load()}
+   try{for(let i=0;i<snap.length;i+=450){const b2=fdb.batch();snap.slice(i,i+450).forEach(s=>b2.set(s.ref,s.data));await b2.commit()}toast('Восстановлено');await load()}
    catch(e){toast(ERRM[e.code]||e.message)}}});
   await load()}
  catch(e){toast(ERRM[e.code]||e.message)}
  finally{busy=false}}
-async function setActive(col,ids,on){if(busy)return;
- if(col==='listings'&&on){const pend=ids.filter(id=>((D.listings||[]).find(x=>x._id===id)||{}).status==='pending');
-  if(pend.length){await modAct('approve',pend);ids=ids.filter(i=>!pend.includes(i));if(!ids.length)return}}
- busy=true;
- try{await api('active',{col,ids,on});
-  toast(on?(col==='listings'?'Опубликовано':'Показано'):'Скрыто');
+async function setActive(col,ids,on){if(busy)return;busy=true;
+ try{const res=await api('active',{col,ids,on});
+  if(res&&res.results){const r0=res.results;if(r0.length===1)actToast(r0[0]);else{const d2=r0.filter(r=>r.status==='done').length;toast(`Готово ${d2} из ${r0.length}`+(d2<r0.length?' — остальное бот сделает, когда будет онлайн':''))}}
+  else toast(on?'Показано':'Скрыто');
   sel.clear();closeDr();await load()}
  catch(e){toast(ERRM[e.code]||e.message)}
  finally{busy=false}}
-
-/* ───────── модерация ───────── */
-const MBUSY=new Set();
-const JOBN={approve:'Одобрено',reject:'Отклонено',delete_listing:'Удалено',resend:'Отправлено в чат модерации'};
-async function modAct(type,ids,extra={}){if(!ids.length)return;
- ids.forEach(i=>MBUSY.add(i));if(tab==='moderation')renderMod();
- try{const r=await job(type,{ids,...extra});
-  const ok=r.ok||0,al=r.already||0,miss=(r.missing||0)+(r.skipped||0);
-  toast(`${JOBN[type]}: ${nf.format(ok)}`+(al?` · уже было: ${al}`:'')+(miss?` · пропущено: ${miss}`:''));
-  sel.clear();closeDr()}
- catch(e){toast(e.message,{dur:6000})}
- finally{ids.forEach(i=>MBUSY.delete(i));await load()}}
-function confirmAsk(title,text,btn,typed){return new Promise(res=>{const d=$('#cw');d.className=typed?'dg':'';
- d.innerHTML=`<h2>${esc(title)}</h2><p>${esc(text)}</p>${typed?`<p>Для подтверждения введите <b>${esc(typed)}</b></p><input type="text" id="cft" autocomplete="off">`:''}<div class="row"><button class="btn" id="cfn">Отмена</button><button class="btn ${typed?'d':'p'}" id="cfy" ${typed?'disabled':''}>${esc(btn)}</button></div>`;
- let out=false;const t=d.querySelector('#cft');
- if(t){t.oninput=()=>{d.querySelector('#cfy').disabled=t.value.trim().toUpperCase()!==typed};setTimeout(()=>t.focus(),30)}
- d.querySelector('#cfn').onclick=()=>d.close();
- d.querySelector('#cfy').onclick=()=>{out=true;d.close()};
- d.onclose=()=>{d.onclose=null;res(out)};
- if(!d.open)d.showModal()})}
-const QREASONS=['Нет реальных фото жилья','Не хватает информации','Цена указана неверно','Дубликат объявления','Подозрение на мошенничество','Это не жильё в Италии'];
-function rejectAsk(ids){const d=$('#cw');d.className='dg';
- d.innerHTML=`<h2>Отклонить ${ids.length>1?nf.format(ids.length)+' объявлений':'объявление'}?</h2><p>Объявление удалится, его карточка уберётся из чата модерации. Автор получит причину на своём языке.</p>
- <div class="qr">${QREASONS.map(r=>`<button type="button" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>
- <textarea id="rjr" maxlength="500" placeholder="Причина (её увидит автор)"></textarea>
- <label class="ckl"><input type="checkbox" id="rjn" checked> Сообщить автору</label>
- <div class="row"><button class="btn" id="rjc">Отмена</button><button class="btn d" id="rjy">Отклонить</button></div>`;
- const ta=d.querySelector('#rjr');
- d.querySelector('.qr').onclick=e=>{const b=e.target.closest('[data-q]');if(b){ta.value=b.dataset.q;ta.focus()}};
- d.querySelector('#rjc').onclick=()=>d.close();
- d.querySelector('#rjy').onclick=()=>{const reason=ta.value.trim(),notify=d.querySelector('#rjn').checked;
-  if(notify&&!reason){ta.focus();toast('Напишите причину или снимите галочку «Сообщить автору»');return}
-  d.close();modAct('reject',ids,{reason,notify})};
- if(!d.open)d.showModal();setTimeout(()=>ta.focus(),30)}
-function msgAsk(userId){const u=(D.users||[]).find(x=>String(x._id)===String(userId));if(!u)return;const d=$('#cw');d.className='';
- const lg=u.language==='en'?'английском':'русском';
- d.innerHTML=`<h2>Сообщение для ${esc(u.name||'пользователя')}</h2><p>Придёт от бота в Telegram. Язык пользователя — ${lg}, пишите на нём. Можно **жирный** и __курсив__.</p>
- ${u.blocked_bot?'<p style="color:var(--bad)">Похоже, человек заблокировал бота — сообщение может не дойти.</p>':''}
- <textarea id="mtx" maxlength="4000" placeholder="Текст сообщения"></textarea>
- <div class="row"><button class="btn" id="mc">Отмена</button><button class="btn p" id="ms" disabled>${ic('send')}Отправить</button></div>`;
- const ta=d.querySelector('#mtx'),sb=d.querySelector('#ms');
- ta.oninput=()=>sb.disabled=!ta.value.trim();
- d.querySelector('#mc').onclick=()=>d.close();
- sb.onclick=async()=>{sb.disabled=true;sb.textContent='Отправляю…';
-  try{await job('message',{user_id:tidOf(u),text:ta.value.trim()});d.close();toast('Сообщение доставлено')}
-  catch(e){toast(e.message,{dur:6000});sb.disabled=false;sb.innerHTML=ic('send')+'Отправить'}};
- if(!d.open)d.showModal();setTimeout(()=>ta.focus(),30)}
-async function setNotify(id,off){try{await fdb.collection('users').doc(id).update({notify_off:off});toast(off?'Напоминания отключены':'Напоминания включены');await load();detail('users',id)}
- catch(e){toast(ERRM[e.code]||e.message)}}
-function mcard(r){
- const ph=(r.photo_urls||r.photos||[]).filter(u=>/^https:\/\//.test(u)).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" alt=""></a>`).join('');
- const chips=[r.housing_type,r.room,r.price_type==='person'?'цена за человека':'',r.gender==='male'?'только парни':r.gender==='female'?'только девушки':'',r.contract,r.source==='mini_app'?'с сайта':'из бота'].filter(Boolean).map(t=>tag(t,'of')).join('')
-  +(r.mod_send_failed?tag('не дошло в чат модерации','bd'):!r.mod_info_msg_id?tag('нет в чате модерации','wn'):'')
-  +(ownerN(r.owner_id)>1?tag(ownerN(r.owner_id)+' объявл. у автора','bl'):'');
- return `<div class="mc${MBUSY.has(r._id)?' busy':''}" data-id="${esc(r._id)}">${ph?`<div class="ph">${ph}</div>`:''}<div class="mcb">
- <div class="mct"><b>${esc(r.city||'—')}</b><span class="mcp">${eur(r.price)}${r.price_type==='person'?'<small class="dim2"> /чел.</small>':''}</span></div>
- <div class="dim2">${esc(r.address||'')}</div>
- <div class="mcm">${chips}</div>
- <div class="dim2">Свободно с ${esc(r.available_from||'—')} · депозит ${eur(r.deposit)} · ${r.included?'всё включено':'расходы отдельно'+(r.extra_costs?': '+esc(r.extra_costs):'')}</div>
- <div class="mcd">${esc(r.description||'')}</div>
- <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap">${pcell(r.owner_id,null,r.username)}<span class="dim2">${esc(r.phone||'')}${r.whatsapp?' · WA '+esc(r.whatsapp):''}${ms(r.created_at)?' · '+esc(ago(ms(r.created_at))):''}</span></div>
- </div><div class="mca"><button class="btn p" data-m="approve">${ic('check')}Одобрить</button><button class="btn" data-m="reject">${ic('x')}Отклонить</button><button class="btn" data-m="resend" title="Заново отправить в чат модерации">${ic('send')}В чат</button>${r.address_lat!=null?`<a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(r.address_lat+','+r.address_lng)}">${ic('ext')}Карта</a>`:''}<button class="btn" data-m="open">Все поля</button><button class="btn d" data-m="delete" title="Удалить без уведомления автора" aria-label="Удалить">${ic('trash')}</button></div></div>`}
-function renderMod(){const s=q.trim().toLowerCase();
- const all=(D.listings||[]).filter(r=>r.status==='pending');
- const list=all.filter(r=>!s||JSON.stringify(r).toLowerCase().includes(s)).sort((a,b)=>ms(a.created_at)-ms(b.created_at));
- if(!all.length){$('#st').innerHTML=`<div class="empty">${ic('check')}<b>Очередь пуста</b><span>Все объявления проверены</span></div>`;return}
- $('#st').innerHTML=`<div class="mhead"><span class="dim2">${nf.format(list.length)} из ${nf.format(all.length)} ждут проверки · сначала самые старые</span><span style="flex:1"></span><button class="btn" data-mb="approve">${ic('check')}Одобрить все (${nf.format(list.length)})</button></div>`
-  +(list.length?`<div class="mq">${list.map(mcard).join('')}</div>`:`<div class="empty">${ic('search')}<b>Ничего не найдено</b></div>`)}
-function modClick(e){
- const m=e.target.closest('[data-m]');
- if(m){const id=m.closest('.mc').dataset.id,a=m.dataset.m;
-  if(a==='approve')modAct('approve',[id]);else if(a==='reject')rejectAsk([id]);else if(a==='resend')modAct('resend',[id]);
-  else if(a==='open')detail('listings',id);
-  else if(a==='delete')confirmAsk('Удалить объявление?','Автор не получит уведомления. Карточка исчезнет и из чата модерации.','Удалить').then(ok=>ok&&modAct('delete_listing',[id]));
-  return}
- if(e.target.closest('[data-mb]')){const s=q.trim().toLowerCase();
-  const ids=(D.listings||[]).filter(r=>r.status==='pending'&&(!s||JSON.stringify(r).toLowerCase().includes(s))).map(r=>r._id);
-  confirmAsk(`Одобрить ${nf.format(ids.length)} объявлений?`,'Каждый автор получит уведомление, подписчики — рассылку.','Одобрить все',ids.length>5?'ОДОБРИТЬ':null).then(ok=>ok&&modAct('approve',ids))}}
-
-/* ───────── рассылки ───────── */
-const BC0={text_ru:'',text_en:'',photo:'',btn_app:true,btn_ru:'',btn_en:'',btn_url:'',aud:{lang:'all',profile:'all',listings:'all',active_days:0,city:'',respect_off:true}};
-let DRAFT=Object.assign(JSON.parse(JSON.stringify(BC0)),LS.get('crm_bc_draft',{}));
-DRAFT.aud=Object.assign({},BC0.aud,DRAFT.aud||{});
-/* та же логика, что в notifier.py → audience_match: цифра «получат» совпадает с тем, что разошлёт бот */
-function audOk(a,u,owners){if(!tidOf(u)||u.blocked_bot)return false;if(a.respect_off!==false&&u.notify_off)return false;
- const lg=u.language==='en'?'en':'ru';if((a.lang==='ru'||a.lang==='en')&&lg!==a.lang)return false;
- const pd=profDone(u);if(a.profile==='done'&&!pd||a.profile==='missing'&&pd)return false;
- const has=owners.has(String(tidOf(u)));if(a.listings==='has'&&!has||a.listings==='none'&&has)return false;
- const dd=+a.active_days||0;if(dd&&Date.now()-ms(u.last_seen)>dd*864e5)return false;
- const c=String(a.city||'').trim().toLowerCase();if(c&&!((u.study_city||'')+' '+(u.hometown_city||'')).toLowerCase().includes(c))return false;
- return true}
-function audCount(a){const owners=new Set((D.listings||[]).map(l=>String(l.owner_id))),seen=new Set();let ru=0,en=0;
- (D.users||[]).forEach(u=>{if(!audOk(a,u,owners))return;const t=tidOf(u);if(seen.has(t))return;seen.add(t);u.language==='en'?en++:ru++});
- return{n:seen.size,ru,en}}
-const mdPrev=s=>esc(s).replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/__([\s\S]+?)__/g,'<i>$1</i>');
-function renderBc(){const d=DRAFT,a=d.aud;
- const sl=(k,opts)=>`<select data-bca="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(a[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
- $('#st').innerHTML=`<div class="bcg"><div class="c"><h3>${ic('mega')}Новое сообщение всем</h3>
- <label class="f">Текст на русском <span class="cnt" id="cru"></span><textarea data-bc="text_ru" maxlength="4000" placeholder="Например: В Милане появились новые комнаты от €450 — загляните в приложение!">${esc(d.text_ru)}</textarea></label>
- <label class="f"><span>Текст на английском <small>— если пусто, англоязычные получат русский текст</small><span class="cnt" id="cen"></span></span><textarea data-bc="text_en" maxlength="4000" placeholder="E.g.: New rooms in Milan from €450 — check the app!">${esc(d.text_en)}</textarea></label>
- <small class="hint">Каждый получит текст на своём языке (как выбрал в боте). Можно **жирный** и __курсив__, ссылки вставляйте как есть.</small>
- <label class="f">Картинка <small>необязательно · прямая ссылка https://…jpg · с картинкой текст до 1024 символов</small><input type="text" data-bc="photo" value="${esc(d.photo)}" placeholder="https://…"></label>
- <label class="tgl"><input type="checkbox" data-bc="btn_app" ${d.btn_app?'checked':''}> Кнопка «Открыть приложение»</label>
- <div class="f3"><label class="f">Своя кнопка (RU)<input type="text" data-bc="btn_ru" value="${esc(d.btn_ru)}" maxlength="40" placeholder="Подробнее"></label><label class="f">Своя кнопка (EN)<input type="text" data-bc="btn_en" value="${esc(d.btn_en)}" maxlength="40" placeholder="Learn more"></label><label class="f">Ссылка кнопки<input type="text" data-bc="btn_url" value="${esc(d.btn_url)}" placeholder="https://…"></label></div>
- <h3 style="margin-top:18px">${ic('users')}Кому</h3>
- <div class="f3"><label class="f">Язык${sl('lang',[['all','Все'],['ru','Русский'],['en','English']])}</label>
- <label class="f">Профиль${sl('profile',[['all','Все'],['done','Заполнен'],['missing','Не заполнен']])}</label>
- <label class="f">Объявления${sl('listings',[['all','Все'],['has','Подавали'],['none','Не подавали']])}</label>
- <label class="f">Заходили в бота${sl('active_days',[[0,'Когда угодно'],[7,'За 7 дней'],[30,'За 30 дней'],[90,'За 90 дней']])}</label>
- <label class="f">Город (учёбы или родной)<input type="text" data-bca="city" value="${esc(a.city)}" placeholder="например, Milan"></label></div>
- <label class="tgl"><input type="checkbox" data-bca="respect_off" ${a.respect_off!==false?'checked':''}> Не отправлять тем, кто отключил напоминания</label>
- <div class="aud" id="audb"></div>
- <div class="bact"><button class="btn" data-bcx="clear">Очистить</button><button class="btn" data-bcx="test">${ic('send')}Тест админам</button><button class="btn p" data-bcx="send" id="bcsend"></button></div>
- </div><div><div class="c"><h3>${ic('eye')}Как увидят в Telegram</h3><div id="bcprev"></div></div>
- <div class="c" style="margin-top:12px"><h3>${ic('clock')}История рассылок</h3><div class="jl" id="jl"></div></div></div></div>`;
- bcSync();renderJobs()}
-function bcSync(){const d=DRAFT,c=audCount(d.aud),photo=!!d.photo.trim(),lim2=photo?1024:4000;
- [['cru','text_ru'],['cen','text_en']].forEach(([id,k])=>{const el=$('#'+id);if(!el)return;const n=d[k].length;el.textContent=n+' / '+lim2;el.classList.toggle('over',n>lim2)});
- const ab=$('#audb');if(ab)ab.innerHTML=`<b>${nf.format(c.n)}</b><span>человек получат сообщение<br><small class="dim2">на русском ${nf.format(c.ru)} · на английском ${nf.format(c.en)} · всего в базе ${nf.format((D.users||[]).length)}, заблокировали бота ${nf.format((D.users||[]).filter(u=>u.blocked_bot).length)}</small></span>`;
- const btns=lg=>{const o=[];if(d.btn_app)o.push(lg==='en'?'📱 Open the app':'📱 Открыть приложение');const l=(lg==='en'?d.btn_en:d.btn_ru)||d.btn_ru||d.btn_en;if(l&&/^https:\/\/\S{3,}/.test(d.btn_url))o.push(l);return o.map(b=>`<span class="pbtn">${esc(b)}</span>`).join('')};
- const one=(lg,t)=>`<h4 class="dsec">${lg==='en'?'English':'Русский'}</h4><div class="prev">${photo?`<img src="${esc(d.photo)}" referrerpolicy="no-referrer" alt="" style="max-width:100%;border-radius:8px;display:block;margin-bottom:8px">`:''}${t?mdPrev(t):'<span class="dim2">— пусто —</span>'}${btns(lg)}</div>`;
- const pv=$('#bcprev');if(pv)pv.innerHTML=one('ru',d.text_ru||d.text_en)+one('en',d.text_en||d.text_ru);
- const sb=$('#bcsend');if(sb){sb.disabled=!c.n||!(d.text_ru.trim()||d.text_en.trim())||d.text_ru.length>lim2||d.text_en.length>lim2;sb.innerHTML=ic('mega')+'Отправить '+nf.format(c.n)}}
-function bcInput(e){const el=e.target,k=el.dataset.bc,ka=el.dataset.bca;if(!k&&!ka)return;
- const v=el.type==='checkbox'?el.checked:el.value;
- if(k)DRAFT[k]=v;else DRAFT.aud[ka]=ka==='active_days'?+v:v;
- LS.set('crm_bc_draft',DRAFT);bcSync()}
-function bcPayload(){const d=DRAFT;return{text_ru:d.text_ru.trim(),text_en:d.text_en.trim(),photo:d.photo.trim(),btn_app:!!d.btn_app,btn_ru:d.btn_ru.trim(),btn_en:d.btn_en.trim(),btn_url:d.btn_url.trim(),audience:{...d.aud}}}
-async function bcClick(e){
- const jc=e.target.closest('[data-jc]');if(jc){try{await fdb.collection('si2_admin_jobs').doc(jc.dataset.jc).update({status:'cancel'});toast('Останавливаю…')}catch(x){toast(ERRM[x.code]||x.message)}return}
- const b=e.target.closest('[data-bcx]');if(!b)return;const a=b.dataset.bcx,d=DRAFT;
- if(a==='clear'){if(await confirmAsk('Очистить черновик?','Текст, кнопки и фильтры сбросятся.','Очистить')){DRAFT=JSON.parse(JSON.stringify(BC0));LS.set('crm_bc_draft',DRAFT);renderBc()}return}
- if(!(d.text_ru.trim()||d.text_en.trim())){toast('Напишите текст сообщения');return}
- if(d.photo.trim()&&!/^https:\/\/\S+$/.test(d.photo.trim())){toast('Ссылка на картинку должна начинаться с https://');return}
- if((d.btn_ru||d.btn_en)&&!/^https:\/\/\S{3,}$/.test(d.btn_url.trim())){toast('У своей кнопки нужна ссылка https://…');return}
- if(a==='test'){try{await job('broadcast',{...bcPayload(),test:true},{wait:false});toast('Тест отправлен админам из ADMIN_IDS')}catch(x){toast(x.message)}return}
- if(a==='send'){const n=audCount(d.aud).n;
-  const ok=await confirmAsk(`Отправить ${nf.format(n)} людям?`,'Сообщение начнёт уходить сразу (~20 в секунду). Остановить можно в истории рассылок.','Отправить',n>20?'ОТПРАВИТЬ':null);
-  if(!ok)return;
-  try{await job('broadcast',{...bcPayload(),estimate:n},{wait:false});toast('Рассылка запущена');DRAFT=JSON.parse(JSON.stringify(BC0));LS.set('crm_bc_draft',DRAFT);renderBc()}
-  catch(x){toast(x.message)}}}
-const JST={new:['В очереди','of'],running:['Идёт отправка','wn'],done:['Готово','ok'],error:['Ошибка','bd'],cancel:['Останавливается','wn'],cancelled:['Остановлено','of']};
-const AUDL=a=>{if(!a)return'';const o=[];if(a.lang&&a.lang!=='all')o.push(a.lang==='en'?'English':'Русский');if(a.profile==='done')o.push('профиль заполнен');if(a.profile==='missing')o.push('без профиля');if(a.listings==='has')o.push('подавали объявления');if(a.listings==='none')o.push('без объявлений');if(+a.active_days)o.push('заходили за '+a.active_days+' дн.');if(a.city)o.push('город: '+a.city);return o.join(' · ')};
-function jobBox(j){const p=j.progress||{},tot=j.total,done=(p.sent||0)+(p.failed||0)+(p.blocked||0);const [sl,sc]=JST[j.status]||[j.status,'of'];
- const txt=j.type==='digest'?(j.stats?`Новых объявлений ${j.stats.listings||0} · услуг ${j.stats.services||0} · событий ${j.stats.events||0}`:'Подсчёт новостей…'):(j.text_ru||j.text_en||'');
- const stuck=j.status==='new'&&ms(j.created_at)&&Date.now()-ms(j.created_at)>60000;
- return `<div class="jb"><div class="jh">${tag(sl,sc)}${j.test?tag('тест','bl'):''}${j.auto?tag('по расписанию','bl'):''}<small>${ms(j.created_at)?esc(dtstr(ms(j.created_at))):''}${j.by?' · '+esc(j.by):''}</small></div>
- <p>${esc(txt)}</p>${AUDL(j.audience)?`<span class="jst">Кому: ${esc(AUDL(j.audience))}</span>`:''}
- ${tot!=null?`<span class="pgr" style="margin-top:2px"><i style="width:${tot?Math.min(100,done/tot*100).toFixed(0):100}%"></i></span><span class="jst">Доставлено ${nf.format(p.sent||0)} из ${nf.format(tot)}${p.blocked?` · заблокировали бота ${nf.format(p.blocked)}`:''}${p.failed?` · ошибок ${nf.format(p.failed)}`:''}</span>`:''}
- ${j.error?`<span class="jst" style="color:var(--bad)">${esc(j.error)}</span>`:''}${stuck?'<span class="jst" style="color:var(--wn)">Бот не забирает задание больше минуты — он запущен?</span>':''}
- ${['new','running'].includes(j.status)?`<div><button class="btn" data-jc="${esc(j._id)}">${ic('x')}Остановить</button></div>`:''}</div>`}
-function renderJobs(){const rem=tab==='reminders',el=$(rem?'#rjl':'#jl');if(!el)return;
- const list=JOBS.filter(j=>rem?j.type==='digest':j.type==='broadcast').slice(0,15);
- el.innerHTML=JERR?`<span class="dim2">${esc(JERR)}</span>`:list.length?list.map(jobBox).join(''):'<span class="dim2">Пока пусто</span>'}
-
-/* ───────── автоматические напоминания ───────── */
-const RDEF={enabled:true,every_days:7,weekday:6,hour:18,listings:true,services:true,events:true,profile:true,club:true};
-const RKEYS=Object.keys(RDEF);
-const WD=['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'];
-let RD=null,RDIRTY=false;
-/* тексты — те же, что в notifier.py → T */
-const REMT={ru:{head:'🇮🇹 Что нового в Students Italy',l:n=>`🏠 Новых объявлений о жилье: <b>${n}</b>`,s:n=>`🤝 Новых услуг: <b>${n}</b> — посылки, переезд, документы и другое`,e:n=>`🎉 Ближайших встреч и событий: <b>${n}</b>`,p:'👤 Заполните профиль — так вас найдут земляки и однокурсники.',c:'🎁 В клубе вас ждёт ежедневный подарок и задания с монетами.',b:['📱 Открыть приложение','🔕 Не присылать напоминания']},
- en:{head:"🇮🇹 What's new in Students Italy",l:n=>`🏠 New housing listings: <b>${n}</b>`,s:n=>`🤝 New services: <b>${n}</b> — parcels, moving, paperwork and more`,e:n=>`🎉 Upcoming meetups and events: <b>${n}</b>`,p:'👤 Complete your profile so people from your hometown and university can find you.',c:'🎁 Your daily gift and coin tasks are waiting in the club.',b:['📱 Open the app','🔕 Stop reminders']}};
-function remStats(r){const since=Date.now()-(+r.every_days||7)*864e5,today=dkey(Date.now());
- return{listings:(D.listings||[]).filter(x=>ms(x.created_at)>=since&&(x.status||'approved')==='approved'&&x.active===true).length,
-  services:(D.services||[]).filter(x=>ms(x.created_at)>=since&&x.active!==false).length,
-  events:(D.meetups||[]).filter(x=>x.active===true&&evDate(x).slice(0,10)>=today).length}}
-function remPrev(r,lg,s){const T=REMT[lg],L=[],X=[];
- if(r.listings&&s.listings)L.push(T.l(s.listings));if(r.services&&s.services)L.push(T.s(s.services));if(r.events&&s.events)L.push(T.e(s.events));
- if(r.profile)X.push(T.p+' <span class="dim2">← только тем, у кого не заполнен профиль</span>');
- if(r.club&&L.length)X.push(T.c+' <span class="dim2">← только участникам клуба</span>');
- return `<div class="prev"><b>${esc(T.head)}</b>\n\n${L.length?L.join('\n'):'<span class="dim2">За период новостей нет — получат только те, у кого не заполнен профиль</span>'}${X.length?'\n\n'+X.join('\n'):''}${T.b.map(b=>`<span class="pbtn">${esc(b)}</span>`).join('')}</div>`}
-function schedL(r){if(!r.enabled)return 'Выключены';const h=String(+r.hour).padStart(2,'0')+':00';
- return (+r.every_days===1?'Каждый день':+r.every_days===7?'Раз в неделю, в '+WD[+r.weekday]:'Раз в '+r.every_days+' дня')+' в '+h+' по Риму'}
-function renderRem(){
- if(D.rcfg===null){$('#st').innerHTML=`<div class="empty">${ic('alert')}<b>Нет доступа к настройкам напоминаний</b><span>Добавьте правило Firestore для si2_config/reminders (см. инструкцию)</span></div>`;return}
- if(!RD||!RDIRTY)RD={...RDEF,...Object.fromEntries(RKEYS.filter(k=>D.rcfg&&D.rcfg[k]!=null).map(k=>[k,D.rcfg[k]]))};
- const r=RD,s=remStats(r),U=D.users||[];
- const recv=U.filter(u=>tidOf(u)&&!u.blocked_bot&&!u.notify_off).length,off=U.filter(u=>u.notify_off).length,bl=U.filter(u=>u.blocked_bot).length,np=U.filter(u=>tidOf(u)&&!u.blocked_bot&&!u.notify_off&&!profDone(u)).length;
- const seg2=(k,opts)=>`<div class="segs">${opts.map(([v,t])=>`<button data-rmk="${k}" data-v="${v}" class="${String(r[k])===String(v)?'on':''}">${t}</button>`).join('')}</div>`;
- const ck=(k,t)=>`<label class="tgl"><input type="checkbox" data-rm="${k}" ${r[k]?'checked':''}> ${t}</label>`;
- $('#st').innerHTML=`<div class="bcg"><div class="c"><h3>${ic('clock')}Автоматические напоминания<span class="csub">${tag(r.enabled?'Включены':'Выключены',r.enabled?'ok':'of')}</span></h3>
- <p class="dim2" style="margin:8px 0 0">Бот сам пишет каждому на его языке (русский или английский), что нового появилось: жильё, услуги, события. Тем, у кого не заполнен профиль, — напомнит заполнить. Кому нечего сказать — не пишет. Человек может отключить напоминания кнопкой под сообщением или командой /notifications.</p>
- ${ck('enabled','<b>Напоминания включены</b>')}
- <label class="f">Как часто</label>${seg2('every_days',[[1,'Каждый день'],[3,'Раз в 3 дня'],[7,'Раз в неделю']])}
- ${+r.every_days===7?`<label class="f">День недели</label>${seg2('weekday',[[0,'Пн'],[1,'Вт'],[2,'Ср'],[3,'Чт'],[4,'Пт'],[5,'Сб'],[6,'Вс']])}`:''}
- <label class="f">Время (по Риму)<select data-rm="hour">${[...Array(24)].map((_,h)=>`<option value="${h}" ${+r.hour===h?'selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select></label>
- <h3 style="margin-top:18px">${ic('filter')}О чём напоминать</h3>
- ${ck('listings','🏠 Новые объявления о жилье (с подсказкой по городу учёбы)')}${ck('services','🤝 Новые услуги')}${ck('events','🎉 Предстоящие встречи и события')}${ck('profile','👤 Заполнить профиль — тем, у кого он пустой')}${ck('club','🎁 Ежедневный подарок в клубе — участникам клуба')}
- <div class="aud"><span>${ic('clock')}</span><span><b style="font-size:15px">${esc(schedL(r))}</b><br><small class="dim2">Последняя отправка: ${D.rcfg&&D.rcfg.last_run?esc(D.rcfg.last_run):'ещё не было'}</small></span></div>
- <div class="bact"><button class="btn" data-rmx="test">${ic('send')}Тест админам</button><button class="btn" data-rmx="now">${ic('mega')}Отправить сейчас</button><button class="btn p" data-rmx="save" ${RDIRTY?'':'disabled'}>${ic('save')}Сохранить</button></div></div>
- <div><div class="c"><h3>${ic('eye')}Пример сообщения<span class="csub">новости за последние ${+r.every_days===1?'сутки':r.every_days+' дн.'}</span></h3>
- <h4 class="dsec">Русский</h4>${remPrev(r,'ru',s)}<h4 class="dsec">English</h4>${remPrev(r,'en',s)}</div>
- <div class="c" style="margin-top:12px"><h3>${ic('users')}Кто получает</h3><div style="margin-top:10px">
- <div class="hb"><span>Получают напоминания</span><b>${nf.format(recv)}</b></div><div class="hb"><span>из них без профиля</span><b>${nf.format(np)}</b></div>
- <div class="hb"><span>Отключили напоминания</span><b>${nf.format(off)}</b></div><div class="hb"><span>Заблокировали бота / не запускали его</span><b>${nf.format(bl)}</b></div></div></div>
- <div class="c" style="margin-top:12px"><h3>${ic('clock')}История напоминаний</h3><div class="jl" id="rjl"></div></div></div></div>`;
- renderJobs()}
-function remInput(e){const el=e.target,k=el.dataset.rm;if(!k)return;
- RD[k]=el.type==='checkbox'?el.checked:+el.value;RDIRTY=true;renderRem()}
-async function remClick(e){
- const jc=e.target.closest('[data-jc]');if(jc){try{await fdb.collection('si2_admin_jobs').doc(jc.dataset.jc).update({status:'cancel'});toast('Останавливаю…')}catch(x){toast(ERRM[x.code]||x.message)}return}
- const sg=e.target.closest('[data-rmk]');if(sg){RD[sg.dataset.rmk]=+sg.dataset.v;RDIRTY=true;renderRem();return}
- const b=e.target.closest('[data-rmx]');if(!b)return;const a=b.dataset.rmx,cfg=Object.fromEntries(RKEYS.map(k=>[k,RD[k]]));
- if(a==='save'){try{await fdb.collection('si2_config').doc('reminders').set(cfg,{merge:true});D.rcfg={...(D.rcfg||{}),...cfg};RDIRTY=false;toast('Настройки напоминаний сохранены');renderRem()}
-  catch(x){toast(ERRM[x.code]||x.message)}return}
- if(a==='test'){try{await job('digest',{test:true,cfg},{wait:false});toast('Тестовое напоминание отправлено админам')}catch(x){toast(x.message)}return}
- if(a==='now'){const n=(D.users||[]).filter(u=>tidOf(u)&&!u.blocked_bot&&!u.notify_off).length;
-  if(!await confirmAsk('Отправить напоминание сейчас?',`До ${nf.format(n)} человек получат «Что нового» за последние ${cfg.every_days} дн. (кому нечего сказать — не получат). Расписание не сбивается.`,'Отправить',n>20?'ОТПРАВИТЬ':null))return;
-  try{await job('digest',{cfg,since:Math.floor(Date.now()/1000)-(+cfg.every_days||7)*86400},{wait:false});toast('Напоминание запущено')}catch(x){toast(x.message)}}}
 
 /* ───────── экспорт ───────── */
 const EXP={
  listings:[['Город','city'],['Тип жилья','housing_type'],['Размещение','room'],['Цена, EUR','price'],['Статус',stT],['Адрес','address'],['Автор',r=>who(r.owner_id)],['ID автора','owner_id'],['Создано',r=>r.created_at||''],['ID','_id']],
  users:[['Имя','name'],['Username','username'],['Telegram ID','id'],['ID','_id'],['Университет','university'],['Страна','country'],['Родной город','hometown_city'],['Язык','language'],['Профиль заполнен',r=>r.profile_completed?'да':'нет'],['Объявлений',r=>ownerN(r._id)],['Регистрация',r=>r.first_seen||''],['Был(а) в боте',r=>r.last_seen||'']],
  reviews:[['Автор','name'],['Username','username'],['Отзыв','text'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Создан',r=>r.created_at||''],['ID','_id']],
- services:[['Название','title'],['Категория',r=>catL(r.category)],['Тип',r=>kindL(r.kind)],['Город','city'],['Откуда','from'],['Куда','to'],['Цена','price'],['Автор','name'],['Username','username'],['ID автора','owner_id'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Создано',r=>r.created_at||''],['ID','_id']],
- meetups:[['Название','title'],['Дата','date'],['Город','city'],['Место','place'],['Ссылка','link'],['Автор','name'],['ID автора','owner_id'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Создано',r=>r.created_at||''],['ID','_id']],
+ services:[['Название','title'],['Тип',r=>({offer:'Предлагает',request:'Ищет'})[r.kind]||''],['Категория',r=>SVCAT[r.category]||r.category],['Город','city'],['Откуда','from'],['Куда','to'],['Цена','price'],['Автор',r=>who(r.owner_id)],['ID автора','owner_id'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Создано',r=>r.created_at||''],['ID','_id']],
+ meetups:[['Название','title'],['Дата','date'],['Город','city'],['Место','place'],['Ссылка','link'],['Автор',r=>who(r.owner_id)],['Статус',r=>r.active===false?'Скрыто':'Активно'],['ID','_id']],
+ friends:[['Имя','name'],['Username','username'],['Страна','country'],['Родной город','hometown_city'],['Университет',r=>r.university_name||r.university||''],['Город учёбы','study_city'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['ID','_id']],
+ club:[['Участник',r=>who(r._id)],['ID','_id'],['Монеты','xp'],['Засчитано друзей','active'],['Входов',r=>((r.total||{}).login)||0],['Заблокирован',r=>r.blocked?'да':'нет'],['С нами с','created']],
  subscriptions:[['Человек',r=>who(r.user_id)],['ID пользователя','user_id'],['Город','city'],['Тип','room'],['Цена до','price_max'],['Статус',r=>r.active===false?'Скрыто':'Активно'],['Создана',r=>r.created_at||''],['ID','_id']]};
 const csvE=s=>{s=String(s??'');return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function dlFile(content,type,name){const a=document.createElement('a');
@@ -1473,7 +1285,7 @@ async function load(){if(loading||!FIRE_OK)return;loading=true;
  $('#app').classList.remove('hide');$('#login').classList.add('hide');
  spin(true);
  if(!loaded){nav();render()}
- try{D=await api('data');buildEv();loaded=true;watchJobs();
+ try{D=await api('data');buildEv();loaded=true;
   $('#upd').textContent='Обновлено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+(CFG.auto?` · авто ${CFG.auto} мин`:'');
   if(!hashDone)applyHash();
   nav();buildFilters();render()}
@@ -1491,7 +1303,7 @@ function restartAuto(){if(AT){clearInterval(AT);AT=null}
 function showLogin(){$('#splash').classList.add('hide');$('#app').classList.add('hide');$('#login').classList.remove('hide');
  const em=LS.get('crm_email','');if(em&&!$('#em_in').value)$('#em_in').value=em;
  setTimeout(()=>$('#em_in').focus(),50)}
-function doLogout(){if(JUN){JUN();JUN=null}api('logout').then(()=>{showLogin();toast('Вы вышли из аккаунта')}).catch(e=>toast(ERRM[e.code]||e.message))}
+function doLogout(){api('logout').then(()=>{showLogin();toast('Вы вышли из аккаунта')}).catch(e=>toast(ERRM[e.code]||e.message))}
 
 /* ───────── обработчики ───────── */
 function bind(){
@@ -1527,14 +1339,7 @@ function bind(){
  $('#dfl').onchange=e=>{df=e.target.value;redo()};
  let qt=null;
  $('#q').oninput=e=>{q=e.target.value;clearTimeout(qt);qt=setTimeout(redo,160)};
- $('#fb').onclick=()=>{if(CUSTOM[tab])return;$('#fp').classList.toggle('hide')};
- $('#st').onclick=e=>{
-  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go==='pend'?'moderation':g.dataset.go);return}
-  const dy=e.target.closest('[data-dyn]');if(dy){DYNK=dy.dataset.dyn;renderStats();return}
-  const stt=e.target.closest('[data-st]');if(stt){stt.dataset.st==='На модерации'?go('moderation'):go('listings',{'Статус':stt.dataset.st});return}
-  if(tab==='moderation')modClick(e);else if(tab==='broadcast')bcClick(e);else if(tab==='reminders')remClick(e)};
- $('#st').oninput=e=>{if(tab==='broadcast')bcInput(e);else if(tab==='reminders')remInput(e)};
- $('#st').onchange=$('#st').oninput;
+ $('#fb').onclick=()=>{if(tab==='stats')return;$('#fp').classList.toggle('hide')};
  $('#csvb').onclick=exportCSV;
  $('#fp').onclick=e=>{
   if(e.target.closest('#fpx')){$('#fp').classList.add('hide');return}
@@ -1552,10 +1357,15 @@ function bind(){
  $('#th').onchange=e=>{if(e.target.id!=='all')return;const on=e.target.checked;
   view.forEach(r=>on?sel.add(r._id):sel.delete(r._id));
   $$('#tb .ck').forEach(c2=>c2.checked=on);barU()};
+ $('#st').onclick=e=>{if(e.target.closest('[data-gomod]')){go('mod');return}if(customSeg(e))return;customClick(e)};
+ $('#st').oninput=customInput;$('#st').onchange=customInput;
  $('#tb').onclick=e=>{
   const qb=e.target.closest('.qab');
-  if(qb){const tr=qb.closest('tr'),a=qb.dataset.a;
-   if(a==='ap')modAct('approve',[tr.dataset.id]);else if(a==='rj')rejectAsk([tr.dataset.id]);else setActive(tab,[tr.dataset.id],a==='on');return}
+  if(qb){const tr=qb.closest('tr'),id=tr.dataset.id,a=qb.dataset.a;
+   if(a==='del'){doDelete(tab,[id]);return}
+   if(a==='coins'){coinsDlg(id);return}
+   if(a==='msg'){const u=(D.users||[]).find(x=>x._id===id);if(u)msgDlg(u);return}
+   setActive(tab,[id],a==='on');return}
   const jn=e.target.closest('.jnum');
   if(jn){jump(jn.dataset.j,jn.dataset.id);return}
   if(e.target.classList.contains('ck')){
@@ -1582,12 +1392,14 @@ function bind(){
   if(e.target.closest('#dx')){closeDr();return}
   const cp=e.target.closest('[data-cp]');if(cp){copyTxt(cp.dataset.cp);return}
   const jc=e.target.closest('[data-jc]');if(jc){const c3=jc.dataset.jc,i3=jc.dataset.jid;closeDr();jump(c3,i3);return}
-  const a=e.target.closest('[data-a]');if(!a)return;
   const col=$('#dr').dataset.col,id=$('#dr').dataset.id;
-  const k=a.dataset.a;
-  if(k==='del')doDelete(col,[id]);else if(k==='ap')modAct('approve',[id]);else if(k==='rj')rejectAsk([id]);
-  else if(k==='rs')modAct('resend',[id]);else if(k==='msg')msgAsk(id);else if(k==='noff'||k==='non')setNotify(id,k==='noff');
-  else setActive(col,[id],k==='on')};
+  const la=e.target.closest('[data-la]');if(la){const l=(D.listings||[]).find(x=>x._id===id);if(l)listingAct(la.dataset.la,l);return}
+  const ua=e.target.closest('[data-ua]');
+  if(ua){const r=(D[col]||[]).find(x=>String(x._id)===String(id))||{};const uid=String(col==='users'?(r.id??r._id):r._id);const u=UM[uid]||{_id:uid,id:+uid,name:r.name};const k=ua.dataset.ua;
+   if(k==='msg')msgDlg(u);else if(k==='coins')coinsDlg(uid);else if(k==='block')blockUser(u,true);else if(k==='unblock')blockUser(u,false);
+   else if(k==='remtest')botAct('reminders.test',{uid:+uid},{timeout:60000}).then(actToast);return}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  a.dataset.a==='del'?doDelete(col,[id]):setActive(col,[id],a.dataset.a==='on')};
  $('#scrim').onclick=closeDr;
  $('#pal').onclick=e=>{if(e.target.id==='pal')closePal()};
  $('#pi').oninput=()=>{PALI=0;renderPal()};
@@ -1610,6 +1422,227 @@ function bind(){
  window.addEventListener('online',()=>$('#offb').classList.add('hide'));
  window.addEventListener('offline',()=>$('#offb').classList.remove('hide'));
  if(!navigator.onLine)$('#offb').classList.remove('hide')}
+
+/* ───────── действия через бота (очередь si2_admin_actions) ───────── */
+const FV=()=>firebase.firestore.FieldValue;
+const ACTL={'listing.approve':'Одобрение','listing.reject':'Отклонение','listing.hide':'Скрытие','listing.show':'Показ','listing.delete':'Удаление объявления','listing.resend':'Переотправка в модерацию','mod.cleanup':'Чистка чата модерации','user.message':'Личное сообщение','user.block':'Блокировка','user.coins':'Монеты','reminders.test':'Тест напоминания','reminders.run':'Напоминания всем'};
+function botAct(type,payload,o={}){const wait=o.wait!==false;
+ const ref=fdb.collection('si2_admin_actions').doc();
+ const p=ref.set({type,payload,status:'new',created_at:FV().serverTimestamp(),by_email:auth.currentUser?auth.currentUser.email:''});
+ if(!wait)return p.then(()=>({status:'queued'}));
+ return p.then(()=>new Promise(res=>{let fin=false;
+  const un=ref.onSnapshot(s=>{const d=s.data();if(d&&(d.status==='done'||d.status==='error')&&!fin){fin=true;un();res(d)}},()=>{});
+  setTimeout(()=>{if(!fin){fin=true;un();res({status:'timeout'})}},o.timeout||25000)}))}
+function actToast(r,okMsg){
+ if(r.status==='done')toast(r.result||okMsg||'Готово');
+ else if(r.status==='error')toast('Ошибка бота: '+(r.result||''));
+ else if(r.status==='timeout')toast('Бот пока не ответил — действие выполнится, как только он будет онлайн',{dur:6000});
+ else toast(okMsg||'Отправлено боту')}
+const botOnline=()=>{const b=SYS.bot;return !!(b&&ms(b.beat)&&Date.now()-ms(b.beat)<75000)};
+
+/* ───────── дубли объявлений ───────── */
+function dupKey(l){return [l.owner_id,String(l.address||'').trim().toLowerCase(),+l.price||0,String(l.description||'').trim().slice(0,80).toLowerCase(),l.city].join('|')}
+function dupGroups(){const m={};(D.listings||[]).forEach(l=>{(m[dupKey(l)]=m[dupKey(l)]||[]).push(l)});
+ return Object.values(m).filter(g=>g.length>1).map(g=>g.sort((a,b)=>{const sa=a.status==='approved'?0:1,sb=b.status==='approved'?0:1;return sa-sb||ms(a.created_at)-ms(b.created_at)}))}
+const dupExtra=()=>dupGroups().reduce((a,g)=>a+g.length-1,0);
+const isDup=l=>{const g=dupGroups().find(g=>g.includes(l));return g&&g[0]!==l};
+async function cleanDups(){const gs=dupGroups(),kill=gs.flatMap(g=>g.slice(1));
+ if(!kill.length){toast('Дублей нет');return}
+ const ok=await confirmDlg(`Удалить ${kill.length} ${plural(kill.length,'дубль','дубля','дублей')}?`,`В каждой группе одинаковых объявлений останется одно (опубликованное или самое раннее). Лишние сообщения в чате модерации тоже удалятся. Авторам ничего не придёт.`,'Удалить дубли');
+ if(!ok)return;busy=true;
+ try{const rs=await Promise.all(kill.map(l=>botAct('listing.delete',{id:l._id,snapshot:{mod_chat_id:l.mod_chat_id||null,mod_info_msg_id:l.mod_info_msg_id||null,mod_photo_msg_ids:l.mod_photo_msg_ids||[]}},{timeout:30000})));
+  const done=rs.filter(r=>r.status==='done').length;
+  toast(done===kill.length?`Удалено дублей: ${done}`:`Удалено ${done} из ${kill.length}. Остальное бот сделает, когда будет онлайн`)}
+ finally{busy=false;await load()}}
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;return n>10&&n<20?c:n1>1&&n1<5?b:n1===1?a:c};
+
+/* ───────── маленькие диалоги ───────── */
+function confirmDlg(title,text,btn='Подтвердить',danger=true){return new Promise(res=>{const d=$('#cw');d.className=danger?'dg':'';let out=false;
+ d.innerHTML=`<h2>${esc(title)}</h2><p>${text}</p><div class="row"><button class="btn" id="cno">Отмена</button><button class="btn ${danger?'d':'p'}" id="cyes">${esc(btn)}</button></div>`;
+ d.querySelector('#cno').onclick=()=>d.close();d.querySelector('#cyes').onclick=()=>{out=true;d.close()};
+ d.onclose=()=>{d.onclose=null;res(out)};if(!d.open)d.showModal()})}
+const REJ=[['Фото не подходят или их мало','Photos are missing or not suitable'],['Неверная или нереальная цена','Wrong or unrealistic price'],['Такое объявление уже есть','This listing already exists'],['Не хватает информации (адрес, условия)','Missing information (address, terms)'],['Нарушает правила сервиса','Breaks the service rules']];
+function rejectDlg(l){return new Promise(res=>{const d=$('#cw');d.className='';let out=null;const en=(UM[String(l.owner_id)]||{}).language==='en';
+ d.innerHTML=`<h2>Отклонить объявление</h2><p>Автор получит причину в боте ${en?'(на английском)':'(на русском)'}, объявление удалится.</p>
+ <div class="rgrid">${REJ.map((r,i)=>`<button class="rchip" data-r="${i}">${esc(r[0])}</button>`).join('')}</div>
+ <textarea id="rtxt" rows="3" placeholder="Причина своими словами" maxlength="500"></textarea>
+ <div class="row"><button class="btn" id="rno">Отмена</button><button class="btn d" id="rok" disabled>Отклонить</button></div>`;
+ const t=d.querySelector('#rtxt'),ok=d.querySelector('#rok');
+ d.querySelector('.rgrid').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;t.value=REJ[+b.dataset.r][en?1:0];ok.disabled=false;$$('#cw .rchip').forEach(x=>x.classList.toggle('on',x===b))};
+ t.oninput=()=>ok.disabled=!t.value.trim();
+ d.querySelector('#rno').onclick=()=>d.close();ok.onclick=()=>{out=t.value.trim();d.close()};
+ d.onclose=()=>{d.onclose=null;res(out)};if(!d.open)d.showModal();setTimeout(()=>t.focus(),40)})}
+function msgDlg(u){const d=$('#cw');d.className='';const en=u.language==='en';
+ d.innerHTML=`<h2>Сообщение — ${esc(u.name||'Без имени')}</h2><p>Придёт от бота${en?' — человек выбрал английский':''}. Можно <code>&lt;b&gt;жирный&lt;/b&gt;</code>, <code>&lt;i&gt;курсив&lt;/i&gt;</code>, ссылки.</p>
+ <textarea id="mtxt" rows="5" maxlength="3500" placeholder="${en?'Hi! …':'Привет! …'}"></textarea>
+ <label class="ckl"><input type="checkbox" id="mapp" checked> Кнопка «Открыть приложение»</label>
+ <div class="row"><button class="btn" id="mno">Отмена</button><button class="btn p" id="mok" disabled>${ic('send')}Отправить</button></div>`;
+ const t=d.querySelector('#mtxt'),ok=d.querySelector('#mok');t.oninput=()=>ok.disabled=!t.value.trim();
+ d.querySelector('#mno').onclick=()=>d.close();
+ ok.onclick=async()=>{ok.disabled=true;ok.textContent='Отправляем…';const r=await botAct('user.message',{uid:+(u.id??u._id),text:t.value.trim(),app_button:d.querySelector('#mapp').checked});d.close();actToast(r)};
+ if(!d.open)d.showModal();setTimeout(()=>t.focus(),40)}
+function coinsDlg(uid){const m=(D.club||[]).find(x=>String(x._id)===String(uid))||{};const u=UM[String(uid)]||{};const d=$('#cw');d.className='';
+ d.innerHTML=`<h2>Монеты — ${esc(u.name||m.name||uid)}</h2><p>Сейчас: <b>${nf.format(+m.xp||0)}</b> монет. Минус — списать.</p>
+ <div class="row2"><input type="number" id="cdel" placeholder="+100 или -50" step="1"><input type="text" id="cnote" placeholder="За что (видит человек)" maxlength="80" value="Бонус от команды"></div>
+ <label class="ckl"><input type="checkbox" id="cnot" checked> Сообщить человеку в боте</label>
+ <div class="row"><button class="btn" id="cno2">Отмена</button><button class="btn p" id="cok" disabled>Применить</button></div>`;
+ const v=d.querySelector('#cdel'),ok=d.querySelector('#cok');v.oninput=()=>ok.disabled=!(+v.value);
+ d.querySelector('#cno2').onclick=()=>d.close();
+ ok.onclick=async()=>{ok.disabled=true;const r=await botAct('user.coins',{uid:+uid,delta:Math.round(+v.value),note:d.querySelector('#cnote').value.trim(),notify:d.querySelector('#cnot').checked});d.close();actToast(r);load()};
+ if(!d.open)d.showModal();setTimeout(()=>v.focus(),40)}
+async function blockUser(u,on){
+ if(on&&!(await confirmDlg('Заблокировать '+(u.name||'пользователя')+'?','Человек не сможет пользоваться ботом и мини-приложением, пропадёт из рейтинга. Разблокировать можно в любой момент.','Заблокировать')))return;
+ const r=await botAct('user.block',{uid:+(u.id??u._id),on});actToast(r);load()}
+async function listingAct(type,l){
+ if(type==='listing.reject'){const reason=await rejectDlg(l);if(!reason)return;const r=await botAct(type,{id:l._id,reason});actToast(r);closeDr();return load()}
+ const r=await botAct(type,{id:l._id});actToast(r);if(type!=='listing.resend'){closeDr();load()}}
+
+/* ───────── экран «Модерация» ───────── */
+function modCard(l){const u=UM[String(l.owner_id)]||{};const ph=(l.photo_urls||l.photos||[]).filter(x=>/^https?:/.test(x));
+ const dup=isDup(l),same=(D.listings||[]).filter(x=>x!==l&&String(x.owner_id)===String(l.owner_id)).length;
+ const row=(k,v)=>v==null||v===''?'':`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+ return `<article class="mc${dup?' isdup':''}" data-id="${esc(l._id)}">
+ <div class="mph">${ph.length?ph.slice(0,6).map(u2=>`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(u2)}" alt="" data-zoom="${esc(u2)}">`).join(''):`<span class="th ph0">${ic('img')}</span>`}${ph.length>6?`<span class="more">+${ph.length-6}</span>`:''}</div>
+ <div class="mb"><div class="mt"><b>${esc([l.housing_type,l.room].filter(Boolean).join(' · '))}</b><span class="mp">${eur(l.price)}${l.price_type==='person'?' / чел.':''}</span></div>
+ <div class="mcity">${ic('home')}${esc([l.city,l.address].filter(Boolean).join(', '))}</div>
+ ${dup?`<div class="mwarn">${ic('copy')}Похоже на дубль другого объявления этого автора</div>`:''}${l.mod_send_failed?`<div class="mwarn">${ic('alert')}Не дошло в чат модерации</div>`:''}
+ <p class="mdesc">${esc(String(l.description||'').slice(0,420))}</p>
+ <dl class="mdl">${row('Депозит',l.deposit!=null?eur(l.deposit):'')}${row('С какого',esc(l.available_from||''))}${row('Договор',esc(l.contract||''))}${row('Расходы',l.included===true?'включены':l.included===false?esc(l.extra_costs||'отдельно'):'')}${row('Для кого',{all:'всем',male:'парням',female:'девушкам'}[l.gender]||'')}${row('Телефон',esc(l.phone||''))}${row('WhatsApp',esc(l.whatsapp||''))}${row('Источник',l.source==='mini_app'?'мини-приложение':'бот')}</dl>
+ <div class="mauth">${pcell(l.owner_id,u.name||l.username,u.username||l.username)}<small>${same?`ещё ${same} объявл. · `:''}${l.created_at?ago(ms(l.created_at)):''}</small></div>
+ <div class="macts"><button class="btn p" data-ma="approve">${ic('check')}Одобрить</button><button class="btn" data-ma="reject">${ic('x')}Отклонить</button><button class="ico" data-ma="resend" title="Отправить в чат модерации ещё раз">${ic('ref')}</button><button class="ico" data-ma="open" title="Все поля">${ic('ext')}</button><button class="ico w" data-ma="del" title="Удалить без уведомления">${ic('trash')}</button></div></div></article>`}
+function renderMod(){const pend=(D.listings||[]).filter(x=>x.status==='pending').sort((a,b)=>ms(a.created_at)-ms(b.created_at));
+ const dx=dupExtra();
+ let h=botBanner();
+ h+=`<div class="mhead"><div><b>${pend.length?`${nf.format(pend.length)} ${plural(pend.length,'объявление ждёт','объявления ждут','объявлений ждут')} проверки`:'Очередь пуста'}</b><small>Решения из CRM и из чата модерации синхронны: одобрить дважды нельзя, автор и подписчики получают уведомление один раз.</small></div>
+ ${dx?`<button class="btn d" data-x="dups">${ic('trash')}Удалить дубли · ${dx}</button>`:''}</div>`;
+ h+=pend.length?`<div class="mgrid">${pend.map(modCard).join('')}</div>`:`<div class="empty">${ic('check')}<b>Всё проверено</b><span>Новые объявления появятся здесь и в чате модерации.</span></div>`;
+ $('#st').innerHTML=h}
+function botBanner(){if(botOnline())return '';
+ const b=SYS.bot;return `<div class="alert bad">${ic('alert')}<div><b>Бот ${b?'не отвечает':'ещё не подключён'}</b><small>${b?'Последний сигнал '+ago(ms(b.beat))+'. ':''}Действия, рассылки и напоминания выполнит бот — они подождут в очереди, пока он не запустится.</small></div></div>`}
+
+/* ───────── экран «Рассылки» ───────── */
+let BC=LS.get('crm_bc',{lang:'all',aud:'all',text_ru:'',text_en:'',btn:'app',url:'',btn_ru:'',btn_en:'',photo:'',when:''});
+const saveBC=()=>LS.set('crm_bc',BC);
+function audUsers(lang,aud){return (D.users||[]).filter(u=>/^\d+$/.test(u._id)&&!u.bot_blocked&&!u.blocked&&(lang==='all'||(u.language==='en'?'en':'ru')===lang)
+ &&(aud==='all'||(aud==='profile'&&u.profile_completed)||(aud==='no_profile'&&!u.profile_completed)||(aud.startsWith('days:')&&ms(u.last_seen)&&Date.now()-ms(u.last_seen)<(+aud.slice(5))*864e5)||(aud.startsWith('city:')&&String(u.study_city||'').toLowerCase()===aud.slice(5).toLowerCase())))}
+function prevHtml(t){const safe=esc(t).replace(/&lt;(\/?)(b|i|u|s|code)&gt;/g,'<$1$2>').replace(/&lt;a href=&quot;(https?:[^&"]+)&quot;&gt;(.*?)&lt;\/a&gt;/g,'<a href="$1" target="_blank" rel="noopener">$2</a>');return safe.replace(/\n/g,'<br>')}
+function bcStatus(b){const st=b.status,s=b.stats||{};const t={queued:['wn','В очереди'],sending:['bl','Идёт отправка'],done:['ok','Отправлено'],cancel:['of','Отменяется'],cancelled:['of','Отменено'],error:['bad','Ошибка']}[st]||['of',st];
+ return `<span class="b ${t[0]}">${t[1]}</span>`}
+function pvHtml(){return ['ru','en'].map(l=>{const t=(l==='en'?(BC.text_en||BC.text_ru):(BC.text_ru||BC.text_en)).trim();const bl=BC.btn==='none'?'':((l==='en'?BC.btn_en:BC.btn_ru)||(BC.btn==='app'?(l==='en'?'📱 Open the app':'📱 Открыть приложение'):(l==='en'?'Details':'Подробнее')));
+  return `<div class="pvb"><small>${l==='en'?'English':'Русский'}</small><div class="tgm">${BC.photo?`<img src="${esc(BC.photo)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`:''}<div class="tgt">${t?prevHtml(t):'<span class="dim2">Пусто</span>'}</div></div>${bl?`<div class="tgb">${esc(bl)}</div>`:''}</div>`}).join('')}
+function renderBcast(){const cities=[...new Set((D.users||[]).map(u=>u.study_city).filter(Boolean))].sort();
+ const n=audUsers(BC.lang,BC.aud).length,cnt=l=>audUsers(l,BC.aud).length;
+ const opt=(v,t,cur)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(t)}</option>`;
+ let h=botBanner()+`<div class="bc"><section class="c"><h3>${ic('send')}Новая рассылка</h3>
+ <div class="bgrid">
+  <label>Кому по языку<select data-bc="lang">${opt('all','Всем — каждому на его языке',BC.lang)}${opt('ru','Только русским',BC.lang)}${opt('en','Только английским',BC.lang)}</select></label>
+  <label>Аудитория<select data-bc="aud">${opt('all','Все пользователи бота',BC.aud)}${opt('profile','Заполнили профиль',BC.aud)}${opt('no_profile','Не заполнили профиль',BC.aud)}${opt('days:7','Заходили за 7 дней',BC.aud)}${opt('days:30','Заходили за 30 дней',BC.aud)}${cities.map(c=>opt('city:'+c,'Учатся в: '+c,BC.aud)).join('')}</select></label>
+ </div>
+ <div class="bcount">${ic('users')}Получат: <b>${nf.format(n)}</b> <small>· RU ${nf.format(cnt('ru'))} · EN ${nf.format(cnt('en'))} · без тех, кто заблокировал бота</small></div>
+ <div class="bgrid"><label>Текст на русском<textarea data-bc="text_ru" rows="6" maxlength="3500" placeholder="Привет! У нас новое: …">${esc(BC.text_ru)}</textarea></label>
+ <label>Текст на английском<textarea data-bc="text_en" rows="6" maxlength="3500" placeholder="Hi! What's new: …">${esc(BC.text_en)}</textarea></label></div>
+ <small class="hint">Если один из текстов пустой, все получат второй. Форматирование: &lt;b&gt;жирный&lt;/b&gt;, &lt;i&gt;курсив&lt;/i&gt;, &lt;a href="https://…"&gt;ссылка&lt;/a&gt;.</small>
+ <div class="bgrid"><label>Фото (ссылка https://…, необязательно)<input type="text" data-bc="photo" value="${esc(BC.photo)}" placeholder="https://…/image.jpg"></label>
+ <label>Кнопка под сообщением<select data-bc="btn">${opt('app','Открыть приложение',BC.btn)}${opt('url','Своя ссылка',BC.btn)}${opt('none','Без кнопки',BC.btn)}</select></label></div>
+ ${BC.btn!=='none'?`<div class="bgrid3"><label>Текст кнопки RU<input type="text" data-bc="btn_ru" value="${esc(BC.btn_ru)}" placeholder="${BC.btn==='app'?'📱 Открыть приложение':'Подробнее'}" maxlength="60"></label><label>Текст кнопки EN<input type="text" data-bc="btn_en" value="${esc(BC.btn_en)}" placeholder="${BC.btn==='app'?'📱 Open the app':'Details'}" maxlength="60"></label>${BC.btn==='url'?`<label>Ссылка<input type="text" data-bc="url" value="${esc(BC.url)}" placeholder="https://…"></label>`:''}</div>`:''}
+ <div class="bgrid"><label>Когда<input type="datetime-local" data-bc="when" value="${esc(BC.when)}"></label><label>Ваш Telegram ID для теста<input type="number" id="tgid" value="${esc(LS.get('crm_tgid',''))}" placeholder="например 123456789"></label></div>
+ <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-x="bc-test">${ic('eye')}Тест себе</button><button class="btn p" data-x="bc-send" ${n&&(BC.text_ru.trim()||BC.text_en.trim())?'':'disabled'}>${ic('send')}${BC.when?'Запланировать':'Отправить'} · ${nf.format(n)}</button><button class="btn ghost" data-x="bc-clear">Очистить</button></div>
+ </section>
+ <section class="c"><h3>${ic('eye')}Как увидят</h3><div class="pv">${pvHtml()}</div></section></div>`;
+ const list=(D.bcasts||[]).slice().sort((a,b)=>ms(b.created_at)-ms(a.created_at));
+ h+=`<section class="c" style="margin-top:12px"><h3>${ic('bell')}История рассылок<span class="csub">${nf.format(list.length)}</span></h3>${list.length?list.map(b=>{const s=b.stats||{},tot=s.total||0,dn=(s.sent||0)+(s.failed||0)+(s.blocked||0);
+  return `<div class="bh" data-id="${esc(b._id)}"><div class="bht"><b>${esc(String(b.text_ru||b.text_en||'').replace(/<[^>]+>/g,'').slice(0,90))}</b><small>${b.audience==='test'?'Тест · ':''}${{all:'всем',ru:'RU',en:'EN'}[b.lang]||'всем'} · ${esc(b.audience||'all')} · ${b.created_at?dtstr(ms(b.created_at)):''}${b.send_at&&b.status==='queued'?' · отправка '+dtstr(ms(b.send_at)):''}${b.by_email?' · '+esc(b.by_email):''}</small>
+  ${tot?`<span class="pgr"><i style="width:${Math.round(dn/tot*100)}%"></i></span><small>Доставлено ${nf.format(s.sent||0)} из ${nf.format(tot)}${s.blocked?` · заблокировали бота ${nf.format(s.blocked)}`:''}${s.failed?` · ошибок ${nf.format(s.failed)}`:''}</small>`:''}</div>
+  <div class="bha">${bcStatus(b)}${['queued','sending'].includes(b.status)?`<button class="btn" data-x="bc-cancel">Остановить</button>`:''}<button class="ico" data-x="bc-copy" title="Скопировать в форму">${ic('copy')}</button>${['queued','sending'].includes(b.status)?'':`<button class="ico w" data-x="bc-del" title="Удалить из истории">${ic('trash')}</button>`}</div></div>`}).join(''):'<p class="dim2" style="margin:12px 0 0">Рассылок ещё не было.</p>'}</section>`;
+ $('#st').innerHTML=h}
+async function sendBcast(test){const tg=$('#tgid')?.value.trim();if(tg)LS.set('crm_tgid',tg);
+ if(!BC.text_ru.trim()&&!BC.text_en.trim()){toast('Напишите текст');return}
+ if(BC.btn==='url'&&!/^https?:\/\//.test(BC.url)){toast('Ссылка кнопки должна начинаться с https://');return}
+ if(test&&!/^\d{3,}$/.test(tg||'')){toast('Укажите свой Telegram ID (узнать: @userinfobot)');$('#tgid')?.focus();return}
+ const n=audUsers(BC.lang,BC.aud).length;
+ if(!test&&!(await confirmDlg(BC.when?'Запланировать рассылку?':'Отправить рассылку?',`Получат <b>${nf.format(n)}</b> человек${BC.when?' — '+esc(new Date(BC.when).toLocaleString('ru-RU')):''}. Остановить можно в истории.`,BC.when?'Запланировать':'Отправить',false)))return;
+ const doc={status:'queued',lang:test?'all':BC.lang,audience:test?'test':BC.aud,test_ids:test?[tg]:[],text_ru:BC.text_ru.trim(),text_en:BC.text_en.trim(),photo:BC.photo.trim()||null,
+  button:BC.btn==='none'?null:{kind:BC.btn,text_ru:BC.btn_ru.trim(),text_en:BC.btn_en.trim(),url:BC.btn==='url'?BC.url.trim():null},
+  send_at:!test&&BC.when?firebase.firestore.Timestamp.fromDate(new Date(BC.when)):null,created_at:FV().serverTimestamp(),by_email:auth.currentUser?auth.currentUser.email:'',stats:{}};
+ try{await fdb.collection('si2_broadcasts').add(doc);toast(test?'Тест отправлен — придёт вам и админам из ADMIN_IDS':BC.when?'Рассылка запланирована':'Рассылка поставлена в очередь');
+  if(!test){BC={...BC,text_ru:'',text_en:'',photo:'',when:''};saveBC()}
+  await load()}catch(e){toast(ERRM[e.code]||e.message)}}
+
+/* ───────── экран «Напоминания» ───────── */
+const RK=[['listings','Новое жильё (сначала в городе учёбы)'],['services','Новые услуги и посылки'],['events','События на неделю'],['gift','Подарок дня в клубе'],['coins','Хватает монет на кейс'],['profile','Заполнить профиль'],['tips','Советы: подписка на поиск'],['news','Новость от команды (ниже)']];
+const RDEF={enabled:true,hour:18,every_days:3,kinds:Object.fromEntries(RK.map(k=>[k[0],true])),news_ru:'',news_en:'',news_until:''};
+function remCfg(){const c={...RDEF,...(REMCFG||{})};c.kinds={...RDEF.kinds,...((REMCFG||{}).kinds||{})};return c}
+function remEligible(c){const now=Date.now();return (D.users||[]).filter(u=>/^\d+$/.test(u._id)&&!u.reminders_off&&!u.bot_blocked&&!u.blocked&&['ru','en'].includes(u.language)).filter(u=>{const l=ms(u.last_reminder_at);return !l||now-l>=(c.every_days*24-2)*36e5})}
+function renderRemind(){const c=remCfg(),st=SYS.rem||{},ls=st.last_stats||{};const all=(D.users||[]).filter(u=>/^\d+$/.test(u._id));
+ const off=all.filter(u=>u.reminders_off).length,bb=all.filter(u=>u.bot_blocked).length,el=remEligible(c).length;
+ const hours=[...Array(24)].map((_,i)=>`<option value="${i}" ${+c.hour===i?'selected':''}>${p2(i)}:00</option>`).join('');
+ let h=botBanner()+`<div class="kp">${kcard('bell','Получат в ближайший раз',el,'num','если будет что рассказать')}${kcard('eyeOff','Отключили напоминания',off,'num','кнопкой «Не напоминать» или /reminders')}${kcard('ban','Заблокировали бота',bb,'num','им ничего не отправляется')}${kcard('send','Последний запуск',ls.sent??null,'num',st.last_day?`${esc(st.last_day)} · пропущено без новостей ${nf.format(ls.empty||0)}`:'ещё не было')}</div>
+ <div class="bc"><section class="c"><h3>${ic('bell')}Автонапоминания</h3>
+ <p class="dim2" style="margin:8px 0 12px">Раз в день в выбранный час бот проверяет каждого и, если есть новое, присылает короткую сводку на языке человека (RU/EN) с кнопкой «Открыть приложение». Без новостей ничего не отправляется. Под каждым сообщением есть «Не напоминать».</p>
+ <div class="srow"><span>Включены</span><div class="segs">${['true','false'].map(v=>`<button data-rem="enabled" data-v="${v}" class="${String(!!c.enabled)===v?'on':''}">${v==='true'?'Да':'Нет'}</button>`).join('')}</div></div>
+ <div class="srow"><span>Во сколько (время Италии)</span><select data-remsel="hour">${hours}</select></div>
+ <div class="srow"><span>Одному человеку не чаще</span><div class="segs">${[1,2,3,5,7].map(v=>`<button data-rem="every_days" data-v="${v}" class="${+c.every_days===v?'on':''}">${v===1?'раз в день':`раз в ${v} дн.`}</button>`).join('')}</div></div>
+ <div class="sh">О чём напоминать</div><div class="wgrid">${RK.map(([k,n])=>`<label><input type="checkbox" data-remk="${k}" ${c.kinds[k]?'checked':''}> ${n}</label>`).join('')}</div>
+ <div class="sh">Новость от команды</div><div class="bgrid"><label>RU<textarea id="nru" rows="3" maxlength="400" placeholder="Например: В приложении появились посылки между городами!">${esc(c.news_ru||'')}</textarea></label><label>EN<textarea id="nen" rows="3" maxlength="400" placeholder="e.g. Parcels between cities are now in the app!">${esc(c.news_en||'')}</textarea></label></div>
+ <div class="srow"><span>Показывать новость до (включительно)</span><input type="date" id="nun" value="${esc(c.news_until||'')}"></div>
+ <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn p" data-x="rem-save">${ic('save')}Сохранить</button><button class="btn" data-x="rem-test">${ic('eye')}Пример себе</button><button class="btn" data-x="rem-run">${ic('send')}Разослать сейчас</button></div>
+ </section><section class="c"><h3>${ic('eye')}Пример сообщения</h3><div class="pv"><div class="pvb"><small>Русский</small><div class="tgm"><div class="tgt"><b>🇮🇹 Students Italy — что нового</b><br><br>${c.news_ru&&c.kinds.news?'📣 '+esc(c.news_ru)+'<br><br>':''}🏠 Новое жильё в Milan: 3<br>&nbsp;&nbsp;• Double, Milan — €550<br><br>🤝 Новые услуги и посылки: 2<br><br>📅 Скоро события:<br>&nbsp;&nbsp;• 20.12 — Aperitivo · Milan<br><br>🎁 Подарок дня ждёт вас — заберите монеты</div></div><div class="tgb">📱 Открыть приложение</div><div class="tgb">🔕 Не напоминать</div></div>
+ <div class="pvb"><small>English</small><div class="tgm"><div class="tgt"><b>🇮🇹 Students Italy — what's new</b><br><br>${c.news_en&&c.kinds.news?'📣 '+esc(c.news_en)+'<br><br>':''}🏠 New housing in Milan: 3<br>&nbsp;&nbsp;• Double, Milan — €550<br><br>🤝 New services and parcels: 2<br><br>🎁 Your daily gift is waiting — grab your coins</div></div><div class="tgb">📱 Open the app</div><div class="tgb">🔕 Stop reminders</div></div></div></section></div>`;
+ $('#st').innerHTML=h}
+async function saveRem(patch){const c={...remCfg(),...patch};
+ if(!patch){c.news_ru=$('#nru').value.trim();c.news_en=$('#nen').value.trim();c.news_until=$('#nun').value;c.kinds=Object.fromEntries($$('#st [data-remk]').map(x=>[x.dataset.remk,x.checked]))}
+ try{await fdb.doc('si2_settings/reminders').set({...c,hour:+c.hour,every_days:+c.every_days,updated_at:FV().serverTimestamp()});REMCFG=c;toast('Настройки напоминаний сохранены');renderRemind()}
+ catch(e){toast(ERRM[e.code]||e.message)}}
+
+/* ───────── экран «Система» ───────── */
+function renderSys(){const b=SYS.bot,on=botOnline();const acts=(D.actions||[]).slice(0,40);const queued=(D.actions||[]).filter(a=>a.status==='new').length;const dx=dupExtra();
+ let h=`<div class="kp"><div class="k kbot ${on?'on':'off'}"><span class="kl">${ic(on?'check':'alert')}Бот</span><b>${on?'Онлайн':'Нет связи'}</b><span class="ks">${on?`сигнал ${ago(ms(b.beat))}`:b?`последний сигнал ${ago(ms(b.beat))}`:'новый код ещё не запускался'}</span></div>${kcard('bolt','Действия в очереди',queued,'num','ждут бота')}${kcard('copy','Дубли объявлений',dx,'num',dx?'можно удалить ниже':'нет')}${kcard('ban','Заблокированы',(D.users||[]).filter(u=>u.blocked).length,'num','в CRM')}</div>`;
+ if(b&&b.second_copy)h+=`<div class="alert bad">${ic('alert')}<div><b>Запущены две копии бота</b><small>Из-за этого раньше всё приходило по два раза. Остановите лишнюю копию (команды ниже). Дубли теперь всё равно не создаются.</small></div></div>`;
+ const kv=(k,v)=>`<div class="fr"><dt>${k}</dt><dd>${v}</dd></div>`;
+ h+=`<div class="cg"><div class="c"><h3>${ic('bolt')}Бот</h3><dl class="fields" style="margin-top:10px">${b?kv('Статус',on?tag('Онлайн','ok'):tag('Не отвечает','wn'))+kv('Бот','@'+esc(b.bot||''))+kv('Запущен',b.started?dtstr(ms(b.started))+` <span class="dim2">(${ago(ms(b.started))})</span>`:'—')+kv('Хост',esc(b.host||'—'))+kv('Копия',`<code>${esc(b.instance||'')}</code>`)+kv('Мини-приложение',b.gateway_listener?'заявки принимаются · '+ago(ms(b.gateway_listener)):'—'):kv('Статус','бот с новым кодом ещё не запускался')}</dl>
+ <h4 class="dsec">Перезапуск на сервере</h4><pre class="cmd">docker compose down
+docker compose up -d --build
+docker compose logs -f telegram-bot</pre><small class="hint">В логах должно быть «admin_center: запущен» и «шлюз мини-приложения запущен». Проверить, что копия одна: <code>docker ps</code> (один italy-bot) и что бот не запущен на другом компьютере.</small></div>
+ <div class="c"><h3>${ic('copy')}Дубли</h3><p class="dim2" style="margin:10px 0">Одинаковые объявления одного автора (адрес, цена, описание). Останется одно — опубликованное или самое раннее.</p>${dupGroups().slice(0,8).map(g=>`<div class="hb"><span>${esc(g[0].city||'')}, ${esc(String(g[0].address||'').slice(0,40))} · ${eur(g[0].price)}</span><b>×${g.length}</b></div>`).join('')||'<p class="dim2">Дублей нет 🎉</p>'}${dx?`<div class="row" style="justify-content:flex-start"><button class="btn d" data-x="dups">${ic('trash')}Удалить дубли · ${dx}</button></div>`:''}</div>
+ <div class="c w"><h3>${ic('bolt')}Последние действия из CRM<span class="csub">${Object.keys(LOADERR).length?`Ошибки загрузки: ${esc(Object.entries(LOADERR).map(([k,v])=>k+': '+v).join('; '))}`:''}</span></h3>${acts.length?acts.map(a=>`<div class="ev static"><span class="eic ${a.status==='done'?'new':a.status==='error'?'review':'start'}">${ic(a.status==='done'?'check':a.status==='error'?'alert':'ref')}</span><div><b>${esc(ACTL[a.type]||a.type)}</b> <span class="dim2">${esc(a.payload&&(a.payload.id||a.payload.uid)||'')}</span><small>${esc(a.result||({new:'ждёт бота',working:'выполняется'}[a.status]||''))}${a.by_email?' · '+esc(a.by_email):''}</small></div><time>${a.created_at?ago(ms(a.created_at)):''}</time></div>`).join(''):'<p class="dim2" style="margin-top:10px">Пока пусто.</p>'}</div></div>`;
+ $('#st').innerHTML=h}
+
+/* ───────── обработчик кликов на кастомных экранах ───────── */
+async function customClick(e){
+ const go2=e.target.closest('[data-go]');if(go2){go('listings',{'Статус':'На модерации'});return}
+ const st=e.target.closest('[data-st]');if(st){go('listings',{'Статус':st.dataset.st});return}
+ const dy=e.target.closest('[data-dyn]');if(dy){DYNK=dy.dataset.dyn;renderStats();return}
+ const z=e.target.closest('[data-zoom]');if(z){window.open(z.dataset.zoom,'_blank','noopener');return}
+ const ma=e.target.closest('[data-ma]');
+ if(ma){const id=ma.closest('[data-id]').dataset.id,l=(D.listings||[]).find(x=>x._id===id);if(!l)return;const k=ma.dataset.ma;
+  if(k==='open'){detail('listings',id);return}
+  if(k==='del'){doDelete('listings',[id]);return}
+  ma.disabled=true;const card=ma.closest('.mc');if(card)card.classList.add('wait');
+  await listingAct({approve:'listing.approve',reject:'listing.reject',resend:'listing.resend'}[k],l);
+  if(card)card.classList.remove('wait');ma.disabled=false;return}
+ const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
+ if(k==='dups'){cleanDups();return}
+ if(k==='bc-test'){sendBcast(true);return}
+ if(k==='bc-send'){sendBcast(false);return}
+ if(k==='bc-clear'){BC={lang:'all',aud:'all',text_ru:'',text_en:'',btn:'app',url:'',btn_ru:'',btn_en:'',photo:'',when:''};saveBC();renderBcast();return}
+ if(k.startsWith('bc-')){const id=x.closest('[data-id]').dataset.id,b=(D.bcasts||[]).find(y=>y._id===id);if(!b)return;
+  if(k==='bc-cancel'){await fdb.doc('si2_broadcasts/'+id).update({status:b.status==='queued'?'cancelled':'cancel'});toast('Рассылка останавливается');load()}
+  if(k==='bc-copy'){BC={...BC,text_ru:b.text_ru||'',text_en:b.text_en||'',photo:b.photo||'',btn:b.button?b.button.kind:'none',btn_ru:(b.button||{}).text_ru||'',btn_en:(b.button||{}).text_en||'',url:(b.button||{}).url||''};saveBC();renderBcast();window.scrollTo({top:0,behavior:'smooth'})}
+  if(k==='bc-del'){await fdb.doc('si2_broadcasts/'+id).delete();toast('Удалено из истории');load()}
+  return}
+ if(k==='rem-save'){saveRem();return}
+ if(k==='rem-test'||k==='rem-run'){const tg=LS.get('crm_tgid','')||prompt('Ваш Telegram ID (узнать: @userinfobot)');
+  if(k==='rem-test'){if(!/^\d{3,}$/.test(String(tg||''))){toast('Нужен ваш Telegram ID');return}LS.set('crm_tgid',String(tg));const r=await botAct('reminders.test',{uid:+tg},{timeout:60000});actToast(r);return}
+  if(!(await confirmDlg('Разослать напоминания сейчас?',`Получат те, кому есть что рассказать и кто не получал напоминание последние ${remCfg().every_days} дн. — до ${nf.format(remEligible(remCfg()).length)} человек.`,'Разослать',false)))return;
+  const r=await botAct('reminders.run',{},{timeout:120000});actToast(r);load();return}}
+function customInput(e){const t=e.target;
+ if(t.dataset.bc){BC[t.dataset.bc]=t.value;saveBC();
+  if(['lang','aud','btn'].includes(t.dataset.bc)||e.type==='change'&&t.tagName==='SELECT'){renderBcast();return}
+  const pv=$('#st .pv');if(pv)pv.innerHTML=pvHtml();
+  const sb=$('#st [data-x="bc-send"]');if(sb)sb.disabled=!(audUsers(BC.lang,BC.aud).length&&(BC.text_ru.trim()||BC.text_en.trim()));
+  const tb=$('#st [data-x="bc-send"]');if(tb)tb.lastChild.textContent=(BC.when?'Запланировать':'Отправить')+' · '+nf.format(audUsers(BC.lang,BC.aud).length);return}
+ if(t.dataset.remsel){saveRem({[t.dataset.remsel]:+t.value});return}}
+function customSeg(e){const b=e.target.closest('[data-rem]');if(!b)return false;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:+v;saveRem({[b.dataset.rem]:v});return true}
 
 /* ───────── запуск ───────── */
 bind();
