@@ -77,7 +77,7 @@ window.SIGate = (() => {
         .catch(e => finish(reject, fail(T("Нет связи. Попробуйте ещё раз.","No connection. Please retry."), e?.code || "unavailable")));
     });
   }
-  return {call};
+  return {call, key: rid};
 })();
 
 </script>
@@ -13844,6 +13844,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
         kind: f.kind.value, category: f.category.value, title: title.slice(0,60), text: f.text.value.trim().slice(0,400) || null,
         city: f.city.value || null, from: parcel ? (f.from.value.trim().slice(0,40) || null) : null, to: parcel ? (f.to.value.trim().slice(0,40) || null) : null,
         date: f.date.value || null, price: price ? Math.min(99999, Number(price)) : null,
+        key: edit ? null : (f._key = f._key || window.SIGate.key()),
       };
       btn.disabled = true; err.textContent = ""; btn.classList.add("busy");
       try{
@@ -14059,6 +14060,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       '<p class="lf-note">'+ico("check")+T("После проверки модератором объявление появится у всех. Писать по нему будут нашему менеджеру.","After moderation it goes live. Inquiries go to our manager.")+'</p>'+
       '<p class="cp-err" role="alert"></p><button type="submit" class="hb-btn gold wide">'+T("Отправить на модерацию","Send for review")+'</button></form>', "cp-sheet");
     const f = d.querySelector("form"); f._photos = [];
+    f._key = window.SIGate.key();   // один ключ на форму: повторная отправка не создаст второе объявление
     const box = f.querySelector(".lf-photos"), files = f.querySelector('input[name="files"]');
     f._renderPhotos = () => {
       box.innerHTML = f._photos.map((p,i) => '<span class="lf-ph"><img src="'+p.thumb+'" alt=""><button type="button" data-hb="ph-del" data-key="'+i+'" aria-label="'+T("Убрать","Remove")+'">'+ico("x")+'</button></span>').join("")+
@@ -14108,8 +14110,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
           utilities:f.utilities.value === "yes", deposit:f.deposit.value.trim() || "0", available_from:dd+"."+m+"."+y,
           included:f.included.value === "yes", extra_costs:f.extra_costs.value.trim() || null, contract:f.contract.value,
           gender:f.gender.value, address:f.address.value.trim(), description:f.description.value.trim(),
-          phone:f.phone.value.trim(), whatsapp:f.whatsapp.value.trim() || "",
-        });
+          phone:f.phone.value.trim(), whatsapp:f.whatsapp.value.trim() || "", key:f._key,
+        }, {timeout:60000});
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(T("Отправлено на модерацию — сообщим, когда опубликуем","Sent for review — we’ll let you know once it’s live"));
       }catch(ex){ console.error(ex); err.textContent = ex?.message || T("Не получилось отправить. Попробуйте ещё раз.","Couldn’t send. Try again."); }
@@ -14218,6 +14220,7 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
         await window.SIGate.call("meetup.save", {
           title:title.slice(0,70), date:f.date.value + (f.time.value ? "T"+f.time.value : ""), city:f.city.value || null,
           place:f.place.value.trim().slice(0,60) || null, text:f.text.value.trim().slice(0,300) || null, link:link || null,
+          key:(f._key = f._key || window.SIGate.key()),
         });
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(T("Событие опубликовано","Event published"));
