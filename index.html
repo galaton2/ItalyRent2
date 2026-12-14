@@ -77,7 +77,7 @@ window.SIGate = (() => {
         .catch(e => finish(reject, fail(T("Нет связи. Попробуйте ещё раз.","No connection. Please retry."), e?.code || "unavailable")));
     });
   }
-  return {call, key: rid};
+  return {call};
 })();
 
 </script>
@@ -13500,6 +13500,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
    Читаем из Firestore напрямую, а записывает всё бот: SIGate.call(...) → miniapp_gateway.py. */
 (() => {
   "use strict";
+  // одноразовый ключ формы: повторная отправка той же формы не создаёт вторую копию на сервере
+  const siNonce = () => { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2,"0")).join(""); };
   const en = document.documentElement.lang === "en";
   const T = (ru, eng) => en ? eng : ru;
   const tgw = window.Telegram?.WebApp;
@@ -13840,11 +13842,10 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       if (f.contact && contact.length < 3){ err.textContent = T("Укажите, как с вами связаться","Add a contact"); f.contact.focus(); return; }
       const parcel = f.category.value === "parcel";
       const doc = {
-        id: edit ? edit.id : null, contact: contact || null,
+        id: edit ? edit.id : null, nonce: edit ? null : (f._nonce ||= siNonce()), contact: contact || null,
         kind: f.kind.value, category: f.category.value, title: title.slice(0,60), text: f.text.value.trim().slice(0,400) || null,
         city: f.city.value || null, from: parcel ? (f.from.value.trim().slice(0,40) || null) : null, to: parcel ? (f.to.value.trim().slice(0,40) || null) : null,
         date: f.date.value || null, price: price ? Math.min(99999, Number(price)) : null,
-        key: edit ? null : (f._key = f._key || window.SIGate.key()),
       };
       btn.disabled = true; err.textContent = ""; btn.classList.add("busy");
       try{
@@ -14060,7 +14061,6 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       '<p class="lf-note">'+ico("check")+T("После проверки модератором объявление появится у всех. Писать по нему будут нашему менеджеру.","After moderation it goes live. Inquiries go to our manager.")+'</p>'+
       '<p class="cp-err" role="alert"></p><button type="submit" class="hb-btn gold wide">'+T("Отправить на модерацию","Send for review")+'</button></form>', "cp-sheet");
     const f = d.querySelector("form"); f._photos = [];
-    f._key = window.SIGate.key();   // один ключ на форму: повторная отправка не создаст второе объявление
     const box = f.querySelector(".lf-photos"), files = f.querySelector('input[name="files"]');
     f._renderPhotos = () => {
       box.innerHTML = f._photos.map((p,i) => '<span class="lf-ph"><img src="'+p.thumb+'" alt=""><button type="button" data-hb="ph-del" data-key="'+i+'" aria-label="'+T("Убрать","Remove")+'">'+ico("x")+'</button></span>').join("")+
@@ -14105,13 +14105,13 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
         btn.textContent = T("Отправляем…","Sending…");
         const [y,m,dd] = f.available.value.split("-");
         await window.SIGate.call("listing.create", {
-          photos:urls, city:f.city.value, housing_type:f.housing_type.value, room:f.room.value,
+          nonce:(f._nonce ||= siNonce()), photos:urls, city:f.city.value, housing_type:f.housing_type.value, room:f.room.value,
           price:f.price.value.trim(), price_type:f.room.value === "Single" ? "property" : f.price_type.value,
           utilities:f.utilities.value === "yes", deposit:f.deposit.value.trim() || "0", available_from:dd+"."+m+"."+y,
           included:f.included.value === "yes", extra_costs:f.extra_costs.value.trim() || null, contract:f.contract.value,
           gender:f.gender.value, address:f.address.value.trim(), description:f.description.value.trim(),
-          phone:f.phone.value.trim(), whatsapp:f.whatsapp.value.trim() || "", key:f._key,
-        }, {timeout:60000});
+          phone:f.phone.value.trim(), whatsapp:f.whatsapp.value.trim() || "",
+        });
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(T("Отправлено на модерацию — сообщим, когда опубликуем","Sent for review — we’ll let you know once it’s live"));
       }catch(ex){ console.error(ex); err.textContent = ex?.message || T("Не получилось отправить. Попробуйте ещё раз.","Couldn’t send. Try again."); }
@@ -14218,9 +14218,8 @@ window.playClubReel = function({prize, pool, levelUp, en, modal, escape, chest, 
       btn.disabled = true; err.textContent = ""; btn.classList.add("busy");
       try{
         await window.SIGate.call("meetup.save", {
-          title:title.slice(0,70), date:f.date.value + (f.time.value ? "T"+f.time.value : ""), city:f.city.value || null,
+          nonce:(f._nonce ||= siNonce()), title:title.slice(0,70), date:f.date.value + (f.time.value ? "T"+f.time.value : ""), city:f.city.value || null,
           place:f.place.value.trim().slice(0,60) || null, text:f.text.value.trim().slice(0,300) || null, link:link || null,
-          key:(f._key = f._key || window.SIGate.key()),
         });
         try{ tgw?.HapticFeedback?.notificationOccurred?.("success"); }catch{}
         d.close(); say(T("Событие опубликовано","Event published"));
